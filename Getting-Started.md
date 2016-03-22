@@ -28,7 +28,7 @@ To do this you need to do a few things:
 
 When you've done these things you can write java applications to load and query the data.
 
-We've written some simple examples to show you how to get started.
+We've written some [simple examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
 
 ## Examples
 
@@ -38,7 +38,7 @@ First you'll need to download and build the Gaffer source code: clone the Github
 
 Then load the user-guide module into your IDE.
 
-The examples are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
+The [examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
 
 ### Example 1 - `gaffer.example.gettingstarted.analytic.LoadAndQuery1`
 
@@ -46,7 +46,7 @@ We'll walk through the code in this example in some detail.
 
 First, we'll do the most basic thing; take some data from a file, load it into a MockAccumuloStore and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the DataGenerators, DataSchemas, StoreSchemas and StoreProperties we introduced in the previous section.
 
-The data for this example is in `src/main/resources/example/gettingstarted/data/data1.txt`. If you look in there you'll see that it's just some pairs of integers:
+The [data] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/resources/example/gettingstarted/data/data1.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt`. If you look in there you'll see that it's just some pairs of integers:
 
     1,2
     1,2
