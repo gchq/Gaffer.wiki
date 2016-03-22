@@ -12,9 +12,6 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-
-# Gaffer Accumulo User Guide
-
 ## Setting up
 Firstly to use the accumulo-store you will need an Accumulo cluster setup and working; to do this please follow the Accumulo guides https://accumulo.apache.org/1.6/accumulo_user_manual.html once you have a working Accumulo cluster you must create the accumulo-store-iterators jar
 
