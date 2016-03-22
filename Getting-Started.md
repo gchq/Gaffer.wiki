@@ -12,11 +12,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-# Getting Started
+## A *Very* Short Introduction to Gaffer
 
 NOTE - This page is in progress and refers to code still in development on branch [G14-user-guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide).
-
-## A *Very* Short Introduction to Gaffer
 
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
