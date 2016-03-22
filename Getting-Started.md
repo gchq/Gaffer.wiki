@@ -197,7 +197,7 @@ The next file used to instantiate our Graph is the StoreTypes. For this example 
 
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 
-Our StoreTypes basically says 'in each row in the database, for the type "count.int" put the value into the 'value' position in accumulo other possible positions are explained further in the Accumulo Store User Guide.
+Our StoreTypes basically says 'in each row in the database, for the type "count.int" put the value into the 'value' position in accumulo other possible positions are explained further in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
 
 The StoreTypes describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
 
@@ -221,7 +221,7 @@ We've used the 'Sum' aggregationFunction in the data Schema for the 'count' prop
 
 ##### The StoreProperties
 
-Finally we have the StoreProperties. As we said previously, this contains information specific to the actual instance of the Store you are using. This is covered in more detail in the Accumulo Store User Guide.
+Finally we have the StoreProperties. As we said previously, this contains information specific to the actual instance of the Store you are using. This is covered in more detail in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
 
 #### Loading and Querying Data
 
