@@ -14,7 +14,7 @@ limitations under the License.
 
 ## A *Very* Short Introduction to Gaffer
 
-NOTE - This page is in progress and refers to code still in development on branch [G14-user-guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide).
+NOTE - This getting started guide is a work in progress and refers to code still in development on branch [G14-user-guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide).
 
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
@@ -40,9 +40,11 @@ Then load the user-guide module into your IDE.
 
 The [examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
 
-### Example 1 - `gaffer.example.gettingstarted.analytic.LoadAndQuery1`
+### Example 1 - Load some data and run a simple query.
 
-We'll walk through the code in this example in some detail.
+The code for this example is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
+
+We'll walk through it in some detail.
 
 First, we'll do the most basic thing; take some data from a file, load it into a MockAccumuloStore and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the DataGenerators, DataSchemas, StoreSchemas and StoreProperties we introduced in the previous section.
 
@@ -73,7 +75,7 @@ for (String s : DataUtils.getDataFromFile(DATA_1_PATH)) {
 System.out.println("");
 ```
 
-The easiest way to see how we do this is to look at `gaffer.example.gettingstarted.generator.DataGenerator1`.
+The easiest way to see how we do this is to look at [`gaffer.example.gettingstarted.generator.DataGenerator1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/generator/DataGenerator1.java).
 
 The getElement method takes a line from the data file as a String and returns a Gaffer Graph Edge:
 
@@ -91,7 +93,7 @@ public Element getElement(final String line) {
 ```
 
 First we take a line from the file as a String and split on `","` to get two Strings, one for each of the integers.
-Then we create a new Edge object with a label "data1". This label is the Edge's 'Group' (more on what the Group is a bit later in this section).
+Then we create a new Edge object with a label `"data1"`. This label is the Edge's 'Group' (more on what the Group is a bit later in this section).
 
 We set the source vertex of the Edge to be the first integer in the pair and the destination vertex to be the second integer in the pair.
 
@@ -150,15 +152,15 @@ The first section describes the Edges we just created in the DataGenerator:
 }
 ```
 
-We have one Edge Group, "data1". The Group simply labels a particular type of Edge defined by its vertex types, directed flag and set of properties.
+We have one Edge Group, `"data1"`. The Group simply labels a particular type of Edge defined by its vertex types, directed flag and set of properties.
 
-The 'data1' Edges have source and destination vertices of type "vertex.string" and a single property called "count' of type "count.int". These types are defined in the DataType file.
+The 'data1' Edges have source and destination vertices of type `"vertex.string"` and a single property called `"count"` of type `"count.int"`. These types are defined in the DataType file.
 
 ##### The DataTypes
 
 The DataTypes is a json document that describes the types of objects used by Elements
 
-First we'll look at `vertex.string`:
+First we'll look at `"vertex.string"`:
 
 ```json
 "vertex.string": {
@@ -173,9 +175,9 @@ First we'll look at `vertex.string`:
 }
 ```
 
-This basically says that any object of type `vertex.string` is a Java String. The validator says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any 'data1' Edge where the source and destination vertices are not a non-null String will be rejected.
+This basically says that any object of type `"vertex.string"` is a Java String. The validator says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data1"` Edge where the source and destination vertices are not a non-null String will be rejected.
 
-The property "count" on the 'data1' Edges is of type `count.int`:
+The property `"count"` on the `"data1"` Edges is of type `"count.int"`:
 
 ```json
 "count.int": {
@@ -192,7 +194,7 @@ The property "count" on the 'data1' Edges is of type `count.int`:
 }
 ```
 
-This says that any object of type `count.int` is a Java Integer. This time the validator mandates that the count object's value must be greater than or equal to 0. If we have a 'data1' Edge with a count that's not an Integer or is an Integer but has a value less than 0 it won't be loaded into the Graph.
+This says that any object of type `"count.int"` is a Java Integer. This time the validator mandates that the count object's value must be greater than or equal to 0. If we have a `"data1"` Edge with a count that's not an Integer or is an Integer but has a value less than 0 it won't be loaded into the Graph.
 
 ##### The StoreTypes
 
@@ -213,7 +215,7 @@ The next file used to instantiate our Graph is the StoreTypes. For this example 
 
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 
-Our StoreTypes basically says 'in each row in the database, for the type "count.int" put the value into the 'value' position in accumulo other possible positions are explained further in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
+Our StoreTypes basically says 'in each row in the database, for the type `"count.int"` put the value into the `"value"` position in Accumulo other possible positions are explained further in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
 
 The StoreTypes describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
 
@@ -292,7 +294,9 @@ Edge{source=1, destination=3, directed=false, group='data1', properties={count=<
 Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
 ```
 
-### Example 2 - `gaffer.example.gettingstarted.analytic.LoadAndQuery2`
+### Example 2 - Querying for specific Groups
+
+The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery2`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
 In this example we'll look at what happens when we have more than one Group.
 
@@ -421,11 +425,12 @@ Compare these results with the ones from the previous query.
 
 We'll explore the `View` in more detail over the next few examples.
 
-### Example 3 - `gaffer.example.gettingstarted.analytic.LoadAndQuery3`
+### Example 3 - Visibilities
 
+The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 In this example we'll add a visibility to our Edges so that we can control access to them.
 
-Each row in our data file, `src/main/resources/example/gettingstarted/data/data3.txt`, is a pair of integers with a colour label and a visibility. The visibility is either "public" or "private". Anyone should be able to see Edges labelled "public" but only those with the correct credentials should be able to see "private" Edges. Of course, those allowed to access "private" Edges can also see "public" Edges.
+Each row in our data file, `src/main/resources/example/gettingstarted/data/data3.txt`, is a pair of integers with a colour label and a visibility. The visibility is either `"public"` or `"private"`. Anyone should be able to see Edges labelled `"public"` but only those with the correct credentials should be able to see `"private"` Edges. Of course, those allowed to access `"private"` Edges can also see `"public"` Edges.
 
 Using `gaffer.example.gettingstarted.generator.DataGenerator3` we add the visibility label as a new property, a Java String, on the Edges:
 
