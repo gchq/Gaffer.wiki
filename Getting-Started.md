@@ -118,19 +118,24 @@ Edge{source=2, destination=3, directed=false, group='data1', properties={count=<
 The next thing we do in `LoadAndQuery1` is create a Gaffer Graph:
 
 ```java
+setDataSchemaLocation("/example/gettingstarted/schema1/dataSchema.json");
+setDataTypesLocation("/example/gettingstarted/schema1/dataTypes.json");
+setStoreTypesLocation("/example/gettingstarted/schema1/storeTypes.json");
+setStorePropertiesLocation("/example/gettingstarted/properties/mockaccumulostore.properties");
+//create a graph using our schema and store properties
 Graph graph1 = new Graph.Builder()
-  .addSchema(getDataSchema(1))
-  .addSchema(getDataTypes(1))
-  .addSchema(getStoreTypes(1))
-  .storeProperties(getStoreProperties())
-  .build();
+      .addSchema(getDataSchema())
+      .addSchema(getDataTypes())
+      .addSchema(getStoreTypes())
+      .storeProperties(getStoreProperties())
+      .build();
 ```
 
 To do this we reference 3 files:
 
 - A DataSchema at `src/main/resources/example/gettingstarted/schema1/dataSchema.json`
-- A DataTypes at `src/main/resources/example/gettingstarted/schema1/dataTypes.json`
-- A StoreTypes at `src/main/resources/example/gettingstarted/schema1/storeTypes.json`
+- A DataTypes file at `src/main/resources/example/gettingstarted/schema1/dataTypes.json`
+- A StoreTypes file at `src/main/resources/example/gettingstarted/schema1/storeTypes.json`
 - A StoreProperties file at `src/main/resources/example/gettingstarted/properties/mockaccumulostore.properties`
 
 ##### The DataSchema
