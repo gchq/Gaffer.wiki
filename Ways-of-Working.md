@@ -30,8 +30,8 @@ We have adopted the following branching strategy: [Git Branching Model](http://n
 * Create a new branch from develop using pattern release-[version]
 * Remove SNAPSHOT from version in pom files
 * Tag the release using pattern gaffer2-[version]-RC1
- * git tag gaffer2-[version]-RC1
- * git push --tags
+ * `git tag gaffer2-[version]-RC1`
+ * `git push --tags`
 * Merge the release branch into develop and update the version in pom files on the develop branch to [next version]-SNAPSHOT
 * Test the release
 * Make any changes required by creating issues, branching off the release branch and creating pull requests.
@@ -40,11 +40,14 @@ We have adopted the following branching strategy: [Git Branching Model](http://n
 * Tag the release gaffer2-[version]
 * Create a release in GitHub containing links to the resolved issues, similar to:
 
-    `[0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)`
+```
+[0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)
 
-    `[0.3.2 issues with migration steps](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)`
+[0.3.2 issues with migration steps](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)
+```
+
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
 * Update the Javadoc
- * git checkout gaffer2-[version]
- * mvn clean javadoc:javadoc scm-publish:publish-scm
+ * `git checkout gaffer2-[version]`
+ * `mvn clean javadoc:javadoc scm-publish:publish-scm`
 
