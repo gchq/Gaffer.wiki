@@ -28,7 +28,7 @@ To do this you need to do a few things:
 
 When you've done these things you can write java applications to load and query the data.
 
-We've written some [simple examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
+We've written some [simple examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
 
 ## Examples
 
@@ -38,7 +38,7 @@ First you'll need to download and build the Gaffer source code: clone the Github
 
 Then load the user-guide module into your IDE.
 
-The [examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
+The [examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
 
 ### Example 1 - `gaffer.example.gettingstarted.analytic.LoadAndQuery1`
 
@@ -46,43 +46,49 @@ We'll walk through the code in this example in some detail.
 
 First, we'll do the most basic thing; take some data from a file, load it into a MockAccumuloStore and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the DataGenerators, DataSchemas, StoreSchemas and StoreProperties we introduced in the previous section.
 
-The [data] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/resources/example/gettingstarted/data/data1.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt`. If you look in there you'll see that it's just some pairs of integers:
+The [data](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/resources/example/gettingstarted/data/data1.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt`. If you look in there you'll see that it's just some pairs of integers:
 
-    1,2
-    1,2
-    1,2
-    1,3
-    1,3
-    1,4
-    2,3
+```csv
+1,2
+1,2
+1,2
+1,3
+1,3
+1,4
+2,3
+```
 
 #### Generating Graph Elements
 
 We're going to take our integer pairs and create Graph Edges from them.
 
-    List<Element> elements = new ArrayList<>();
-    DataGenerator1 data1Generator = new DataGenerator1();
-    System.out.println("Turn our data into Graph Edges\n");
-    for (String s : DataUtils.getDataFromFile(DATA_1_PATH)) {
-        System.out.println(data1Generator.getElement(s).toString());
-        elements.add(data1Generator.getElement(s));
-    }
-    System.out.println("");
+```java
+List<Element> elements = new ArrayList<>();
+DataGenerator1 data1Generator = new DataGenerator1();
+System.out.println("Turn our data into Graph Edges\n");
+for (String s : DataUtils.getDataFromFile(DATA_1_PATH)) {
+    System.out.println(data1Generator.getElement(s).toString());
+    elements.add(data1Generator.getElement(s));
+}
+System.out.println("");
+```
 
 The easiest way to see how we do this is to look at `gaffer.example.gettingstarted.generator.DataGenerator1`.
 
 The getElement method takes a line from the data file as a String and returns a Gaffer Graph Edge:
 
-    @Override
-    public Element getElement(final String line) {
-        String[] t = line.split(",");
-        Edge edge = new Edge("data1");
-        edge.setSource(t[0]);
-        edge.setDestination(t[1]);
-        edge.setDirected(false);
-        edge.putProperty("count", 1);
-        return edge;
-    }
+```java
+@Override
+public Element getElement(final String line) {
+    String[] t = line.split(",");
+    Edge edge = new Edge("data1");
+    edge.setSource(t[0]);
+    edge.setDestination(t[1]);
+    edge.setDirected(false);
+    edge.putProperty("count", 1);
+    return edge;
+}
+```
 
 First we take a line from the file as a String and split on `","` to get two Strings, one for each of the integers.
 Then we create a new Edge object with a label "data1". This label is the Edge's 'Group' (more on what the Group is a bit later in this section).
@@ -95,24 +101,28 @@ Finally we add a property called 'count' to our Edge. This is an integer and is 
 
 Now if you run the example you'll see that the first thing that's printed out is the individual Edges generated from the data file.
 
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=2, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=2, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
 
 #### Creating a Graph Object
 
 The next thing we do in `LoadAndQuery1` is create a Gaffer Graph:
 
-    Graph graph1 = new Graph.Builder()
-            .addSchema(getDataSchema(1))
-            .addSchema(getDataTypes(1))
-            .addSchema(getStoreTypes(1))
-            .storeProperties(getStoreProperties())
-            .build();
+```java
+Graph graph1 = new Graph.Builder()
+  .addSchema(getDataSchema(1))
+  .addSchema(getDataTypes(1))
+  .addSchema(getStoreTypes(1))
+  .storeProperties(getStoreProperties())
+  .build();
+```
 
 To do this we reference 3 files:
 
@@ -127,16 +137,18 @@ The DataSchema is a json document that describes the Elements in the Graph.
 
 The first section describes the Edges we just created in the DataGenerator:
 
-    "edges": {
-      "data1": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int"
-        }
-      }
+```json
+"edges": {
+  "data1": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int"
     }
+  }
+}
+```
 
 We have one Edge Group, "data1". The Group simply labels a particular type of Edge defined by its vertex types, directed flag and set of properties.
 
@@ -148,33 +160,37 @@ The DataTypes is a json document that describes the types of objects used by Ele
 
 First we'll look at `vertex.string`:
 
-    "vertex.string": {
-        "class": "java.lang.String",
-        "validateFunctions": [
-          {
-            "function": {
-              "class": "gaffer.function.simple.filter.Exists"
-            }
-          }
-        ]
-    }
+```json
+"vertex.string": {
+    "class": "java.lang.String",
+    "validateFunctions": [
+      {
+        "function": {
+          "class": "gaffer.function.simple.filter.Exists"
+        }
+      }
+    ]
+}
+```
 
 This basically says that any object of type `vertex.string` is a Java String. The validator says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any 'data1' Edge where the source and destination vertices are not a non-null String will be rejected.
 
 The property "count" on the 'data1' Edges is of type `count.int`:
 
-    "count.int": {
-      "class": "java.lang.Integer",
-      "validateFunctions": [
-        {
-          "function": {
-            "class": "gaffer.function.simple.filter.IsMoreThan",
-            "orEqualTo": true,
-            "value": 0
-          }
-        }
-      ]
+```json
+"count.int": {
+  "class": "java.lang.Integer",
+  "validateFunctions": [
+    {
+      "function": {
+        "class": "gaffer.function.simple.filter.IsMoreThan",
+        "orEqualTo": true,
+        "value": 0
+      }
     }
+  ]
+}
+```
 
 This says that any object of type `count.int` is a Java Integer. This time the validator mandates that the count object's value must be greater than or equal to 0. If we have a 'data1' Edge with a count that's not an Integer or is an Integer but has a value less than 0 it won't be loaded into the Graph.
 
@@ -182,16 +198,18 @@ This says that any object of type `count.int` is a Java Integer. This time the v
 
 The next file used to instantiate our Graph is the StoreTypes. For this example it is quite simple:
 
-    {
-      "types": {
-        "count.int": {
-          "position": "VALUE",
-          "aggregateFunction": {
-            "class": "gaffer.function.simple.aggregate.Sum"
-          }
-        }
+```json
+{
+  "types": {
+    "count.int": {
+      "position": "VALUE",
+      "aggregateFunction": {
+        "class": "gaffer.function.simple.aggregate.Sum"
       }
     }
+  }
+}
+```
 
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 
@@ -203,17 +221,21 @@ For the count type we also supply an aggregateFunction; `gaffer.function.simple.
 
 If you run `LoadAndQuery1` you'll see that the last thing that's printed to the console is:
 
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>3}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>2}}
-    Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>3}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
 
 The first of these returned Edges is an Edge from 1 to 2 with a count of 3.
 
 If you look in the data file, the pair '1,2' appears 3 times. When we generated the Edges we added a count for each of these and set it to 1 so we had 3 Edges from 1 to 2, each with a count of 1.
 
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
 
 We've used the 'Sum' aggregationFunction in the data Schema for the 'count' property so when we query for them these three Edges with counts of 1 are returned as a single Edge with a count of 3.
 
@@ -225,42 +247,50 @@ Finally we have the StoreProperties. As we said previously, this contains inform
 
 Now we've generated some Graph Edges and created a Graph, let's put the Edges in the Graph.
 
-    //add the edges to the graph
-    AddElements addElements = new AddElements.Builder()
-            .elements(elements)
-            .build();
+```java
+//add the edges to the graph
+AddElements addElements = new AddElements.Builder()
+        .elements(elements)
+        .build();
 
-    graph1.execute(addElements);
+graph1.execute(addElements);
+```
 
 To do anything with the Elements in a Gaffer Graph we use an 'Operation'. In this case our Operation is `AddElements`.
 
 Finally, we run a query to return all Edges in our Graph that contain the vertex "1". To do this we use a `GetRelatedEdges` Operation.
 
-    GetRelatedEdges query = new GetRelatedEdges.Builder()
-            .addSeed(new EntitySeed("1"))
-            .build();
+```java
+GetRelatedEdges query = new GetRelatedEdges.Builder()
+        .addSeed(new EntitySeed("1"))
+        .build();
 
-    for (Element e : graph1.execute(query)) {
-        System.out.println(e.toString());
-    }
+for (Element e : graph1.execute(query)) {
+    System.out.println(e.toString());
+}
+```
 
 #### Summary
 
 In this example we've taken some simple pairs of integers in a file and, using a DataGenerator, converted them into Gaffer Graph Edges with a "count" property:
 
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
-    Edge{source=2, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+Edge{source=2, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
 
 Then we loaded the Edges into a Gaffer Graph backed by a MockAccumuloStore and returned only the Edges containing the Vertex "1". In our DataSchema we specified that we should sum the "count" property on Edges of the same Group between the same pair of Vertices. We get the following Edges returned, with their "counts" summed:
 
-    Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>3}}
-    Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>2}}
-    Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='data1', properties={count=<java.lang.Integer>3}}
+Edge{source=1, destination=3, directed=false, group='data1', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=4, directed=false, group='data1', properties={count=<java.lang.Integer>1}}
+```
 
 ### Example 2 - `gaffer.example.gettingstarted.analytic.LoadAndQuery2`
 
@@ -270,15 +300,17 @@ If you look in the data file for this example, `src/main/resources/example/getti
 
 It's worth noting that in the data file the same pairs sometimes appear more than once but with different colour labels:
 
-    1,2,red
-    1,2,green
-    1,2,yellow
-    1,2,red
-    1,2,green
-    1,3,red
-    1,3,green
-    1,4,red
-    2,3,green
+```csv
+1,2,red
+1,2,green
+1,2,yellow
+1,2,red
+1,2,green
+1,3,red
+1,3,green
+1,4,red
+2,3,green
+```
 
 #### Graph Elements
 
@@ -286,46 +318,50 @@ Like the previous example, we use a DataGenerator to turn each line of the file 
 
 As before, we add a "count" property to each Edge but this time we use the colour label on each row of the file as the Group of the Edge. We get these Gaffer Edges fomr our data file:
 
-    Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='yellow', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=2, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='yellow', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=2, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+```
 
 #### Schemas
 
 Because we now have multiple Groups, the DataSchema, `src/main/resources/example/gettingstarted/schema2/dataSchema.json`, is different to the previous example. We've still got the same types defined in the DataTypes and StoreTypes files, but we've now got more Edges:
 
-    "edges": {
-      "red": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int"
-        }
-      },
-      "yellow": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int"
-        }
-      },
-      "green": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int"
-        }
-      }
+```json
+"edges": {
+  "red": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int"
     }
+  },
+  "yellow": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int"
+    }
+  },
+  "green": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int"
+    }
+  }
+}
+```
 
 The StoreProperties haven't changed because we are using exactly the same Store as before, we're just putting different data into it.
 
@@ -337,41 +373,49 @@ This time we'll run 2 queries using `GetRelatedEdges`.
 
 The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "1"
 
-    GetRelatedEdges getRelatedEdges = new GetRelatedEdges.Builder()
-             .addSeed(new EntitySeed("1"))
-             .build();
+```java
+GetRelatedEdges getRelatedEdges = new GetRelatedEdges.Builder()
+         .addSeed(new EntitySeed("1"))
+         .build();
 
-     for (Element e : graph2.execute(getRelatedEdges)) {
-         System.out.println(e.toString());
-     }
+ for (Element e : graph2.execute(getRelatedEdges)) {
+     System.out.println(e.toString());
+ }
+```
 
 and get
 
-    Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>2}}
-    Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}}
-    Edge{source=1, destination=2, directed=false, group='yellow', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=2, directed=false, group='yellow', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='green', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+```
 
 The "count" properties are still aggregated but only withing each Group.
 
 Our second query is to return all "red" Edges. We still use the `GetRelatedEdges` Operation like before but this time we add a `View` to it:
 
-    View view = new View.Builder()
-            .edge("red")
-            .build();
-    getRelatedEdges.setView(view);
+```java
+View view = new View.Builder()
+        .edge("red")
+        .build();
+getRelatedEdges.setView(view);
 
-    for (Element e : graph2.execute(getRelatedEdges)) {
-        System.out.println(e.toString());
-    }
+for (Element e : graph2.execute(getRelatedEdges)) {
+    System.out.println(e.toString());
+}
+```
 
 and only get the "red" Edges containing Vertex "1" with their counts aggregated:
 
-    Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}}
-    Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}}
+```
 
 Compare these results with the ones from the previous query.
 
@@ -385,70 +429,78 @@ Each row in our data file, `src/main/resources/example/gettingstarted/data/data3
 
 Using `gaffer.example.gettingstarted.generator.DataGenerator3` we add the visibility label as a new property, a Java String, on the Edges:
 
-    Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='green', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
-    Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
-    Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='green', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
-    Edge{source=1, destination=4, directed=false, group='yellow', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
+```
+Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='green', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
+Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
+Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='green', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
+Edge{source=1, destination=4, directed=false, group='yellow', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
+```
 
 Because we've added an extra property we need to add it to the DataSchema - `src/main/resources/example/gettingstarted/schema3/dataSchema.json`.
 
 All the edges get a new "visibility" property:
 
-    "edges": {
-      "red": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int",
-          "visibility" : "visibility.string"
-        }
-      },
-      "yellow": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int",
-          "visibility" : "visibility.string"
-        }
-      },
-      "green": {
-        "source": "vertex.string",
-        "destination": "vertex.string",
-        "directed": "false",
-        "properties": {
-          "count": "count.int",
-          "visibility" : "visibility.string"
-        }
-      }
+```json
+"edges": {
+  "red": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int",
+      "visibility" : "visibility.string"
     }
+  },
+  "yellow": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int",
+      "visibility" : "visibility.string"
+    }
+  },
+  "green": {
+    "source": "vertex.string",
+    "destination": "vertex.string",
+    "directed": "false",
+    "properties": {
+      "count": "count.int",
+      "visibility" : "visibility.string"
+    }
+  }
+}
+```
 
 and we've defined a new type in DataTypes:
 
-    "visibility.string": {
-      "class": "java.lang.String",
-      "validateFunctions": [
-        {
-          "function": {
-            "class": "gaffer.function.simple.filter.Exists"
-          }
-        }
-      ]
+```json
+"visibility.string": {
+  "class": "java.lang.String",
+  "validateFunctions": [
+    {
+      "function": {
+        "class": "gaffer.function.simple.filter.Exists"
+      }
     }
+  ]
+}
+```
 
 which is a Java String and must be non-null to be loaded into the Graph.
 
 We've also updated the StoreTypes and specified that the visibility property is aggregated using the `gaffer.function.simple.aggregate.ComparableMax` function.
 
-    "visibility.string": {
-      "position": "VISIBILITY",
-      "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
-      "aggregateFunction": {
-        "class": "gaffer.function.simple.aggregate.ComparableMax"
-      } 
-    }
+```json
+"visibility.string": {
+  "position": "VISIBILITY",
+  "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
+  "aggregateFunction": {
+    "class": "gaffer.function.simple.aggregate.ComparableMax"
+  } 
+}
+```
 
 The rest of the walk through of the getting started example is coming soon.
