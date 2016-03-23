@@ -17,11 +17,15 @@ Firstly to use the accumulo-store you will need an Accumulo cluster setup and wo
 
 clone the project with:
 
-    git clone https://github.com/GovernmentCommunicationsHeadquarters/Gaffer
+```sh
+git clone https://github.com/GovernmentCommunicationsHeadquarters/Gaffer
+```
 
 Then run:
 
-    mvn clean package
+```sh
+mvn clean package
+```
 
 You can then find the desired jar in the accumulo-store projects target directory.
 
@@ -38,43 +42,45 @@ There are many properties that can be added to the store properties but many hav
 You should consider and set these options yourself in order for the accumulo-store to properly function
 
 #### Required:
+```
+accumulo.instance - The name of the Accumulo cluster you wish to connect to.
 
-    accumulo.instance - The name of the Accumulo cluster you wish to connect to.
+accumulo.zookeepers - A comma separated list of zookeeper servers and ports in the format {hostname}:{port}.
 
-    accumulo.zookeepers - A comma separated list of zookeeper servers and ports in the format {hostname}:{port}.
+accumulo.table - The name of the Accumulo table to be used by gaffer.
 
-    accumulo.table - The name of the Accumulo table to be used by gaffer.
+accumulo.user - The Accumulo user you wish to connect as.
 
-    accumulo.user - The Accumulo user you wish to connect as.
-
-    accumulo.password - The password for the Accumulo user provided above.
+accumulo.password - The password for the Accumulo user provided above.
+```
 
 #### Optional:
 
-    gaffer.store.accumulo.keypackage.class - The qualified name (package.subpackage.className.class) of the Class to be used as the keypackage. By default the ByteEntityKeyPackage will be used.
+```
+gaffer.store.accumulo.keypackage.class - The qualified name (package.subpackage.className.class) of the Class to be used as the keypackage. By default the ByteEntityKeyPackage will be used.
 
-    accumulo.ageOffTimeInDays - The number of day's data should be retained. By default this will be 365.
+accumulo.ageOffTimeInDays - The number of day's data should be retained. By default this will be 365.
 
-    accumulo.batchScannerThreads - The number of threads to use in the Accumulo batch scanners. By default this will be 10.
+accumulo.batchScannerThreads - The number of threads to use in the Accumulo batch scanners. By default this will be 10.
 
-    accumulo.entriesForBatchScanner - The max number of items that should be read into an Accumulo batch scanner at any one time. By default this will be 50000.
+accumulo.entriesForBatchScanner - The max number of items that should be read into an Accumulo batch scanner at any one time. By default this will be 50000.
 
-    accumulo.clientSideBloomFilterSize - The size in bytes that should be used for the creation of bloom filters on the client's side. By default this will be 838860800.
+accumulo.clientSideBloomFilterSize - The size in bytes that should be used for the creation of bloom filters on the client's side. By default this will be 838860800.
 
-    accumulo.falsePositiveRate - The allowable rate of false positives for bloom filter. By default this will be 0.0002.
+accumulo.falsePositiveRate - The allowable rate of false positives for bloom filter. By default this will be 0.0002.
 
-    accumulo.maxBloomFilterToPassToAnIterator - The size in bytes that should be used for the creation of bloom filters on the server side. By default this will be 8388608.
+accumulo.maxBloomFilterToPassToAnIterator - The size in bytes that should be used for the creation of bloom filters on the server side. By default this will be 8388608.
 
-    accumulo.maxBufferSizeForBatchWriterInBytes - The memory buffer size in bytes that should be used for the Accumulo batch writers. By default this will be 1000000.
+accumulo.maxBufferSizeForBatchWriterInBytes - The memory buffer size in bytes that should be used for the Accumulo batch writers. By default this will be 1000000.
 
-    accumulo.maxTimeOutForBatchWriterInMilliseconds - The time out/latency that should be used for the Accumulo batch writers. By default this value will be 1000 (1 second).
+accumulo.maxTimeOutForBatchWriterInMilliseconds - The time out/latency that should be used for the Accumulo batch writers. By default this value will be 1000 (1 second).
 
-    accumulo.numThreadsForBatchWriter - The number of threads that should be used for the Accumulo batch writers. By default this will be 10.
+accumulo.numThreadsForBatchWriter - The number of threads that should be used for the Accumulo batch writers. By default this will be 10.
 
-    accumulo.splits.file.path - The path in HDFS of a splits file to be created/overwritten when doing a bulk load operation when using the accumulo-store's built in partitioner strategy. By default this file will be written to /data/splits.txt.
+accumulo.splits.file.path - The path in HDFS of a splits file to be created/overwritten when doing a bulk load operation when using the accumulo-store's built in partitioner strategy. By default this file will be written to /data/splits.txt.
 
-    accumulo.file.replication - The replication factor to be applied to tables created by gaffer (when loading into a table the first time). By default the table will use your general Accumulo settings value.
-
+accumulo.file.replication - The replication factor to be applied to tables created by gaffer (when loading into a table the first time). By default the table will use your general Accumulo settings value.
+```
 
 ## Accumulo Store features
 
