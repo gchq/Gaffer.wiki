@@ -509,7 +509,17 @@ The code is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https:/
 The [data] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/resources/example/gettingstarted/data/data4.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt` and consists of pairs of integers as usual, but this time we have an extra value associated with each pair:
 
 ```csv
-1,2,6 1,2,9 1,2,12 1,2,5 1,2,77 1,2,99 1,2,3 1,2,12 1,3,2 1,3,77 1,3,51
+1,2,6
+1,2,9
+1,2,12
+1,2,5
+1,2,77
+1,2,99
+1,2,3
+1,2,12
+1,3,2
+1,3,77
+1,3,51
 ```
 From this we’ll create edges with a `”count”` property as usual and an additional property, we’ll call it `”thing”` derived from the third value in the data file:
 
@@ -541,21 +551,31 @@ Now we’ll add a new property to these results at query time. This is an exampl
 To do this we create an [`ElementTransformer`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/function/ElementTransformer.html):
 
 ```java
-ElementTransformer mean = new ElementTransformer.Builder()         .select("thing", "count")         .project("mean")         .execute(new MeanTransform())         .build();
-
+         ElementTransformer mean = new ElementTransformer.Builder()
+                .select("thing", "count")
+                .project("mean")
+                .execute(new MeanTransform())
+                .build();
 ```
 This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [`Function`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [`Transform`] () function; in this case [`MeanTransform`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/function/MeanTransform.java).
 
 We add the new `”mean”` property to the result Edge set using a `ViewElementDefinition`:
 
 ```java
-ViewElementDefinition viewElementDefinition = new ViewElementDefinition.Builder()         .transientProperty("mean", Float.class)         .transformer(mean)         .build();
+ViewElementDefinition viewElementDefinition = new ViewElementDefinition.Builder()
+                .transientProperty("mean", Float.class)
+                .transformer(mean)
+                .build();
 ```
 
 and then creating a `View` as we’ve done before:
 
 ```java
-View view = new View.Builder()         .edge("data", viewElementDefinition)         .build();  getRelatedEdges.setView(view);
+        View view = new View.Builder()
+                .edge("data", viewElementDefinition)
+                .build();
+
+        getRelatedEdges.setView(view);
 ```
 If you run the query you’ll get:
 
