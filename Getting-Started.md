@@ -34,7 +34,7 @@ We've written some [simple examples] (https://github.com/GovernmentCommunication
 
 These examples demonstrate the basic functionality of Gaffer on Accumulo.
 
-First you'll need to download and build the Gaffer source code: clone the Github repository and run `mvn clean install` in the top level directory (where `pom.xml` is).
+First you'll need to download and build the Gaffer source code: clone the Github repository and run `mvn clean install -P exampleJar` in the top level directory (where `pom.xml` is).
 
 Then load the Gaffer project into your favourite IDE.
 
