@@ -12,6 +12,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+## Contents
+1. [Git branching model](#git-branching-model)
+2. [Issue workflow](#issue-workflow)
+3. [Releases](#releases)
+
 ## Git branching model
 We have adopted the following branching strategy: [Git Branching Model](http://nvie.com/files/Git-branching-model.pdf)
 
@@ -50,4 +55,3 @@ We have adopted the following branching strategy: [Git Branching Model](http://n
 * Update the Javadoc
  * `git checkout gaffer2-[version]`
  * `mvn clean install javadoc:javadoc scm-publish:publish-scm`
-
