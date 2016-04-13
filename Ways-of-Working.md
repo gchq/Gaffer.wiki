@@ -49,5 +49,5 @@ We have adopted the following branching strategy: [Git Branching Model](http://n
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
 * Update the Javadoc
  * `git checkout gaffer2-[version]`
- * `mvn clean javadoc:javadoc scm-publish:publish-scm`
+ * `mvn clean install javadoc:javadoc scm-publish:publish-scm`
 
