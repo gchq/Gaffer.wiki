@@ -35,7 +35,7 @@ You have now deployed the core of gaffer and it is ready to be used, however bef
 
 It is recommended you deploy the simple-functions-library and the simple-serialisation-library these libraries contain common components that can be used for a wide range of filtering and aggregation functions as well as serialisation methods for commonly used data types.
 
-Which serialisers and function to use should become apparent while you write your schemas TODO LINK TO GETTING STARTED GUIDE.
+Which serialisers and function to use should become apparent while you write your schemas see [Getting Started](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Getting-Started#creating-a-graph-object).
 
 The next thing to do is to set-up your store properties for Accumulo,
 There are many properties that can be added to the store properties but many have sensible defaults in case they are not provided.
