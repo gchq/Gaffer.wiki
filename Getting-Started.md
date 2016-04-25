@@ -12,6 +12,15 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+## Contents
+1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
+2. [Examples](#examples)
+  1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
+  2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
+  3. [Example 3 - Filtering](#example-3---filtering)
+  4. [Example 4 - Transforms](#example-4---transforms)
+  5. [Example 5 - Visibilities](#example-5---visibilities)
+
 ## A *Very* Short Introduction to Gaffer
 
 NOTE - This getting started guide is a work in progress and refers to code still in development on branch [G14-user-guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide).
@@ -40,7 +49,7 @@ Then load the Gaffer project into your favourite IDE.
 
 The [examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
 
-### Example 1 - Load some data and run a simple query.
+### Example 1 - Load some data and run a simple query
 
 The code for this example is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
