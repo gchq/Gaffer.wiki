@@ -566,7 +566,7 @@ To do this we create an [`ElementTransformer`] (http://governmentcommunicationsh
                 .execute(new MeanTransform())
                 .build();
 ```
-This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [`Function`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [`TransformFunction`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case [`MeanTransform`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/function/transformMeanTransform.java).
+This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [`Function`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [`TransformFunction`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case [`MeanTransform`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/G14-user-guide/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
 
 We add the new `”mean”` property to the result Edge set using a `ViewElementDefinition`:
 
