@@ -24,7 +24,9 @@ We have adopted the following branching strategy: [Git Branching Model](http://n
 
 ## Issues 
 Where possible a pull request should correlate to a single GitHub issue. An issue should relate to a single functional or non-functional change - changes to alter/improve other pieces of functionality should be addressed in a separate issue in order to keep reviews atomic.
-The reasoning behind code changes should be documented in the GitHub issue. If a code change requires users of Gaffer to make changes in order for them to adopt it then the issue should be labelled 'migration-required' and a comment should be added similar to:
+The reasoning behind code changes should be documented in the GitHub issue. 
+All resolved issues should be included in the next GitHub milestone, this enables releases to be linked to the included issues.
+If a code change requires users of Gaffer to make changes in order for them to adopt it then the issue should be labelled 'migration-required' and a comment should be added similar to:
 ```md
 ### Migration Steps
 
