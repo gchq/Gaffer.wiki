@@ -35,7 +35,7 @@ If a code change requires users of Gaffer to make changes in order for them to a
 
 #### Workflow
 * Assign yourself to the issue
-* Create a new branch off develop using pattern: G[issue number]-[issue-title]
+* Create a new branch off develop using pattern: gh-[issue number]-[issue-title]
 * Commit your changes prefixing your commit title with: gh-[issue-number] - [commit title]
 * Check your changes
 * Create a pull request to merge your branch into develop (and assign label pr:required to your issue)
