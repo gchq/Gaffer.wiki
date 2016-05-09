@@ -111,7 +111,7 @@ public void should[DoSomething|ReturnSomething] {
 * Tag the release using pattern gaffer2-[version]-RC1
  * `git tag gaffer2-[version]-RC1`
  * `git push --tags`
-* Merge the release branch into develop and update the version in pom files on the develop branch to [next version]-SNAPSHOT
+* Merge the release branch into develop and update the version in pom files on the develop branch to [next version]-SNAPSHOT. This will need to be done via a separate branch and merged into develop - e.g 'update-develop-version'.
 * Test the release
 * Make any changes required by creating issues, branching off the release branch and creating pull requests.
 * Tag the next RC
