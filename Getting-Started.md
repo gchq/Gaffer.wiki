@@ -23,8 +23,6 @@ limitations under the License.
 
 ## A *Very* Short Introduction to Gaffer
 
-NOTE - This getting started guide is a work in progress and refers to code still in development on branch [develop](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/develop).
-
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
 To do this you need to do a few things:
@@ -37,7 +35,7 @@ To do this you need to do a few things:
 
 When you've done these things you can write java applications to load and query the data.
 
-We've written some [simple examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/develop/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
+We've written some [simple examples] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/master/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
 
 ## Examples
 
@@ -47,17 +45,17 @@ First you'll need to download and build the Gaffer source code: clone the Github
 
 Then load the Gaffer project into your favourite IDE.
 
-The [examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/develop/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
+The [examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/master/example/src/main/java/gaffer/example/gettingstarted/analytic) are in the `gaffer.example.gettingstarted.analytic` package. They are designed to be run as java applications in your IDE.
 
 ### Example 1 - Load some data and run a simple query
 
-The code for this example is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
+The code for this example is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
 We'll walk through it in some detail.
 
 First, let’s do the most basic thing; take some data from a file, load it into a `MockAccumuloStore` and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the `DataGenerators`, `DataSchemas`, `StoreSchemas` and `StoreProperties` we introduced in the previous section.
 
-The [data](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/data/data1.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt`. If you look in there you'll see that it's just some pairs of integers:
+The [data](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/data.txt) for this example is in `src/main/resources/example/gettingstarted/1/data.txt`. If you look in there you'll see that it's just some pairs of integers:
 
 ```csv
 1,2
@@ -81,7 +79,7 @@ for (String s : DataUtils.getDataFromFile(DATA_1_PATH)) {
 }
 ```
 
-The easiest way to see how we do this is to look at [`gaffer.example.gettingstarted.generator.DataGenerator1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/generator/DataGenerator1.java).
+The easiest way to see how we do this is to look at [`gaffer.example.gettingstarted.generator.DataGenerator1`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/generator/DataGenerator1.java).
 
 The `getElement` method takes a line from the data file as a String and returns a Gaffer [`Edge`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/Edge.html):
 
@@ -124,10 +122,10 @@ Edge{source=2, destination=3, directed=false, group='data1', properties={count=<
 The next thing we do in `LoadAndQuery1` is create a Gaffer [`Graph`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/graph/Graph.html):
 
 ```java
-setDataSchemaLocation("/example/gettingstarted/schema1/dataSchema.json");
-setDataTypesLocation("/example/gettingstarted/schema1/dataTypes.json");
-setStoreTypesLocation("/example/gettingstarted/schema1/storeTypes.json");
-setStorePropertiesLocation("/example/gettingstarted/properties/mockaccumulostore.properties");
+setDataSchemaLocation("/example/gettingstarted/1/schema/dataSchema.json");
+setDataTypesLocation("/example/gettingstarted/1/schema/dataTypes.json");
+setStoreTypesLocation("/example/gettingstarted/1/schema/storeTypes.json");
+setStorePropertiesLocation("/example/gettingstarted/mockaccumulostore.properties");
 
 Graph graph1 = new Graph.Builder()
       .addSchema(getDataSchema())
@@ -139,10 +137,10 @@ Graph graph1 = new Graph.Builder()
 
 To do this we reference 4 files:
 
-- A DataSchema at `src/main/resources/example/gettingstarted/schema1/dataSchema.json`
-- A DataTypes file at `src/main/resources/example/gettingstarted/schema1/dataTypes.json`
-- A StoreTypes file at `src/main/resources/example/gettingstarted/schema1/storeTypes.json`
-- A StoreProperties file at `src/main/resources/example/gettingstarted/properties/mockaccumulostore.properties`
+- A DataSchema at `src/main/resources/example/gettingstarted/1/schema/dataSchema.json`
+- A DataTypes file at `src/main/resources/example/gettingstarted/1/schema/dataTypes.json`
+- A StoreTypes file at `src/main/resources/example/gettingstarted/1/schema/storeTypes.json`
+- A StoreProperties file at `src/main/resources/example/gettingstarted/mockaccumulostore.properties`
 
 You'll notice that the `DataSchema`, `DataTypes` and `StoreTypes` are added to the Graph using the same method, `addSchema`. They can all be combined into a single file or broken into multiple parts, each added to the Graph using the `addSchema` method. However in these examples we'll keep the logical separation into `DataSchema`, `DataTypes` and `StoreTypes` because this helps to illustrate the different roles that the schemas fulfil. 
 
@@ -309,11 +307,11 @@ Edge{source=1, destination=4, directed=false, group='data1', properties={count=<
 
 ### Example 2 - Querying for specific Groups
 
-The code for this example is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery2`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
+The code for this example is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery2`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
 This time we'll see at what happens when we have more than one Group.
 
-If you look in the data file for this example, `src/main/resources/example/gettingstarted/data/data1.txt`, you'll see that we have simple pairs of integers as before but now each pair has a colour as well.
+If you look in the data file for this example, `src/main/resources/example/gettingstarted/1/data.txt`, you'll see that we have simple pairs of integers as before but now each pair has a colour as well.
 
 It's worth noting that in the data file the same pairs sometimes appear more than once but with different colour labels:
 
@@ -349,7 +347,7 @@ Edge{source=2, destination=3, directed=false, group='green', properties={count=<
 
 #### Schemas
 
-Because we now have multiple Groups, the DataSchema, `src/main/resources/example/gettingstarted/schema2/dataSchema.json`, is different to the previous example. We've still got the same types defined in the DataTypes and StoreTypes files, but we've now got more Edges:
+Because we now have multiple Groups, the DataSchema, `src/main/resources/example/gettingstarted/2/schema/dataSchema.json`, is different to the previous example. We've still got the same types defined in the DataTypes and StoreTypes files, but we've now got more Edges:
 
 ```json
 "edges": {
@@ -442,7 +440,7 @@ We'll explore the `View` in more detail over the next few examples.
 
 In this example we’ll query for some Edges and filter the results based on the aggregated value of a property.
 
-The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
+The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
 
 The Edges we generate are similar to example 1. We’ll just take some pairs of integers, create Edges with Group `”data1”` and a `”count”` property:
@@ -484,7 +482,7 @@ We do this using a View and [`ViewElementDefinitions`] (http://governmentcommuni
         getRelatedEdges.setView(view);
 ```
 
-In the dataTypes file we specify validation conditions. If you look in the [dataTypes] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/schema3/dataTypes.json) for this example you’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
+In the dataTypes file we specify validation conditions. If you look in the [dataTypes] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/3/schema/dataTypes.json) for this example you’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
 
 ```json
 "count.int": {
@@ -513,9 +511,9 @@ Edge{source=1, destination=2, directed=false, group='data1', properties={count=<
 
 In this example we’ll look at how to query for a some Edges and then add a new property to the Edges in the result set.
 
-The code is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
+The code is at [`gaffer.example.gettingstarted.analytic.LoadAndQuery3`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
-The [data] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/data/data4.txt) for this example is in `src/main/resources/example/gettingstarted/data/data1.txt` and consists of pairs of integers as usual, but this time we have an extra value associated with each pair:
+The [data] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/4/data.txt) for this example is in `src/main/resources/example/gettingstarted/1/data.txt` and consists of pairs of integers as usual, but this time we have an extra value associated with each pair:
 
 ```csv
 1,2,6
@@ -566,7 +564,7 @@ To do this we create an [`ElementTransformer`] (http://governmentcommunicationsh
                 .execute(new MeanTransform())
                 .build();
 ```
-This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [`Function`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [`TransformFunction`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case [`MeanTransform`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
+This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [`Function`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [`TransformFunction`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case [`MeanTransform`] (https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
 
 We add the new `”mean”` property to the result Edge set using a `ViewElementDefinition`:
 
@@ -596,16 +594,16 @@ Comparing with the previous query we’ve now got a new `”mean”` property on
 
 ### Example 5 - Visibilities
 
-The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
+The code is in [`gaffer.example.gettingstarted.analytic.LoadAndQuery5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 In this example we'll add a visibility to our Edges so that we can control access to them.
 
-Each row in our data file, [`src/main/resources/example/gettingstarted/data/data5.txt`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/data/data5.txt), is a pair of integers with a colour label and a visibility. The visibility is either `"public"` or `"private"`. Anyone should be able to see Edges labelled `"public"` but only those with the correct credentials should be able to see `"private"` Edges. Of course, those allowed to access `"private"` Edges can also see `"public"` Edges.
+Each row in our data file, [`src/main/resources/example/gettingstarted/5/data.txt`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/5/data.txt), is a pair of integers with a colour label and a visibility. The visibility is either `"public"` or `"private"`. Anyone should be able to see Edges labelled `"public"` but only those with the correct credentials should be able to see `"private"` Edges. Of course, those allowed to access `"private"` Edges can also see `"public"` Edges.
 
 First we'll have a step through of the code and see what happens when we run it. Then we'll go into a bit more detail about how it all works.
 
-Take a look in [`gaffer.example.gettingstarted.analytic.LoadAndQuery5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
+Take a look in [`gaffer.example.gettingstarted.analytic.LoadAndQuery5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
-Using [`gaffer.example.gettingstarted.generator.DataGenerator5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/generator/DataGenerator5.java) we add the visibility label as a new property, a Java String, on the Edges:
+Using [`gaffer.example.gettingstarted.generator.DataGenerator5`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/generator/DataGenerator5.java) we add the visibility label as a new property, a Java String, on the Edges:
 
 ```
 Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>1}}
@@ -616,7 +614,7 @@ Edge{source=1, destination=4, directed=false, group='green', properties={visibil
 Edge{source=1, destination=4, directed=false, group='yellow', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}}
 ```
 
-Because we've added an extra property we need to add it to the DataSchema at [`src/main/resources/example/gettingstarted/schema5/dataSchema.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/schema5/dataSchema.json).
+Because we've added an extra property we need to add it to the DataSchema at [`src/main/resources/example/gettingstarted/5/schema/dataSchema.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/5/schema/dataSchema.json).
 
 All the edges get a new `"visibility"` property:
 
@@ -652,7 +650,7 @@ All the edges get a new `"visibility"` property:
 }
 ```
 
-and we've defined a new `"visibility.string"` type in [`src/main/resources/example/gettingstarted/schema5/dataTypes.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/schema5/dataTypes.json).:
+and we've defined a new `"visibility.string"` type in [`src/main/resources/example/gettingstarted/5/schema/dataTypes.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/5/schema/dataTypes.json).:
 
 ```json
 "visibility.string": {
@@ -669,7 +667,7 @@ and we've defined a new `"visibility.string"` type in [`src/main/resources/examp
 
 which is a Java String and must be non-null to be loaded into the Graph.
 
-We've also updated the [`src/main/resources/example/gettingstarted/schema5/storeTypes.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/resources/example/gettingstarted/schema5/storeTypes.json). and specified that the visibility property is aggregated using the [`gaffer.example.gettingstarted.function.aggregate.VisibilityAggregator`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
+We've also updated the [`src/main/resources/example/gettingstarted/5/schema/storeTypes.json`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/5/schema/storeTypes.json). and specified that the visibility property is aggregated using the [`gaffer.example.gettingstarted.function.aggregate.VisibilityAggregator`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
 
 ```json
 "visibility.string": {
@@ -737,7 +735,7 @@ Accumulo is a key value store, but the key has some structure, consisting of a n
 * Column Visibility
 * TimeStamp
 
-The AccumuloStore requires some way of mapping parts of a Gaffer Element into an Accumulo Row. This is done using a [gaffer.accumulostore.key.AccumuloKeyPackage](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/accumulo-store/src/main/java/gaffer/accumulostore/key/AccumuloKeyPackage.java) and the `storeTypes.json`. Let’s take a look at the `storeTypes.json` file for this example:
+The AccumuloStore requires some way of mapping parts of a Gaffer Element into an Accumulo Row. This is done using a [gaffer.accumulostore.key.AccumuloKeyPackage](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/accumulo-store/src/main/java/gaffer/accumulostore/key/AccumuloKeyPackage.java) and the `storeTypes.json`. Let’s take a look at the `storeTypes.json` file for this example:
 
 ```json
 {
@@ -762,7 +760,7 @@ You’ll see that there’s a `position` that tells Gaffer where to put the prop
 
 The `AccumuloKeyPackage` fixes what’s written into the RowId and Column Family. For an Edge, the vertices go in the RowId and the group goes in the Column Family. For an Entity, the vertex goes in the RowId and the Group in the Column Family. (More on Entities in future examples). 
 
-We’ve override the default serialisation for the `visibility.string` type to use our own custom serialiser for the visibility property: [`gaffer.example.gettingstarted.serialiser.VisibilitySerialiser`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java). To see how this works we need to understand how Accumulo’s row level security works, at least at a high level.
+We’ve override the default serialisation for the `visibility.string` type to use our own custom serialiser for the visibility property: [`gaffer.example.gettingstarted.serialiser.VisibilitySerialiser`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java). To see how this works we need to understand how Accumulo’s row level security works, at least at a high level.
 
 #####Accumulo's Visibility Column and Visibility Serialisers
 
@@ -844,7 +842,7 @@ Edge{source=1, destination=2, directed=false, group='red', properties={visibilit
 Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}} 
 Edge{source=1, destination=4, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
 ```
-To do this we need to use a custom aggregator function: [`gaffer.example.gettingstarted.function.VisibilityAggregator`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/develop/example/src/main/java/gaffer/example/gettingstarted/function/VisibilityAggregator.java). If you look at this function you’ll see that it does just what we described above - takes a set of visibilities and returns `private` if one or more are `private` and public otherwise. (Notice it also complains if there is a visibility which is not `public` or `private`).
+To do this we need to use a custom aggregator function: [`gaffer.example.gettingstarted.function.VisibilityAggregator`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/VisibilityAggregator.java). If you look at this function you’ll see that it does just what we described above - takes a set of visibilities and returns `private` if one or more are `private` and public otherwise. (Notice it also complains if there is a visibility which is not `public` or `private`).
 
 We supply this aggregator function in `storeTypes.json` with the `visibility.string` type:
 
