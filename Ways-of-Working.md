@@ -117,7 +117,7 @@ public void should[DoSomething|ReturnSomething] {
 * Tag the next RC
 * When no further bugs create a pull request to merge the release branch into master
 * Tag the release gaffer2-[version]
-* Create a release in GitHub containing links to the resolved issues, similar to:
+* Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
 ```
 [0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)
