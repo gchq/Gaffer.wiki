@@ -15,7 +15,7 @@
 
 AddElements example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
 Using this simple directed graph:
 ```
@@ -84,7 +84,7 @@ This operation can also be written in JSON:
 
 GenerateElements example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
 
 Using this simple directed graph:
 ```
@@ -169,7 +169,7 @@ This operation can also be written in JSON:
 
 GenerateObjects example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
 
 Using this simple directed graph:
 ```
@@ -295,7 +295,7 @@ This operation can also be written in JSON:
 
 GetAdjacentEntitySeeds example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
 
 Using this simple directed graph:
 ```
@@ -445,7 +445,7 @@ This operation can also be written in JSON:
 
 GetAllEdges example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
 
 Using this simple directed graph:
 ```
@@ -532,7 +532,7 @@ This operation can also be written in JSON:
 
 GetAllElements example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
 
 Using this simple directed graph:
 ```
@@ -645,7 +645,7 @@ This operation can also be written in JSON:
 
 GetAllEntities example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
 
 Using this simple directed graph:
 ```
@@ -731,7 +731,7 @@ This operation can also be written in JSON:
 
 GetEdgesBySeed example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
 
 Using this simple directed graph:
 ```
@@ -845,7 +845,7 @@ This operation can also be written in JSON:
 
 GetElementsSeed example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsSeed.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsSeed.html).
 
 Using this simple directed graph:
 ```
@@ -974,7 +974,7 @@ This operation can also be written in JSON:
 
 GetEntitiesBySeed example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
 
 Using this simple directed graph:
 ```
@@ -1080,7 +1080,7 @@ This operation can also be written in JSON:
 
 GetRelatedEdges example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 Using this simple directed graph:
 ```
@@ -1211,7 +1211,7 @@ This operation can also be written in JSON:
 
 GetRelatedElements example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
 
 Using this simple directed graph:
 ```
@@ -1363,7 +1363,7 @@ This operation can also be written in JSON:
 
 GetRelatedEntities example
 -----------------------------------------------
-See: [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html)
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
 
 Using this simple directed graph:
 ```
