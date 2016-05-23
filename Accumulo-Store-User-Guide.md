@@ -436,3 +436,11 @@ The accumulo-store merges any records where their keys are the same (minus times
 If you are basing your expected number of entries on the reduce phase output records of a bulk import job see the operation notes: addElementsFromHdfsOperation:
 
 For reasons why your expected and actual entries number may validly differ.
+
+
+### My hadoop cluster has lost a file due to a NameNode failure. How can I remove the file?
+
+There's a utility that will check every file reference and ensure that the file exists in HDFS. Optionally, it will remove the reference:
+```bash
+/bin/accumulo org.apache.accumulo.server.util.RemoveEntriesForMissingFiles
+```
