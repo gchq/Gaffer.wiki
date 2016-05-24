@@ -106,17 +106,61 @@ public void should[DoSomething|ReturnSomething] {
 
 ## Releases
 * All issues included in the release should be marked with the relevant milestone
-* Create a new branch from develop using pattern release-[version]
-* Remove SNAPSHOT from version in pom files
-* Tag the release using pattern gaffer2-[version]-RC1
- * `git tag gaffer2-[version]-RC1`
- * `git push --tags`
-* Merge the release branch into develop and update the version in pom files on the develop branch to [next version]-SNAPSHOT. This will need to be done via a separate branch and merged into develop - e.g 'update-develop-version'.
+* Run the following (assuming develop is ahead of master):
+  
+  ```bash
+  # Define variables for the current and next version
+  export GAF_VER=[release version]
+  export GAF_NEXT_VER=[next release version]
+
+  # Create release branch
+  git reset --hard
+  git checkout develop
+  git pull
+  git checkout -b release-$GAF_VER
+
+  # Run following the release:prepare goal to update the pom version and tag the code - when prompted enter [release version]-RC1 for the version.
+  mvn release:prepare release:clean 
+  
+  # Update develop branch
+  git checkout release-$GAF_VER
+  git pull
+  git checkout develop
+  git checkout -b develop-$GAF_NEXT_VER
+  git merge release-$GAF_VER
+  mvn release:update-versions -DdevelopmentVersion=$GAF_NEXT_VER-SNAPSHOT
+  git add .
+  git commit -m 'Updated version to $GAF_NEXT_VER-SNAPSHOT'
+  git push -u origin develop-$GAF_NEXT_VER
+  # Finally create a pull request in GitHub to merge develop-$GAF_NEXT_VER into develop (then delete the temporary develop-$GAF_NEXT_VER branch.
+  ```
 * Test the release
-* Make any changes required by creating issues, branching off the release branch and creating pull requests.
-* Tag the next RC
-* When no further bugs create a pull request to merge the release branch into master
-* Tag the release gaffer2-[version]
+* Make any changes required by creating issues, branching off the release branch and creating pull requests back into the release branch.
+* Release the next RC version using the following and when prompted for the version enter $GAF_VER-RC[next RC version]:
+
+  ```bash
+  git reset --hard
+  git checkout release-$GAF_VER
+  git pull
+  mvn release:prepare release:clean
+  ```
+* When no further bugs run the release:prepare goal a final time and set the version to [release version] without the RC bit.
+* Create a pull request to merge the release branch into master
+* Update develop with master:
+
+  ```bash
+  # Update develop branch
+  git checkout master
+  git pull
+  git checkout develop
+  git checkout -b develop-update
+  git merge master
+  # Fix conflicts with the version numbers in the pom before continuing
+  git add .
+  git commit
+  git push -u origin develop-update
+  # Finally create a pull request in GitHub to merge develop-update into develop (then delete the temporary develop-update branch.
+  ```
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
 ```
@@ -127,5 +171,5 @@ public void should[DoSomething|ReturnSomething] {
 
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
 * Update the Javadoc
- * `git checkout gaffer2-[version]`
+ * `git checkout gaffer2-[release version]`
  * `mvn clean install javadoc:javadoc scm-publish:publish-scm`
