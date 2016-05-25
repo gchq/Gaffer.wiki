@@ -35,6 +35,7 @@ AddElements example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -46,6 +47,7 @@ Using this simple directed graph:
 -----------------------------------------------
 
 #### Add elements
+
 
 ```java
 new AddElements.Builder()
@@ -74,6 +76,7 @@ Updated graph:
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "elements" : [ {
@@ -104,6 +107,7 @@ GenerateElements example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -116,6 +120,7 @@ Using this simple directed graph:
 
 #### Generate elements from strings
 
+
 ```java
 new GenerateElements.Builder<String>()
                 .objects(Arrays.asList("1,1", "1,2,1"))
@@ -125,12 +130,14 @@ new GenerateElements.Builder<String>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "elementGenerator" : {
@@ -144,6 +151,7 @@ This operation can also be written in JSON:
 
 #### Generate elements from domain objects
 
+
 ```java
 new GenerateElements.Builder<>()
                 .objects(Arrays.asList(
@@ -155,12 +163,14 @@ new GenerateElements.Builder<>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "elementGenerator" : {
@@ -189,6 +199,7 @@ GenerateObjects example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -200,6 +211,7 @@ Using this simple directed graph:
 -----------------------------------------------
 
 #### Generate strings from elements
+
 
 ```java
 new GenerateObjects.Builder<Element, String>()
@@ -220,12 +232,14 @@ new GenerateObjects.Builder<Element, String>()
 
 
 Results:
+
 ```
 6,1
 5,6,1
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "elementGenerator" : {
@@ -255,6 +269,7 @@ This operation can also be written in JSON:
 
 #### Generate domain objects from elements
 
+
 ```java
 new GenerateObjects.Builder<>()
                 .elements(Arrays.asList(
@@ -274,12 +289,14 @@ new GenerateObjects.Builder<>()
 
 
 Results:
+
 ```
 DomainObject1{a=6, c=1}
 DomainObject2{a=5, b=6, c=1}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "elementGenerator" : {
@@ -315,6 +332,7 @@ GetAdjacentEntitySeeds example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -327,6 +345,7 @@ Using this simple directed graph:
 
 #### Get adjacent entity seeds from vertex 2
 
+
 ```java
 new GetAdjacentEntitySeeds.Builder()
                 .addSeed(new EntitySeed(2))
@@ -335,6 +354,7 @@ new GetAdjacentEntitySeeds.Builder()
 
 
 Results:
+
 ```
 EntitySeed{vertex=3}
 EntitySeed{vertex=4}
@@ -343,6 +363,7 @@ EntitySeed{vertex=1}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -357,6 +378,7 @@ This operation can also be written in JSON:
 
 #### Get adjacent entity seeds along outbound edges from vertex 2
 
+
 ```java
 new GetAdjacentEntitySeeds.Builder()
                 .addSeed(new EntitySeed(2))
@@ -366,6 +388,7 @@ new GetAdjacentEntitySeeds.Builder()
 
 
 Results:
+
 ```
 EntitySeed{vertex=3}
 EntitySeed{vertex=4}
@@ -373,6 +396,7 @@ EntitySeed{vertex=5}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "includeIncomingOutGoing" : "OUTGOING",
@@ -387,6 +411,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get adjacent entity seeds along outbound edges from vertex 2 with count greater than 1
+
 
 ```java
 new GetAdjacentEntitySeeds.Builder()
@@ -411,11 +436,13 @@ new GetAdjacentEntitySeeds.Builder()
 
 
 Results:
+
 ```
 EntitySeed{vertex=3}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -465,6 +492,7 @@ GetAllEdges example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -477,12 +505,14 @@ Using this simple directed graph:
 
 #### Get all edges
 
+
 ```java
 new GetAllEdges();
 ```
 
 
 Results:
+
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
@@ -493,6 +523,7 @@ Edge{source=3, destination=4, directed=true, group='edge', properties={count=<ja
 ```
 
 This operation can also be written in JSON:
+
 ```json
 { }
 ```
@@ -500,6 +531,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get all edges with count greater than 2
+
 
 ```java
 new GetAllEdges.Builder()
@@ -516,12 +548,14 @@ new GetAllEdges.Builder()
 
 
 Results:
+
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -552,6 +586,7 @@ GetAllElements example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -562,7 +597,8 @@ Using this simple directed graph:
 ```
 -----------------------------------------------
 
-#### Get all edges
+#### Get all elements
+
 
 ```java
 new GetAllElements<>();
@@ -570,6 +606,7 @@ new GetAllElements<>();
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -585,13 +622,15 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 { }
 ```
 
 -----------------------------------------------
 
-#### Get all edges with count greater than 2
+#### Get all elements with count greater than 2
+
 
 ```java
 new GetAllElements.Builder<>()
@@ -614,6 +653,7 @@ new GetAllElements.Builder<>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -622,6 +662,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -665,6 +706,7 @@ GetAllEntities example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -677,12 +719,14 @@ Using this simple directed graph:
 
 #### Get all entities
 
+
 ```java
 new GetAllEntities();
 ```
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
@@ -692,6 +736,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 { }
 ```
@@ -699,6 +744,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get all entities with count greater than 2
+
 
 ```java
 new GetAllEntities.Builder()
@@ -715,12 +761,14 @@ new GetAllEntities.Builder()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -751,6 +799,7 @@ GetEdgesBySeed example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -763,6 +812,7 @@ Using this simple directed graph:
 
 #### Get edges by edge seeds 1 to 2 and 2 to 3
 
+
 ```java
 new GetEdgesBySeed.Builder()
                 .addSeed(new EdgeSeed(1, 2, true))
@@ -772,12 +822,14 @@ new GetEdgesBySeed.Builder()
 
 
 Results:
+
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -800,6 +852,7 @@ This operation can also be written in JSON:
 
 #### Get edges by edge seeds 1 to 2 and 2 to 3 with count greater than 2
 
+
 ```java
 new GetEdgesBySeed.Builder()
                 .addSeed(new EdgeSeed(1, 2, true))
@@ -817,11 +870,13 @@ new GetEdgesBySeed.Builder()
 
 
 Results:
+
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -865,6 +920,7 @@ GetElementsSeed example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsSeed.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -877,6 +933,7 @@ Using this simple directed graph:
 
 #### Get entities and edges by entity seed 2 and edge seed 2 to 3
 
+
 ```java
 new GetElementsSeed.Builder<>()
                 .addSeed(new EntitySeed(2))
@@ -886,12 +943,14 @@ new GetElementsSeed.Builder<>()
 
 
 Results:
+
 ```
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -911,6 +970,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get entities and edges by entity seed 2 and edge seed 2 to 3 with count greater than 1
+
 
 ```java
 new GetElementsSeed.Builder<>()
@@ -935,11 +995,13 @@ new GetElementsSeed.Builder<>()
 
 
 Results:
+
 ```
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -994,6 +1056,7 @@ GetEntitiesBySeed example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -1006,6 +1069,7 @@ Using this simple directed graph:
 
 #### Get entities by entity seed 1 and 2
 
+
 ```java
 new GetEntitiesBySeed.Builder()
                 .addSeed(new EntitySeed(1))
@@ -1015,12 +1079,14 @@ new GetEntitiesBySeed.Builder()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -1039,6 +1105,7 @@ This operation can also be written in JSON:
 
 #### Get entities by entity seed 1 and 2 with count greater than 1
 
+
 ```java
 new GetEntitiesBySeed.Builder()
                 .addSeed(new EntitySeed(1))
@@ -1056,11 +1123,13 @@ new GetEntitiesBySeed.Builder()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -1100,6 +1169,7 @@ GetRelatedEdges example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -1112,6 +1182,7 @@ Using this simple directed graph:
 
 #### Get all edges that are connected to vertex 2
 
+
 ```java
 new GetRelatedEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
@@ -1120,6 +1191,7 @@ new GetRelatedEdges.Builder<EntitySeed>()
 
 
 Results:
+
 ```
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
@@ -1128,6 +1200,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -1142,6 +1215,7 @@ This operation can also be written in JSON:
 
 #### Get all outbound edges that are connected to vertex 2
 
+
 ```java
 new GetRelatedEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
@@ -1151,6 +1225,7 @@ new GetRelatedEdges.Builder<EntitySeed>()
 
 
 Results:
+
 ```
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
@@ -1158,6 +1233,7 @@ Edge{source=2, destination=5, directed=true, group='edge', properties={count=<ja
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "includeIncomingOutGoing" : "OUTGOING",
@@ -1172,6 +1248,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get all outbound edges that are connected to vertex 2 with count greater than 1
+
 
 ```java
 new GetRelatedEdges.Builder<EntitySeed>()
@@ -1190,11 +1267,13 @@ new GetRelatedEdges.Builder<EntitySeed>()
 
 
 Results:
+
 ```
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -1231,6 +1310,7 @@ GetRelatedElements example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -1243,6 +1323,7 @@ Using this simple directed graph:
 
 #### Get entities and edges that are related to vertex 2
 
+
 ```java
 new GetRelatedElements.Builder<EntitySeed, Element>()
                 .addSeed(new EntitySeed(2))
@@ -1251,6 +1332,7 @@ new GetRelatedElements.Builder<EntitySeed, Element>()
 
 
 Results:
+
 ```
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
@@ -1260,6 +1342,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -1274,6 +1357,7 @@ This operation can also be written in JSON:
 
 #### Get all entities and edges that are related to edge 1 to 2
 
+
 ```java
 new GetRelatedElements.Builder<EdgeSeed, Element>()
                 .addSeed(new EdgeSeed(1, 2, true))
@@ -1282,6 +1366,7 @@ new GetRelatedElements.Builder<EdgeSeed, Element>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -1289,6 +1374,7 @@ Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -1304,6 +1390,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get all entities and edges that are related to edge 1 to 2 with count greater than 1
+
 
 ```java
 new GetRelatedElements.Builder<EdgeSeed, Element>()
@@ -1327,12 +1414,14 @@ new GetRelatedElements.Builder<EdgeSeed, Element>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
@@ -1383,6 +1472,7 @@ GetRelatedEntities example
 See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
 
 Using this simple directed graph:
+
 ```
     --> 4 <--
   /     ^     \
@@ -1395,6 +1485,7 @@ Using this simple directed graph:
 
 #### Get all entities that are connected to edge 1 to 2
 
+
 ```java
 new GetRelatedEntities.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
@@ -1403,12 +1494,14 @@ new GetRelatedEntities.Builder<EdgeSeed>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "seeds" : [ {
@@ -1424,6 +1517,7 @@ This operation can also be written in JSON:
 -----------------------------------------------
 
 #### Get all entities that are connected to edge 1 to 2 with count greater than 1
+
 
 ```java
 new GetRelatedEntities.Builder<EdgeSeed>()
@@ -1441,11 +1535,13 @@ new GetRelatedEntities.Builder<EdgeSeed>()
 
 
 Results:
+
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
+
 ```json
 {
   "view" : {
