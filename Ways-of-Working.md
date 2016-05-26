@@ -27,6 +27,7 @@ Where possible a pull request should correlate to a single GitHub issue. An issu
 The reasoning behind code changes should be documented in the GitHub issue. 
 All resolved issues should be included in the next GitHub milestone, this enables releases to be linked to the included issues.
 If a code change requires users of Gaffer to make changes in order for them to adopt it then the issue should be labelled 'migration-required' and a comment should be added similar to:
+
 ```md
 ### Migration Steps
 
@@ -90,19 +91,20 @@ In particular:
 * Each test should focus on testing one small piece of functionality invoked from a single method call. 
 * Unit tests should use JUnit 4.x.
 * We suggest the following pattern:
-```java
-@Test
-public void should[DoSomething|ReturnSomething] {
-    // Given
-    [Setup your test here]
 
-    // When
-    [Invoke the test method]
+  ```java
+  @Test
+  public void should[DoSomething|ReturnSomething] {
+      // Given
+      [Setup your test here]
 
-    // Then
-    [assert the method did what was expected]
-}
-```
+      // When
+      [Invoke the test method]
+  
+      // Then
+      [assert the method did what was expected]
+  }
+  ```
 
 ## Releases
 * All issues included in the release should be marked with the relevant milestone
@@ -122,6 +124,7 @@ public void should[DoSomething|ReturnSomething] {
   # Run following the release:prepare goal to update the pom version and tag the code - when prompted enter [release version]-RC1 for the version.
   mvn release:prepare release:clean 
   ```
+
 * Test the release
 * Make any changes required by creating issues, branching off the release branch and creating pull requests back into the release branch.
 * Release the next RC version using the following and when prompted for the version enter $GAF_VER-RC[next RC version]:
@@ -132,18 +135,22 @@ public void should[DoSomething|ReturnSomething] {
   git pull
   mvn release:prepare release:clean
   ```
+
 * When no further bugs run the release:prepare goal a final time and set the version to [release version] without the RC bit.
 * Create a pull request to merge the release branch into master
 * Create a pull request to merge the master branch into develop
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
-```
-[0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)
+  ```
+  [0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)
 
-[0.3.2 issues with migration steps](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)
-```
+  [0.3.2 issues with migration steps](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)
+  ```
 
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
 * Update the Javadoc
- * `git checkout gaffer2-[release version]`
- * `mvn clean install javadoc:javadoc scm-publish:publish-scm`
+
+  ```bash
+  git checkout gaffer2-[release version]
+  mvn clean install javadoc:javadoc scm-publish:publish-dcm
+  ```
