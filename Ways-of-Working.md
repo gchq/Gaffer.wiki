@@ -121,18 +121,6 @@ public void should[DoSomething|ReturnSomething] {
 
   # Run following the release:prepare goal to update the pom version and tag the code - when prompted enter [release version]-RC1 for the version.
   mvn release:prepare release:clean 
-  
-  # Update develop branch
-  git checkout release-$GAF_VER
-  git pull
-  git checkout develop
-  git checkout -b develop-$GAF_NEXT_VER
-  git merge release-$GAF_VER
-  mvn release:update-versions -DdevelopmentVersion=$GAF_NEXT_VER-SNAPSHOT
-  git add .
-  git commit -m 'Updated version to $GAF_NEXT_VER-SNAPSHOT'
-  git push -u origin develop-$GAF_NEXT_VER
-  # Finally create a pull request in GitHub to merge develop-$GAF_NEXT_VER into develop (then delete the temporary develop-$GAF_NEXT_VER branch.
   ```
 * Test the release
 * Make any changes required by creating issues, branching off the release branch and creating pull requests back into the release branch.
@@ -146,21 +134,7 @@ public void should[DoSomething|ReturnSomething] {
   ```
 * When no further bugs run the release:prepare goal a final time and set the version to [release version] without the RC bit.
 * Create a pull request to merge the release branch into master
-* Update develop with master:
-
-  ```bash
-  # Update develop branch
-  git checkout master
-  git pull
-  git checkout develop
-  git checkout -b develop-update
-  git merge master
-  # Fix conflicts with the version numbers in the pom before continuing
-  git add .
-  git commit
-  git push -u origin develop-update
-  # Finally create a pull request in GitHub to merge develop-update into develop (then delete the temporary develop-update branch.
-  ```
+* Create a pull request to merge the master branch into develop
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
 ```
