@@ -108,20 +108,16 @@ In particular:
 
 ## Releases
 * All issues included in the release should be marked with the relevant milestone
-* Run the following (assuming develop is ahead of master):
+* Run the following (assuming develop is ahead of master), replacing [version] with the release version:
   
   ```bash
-  # Define variables for the current and next version
-  export GAF_VER=[release version]
-  export GAF_NEXT_VER=[next release version]
-
   # Create release branch
   git reset --hard
   git checkout develop
   git pull
-  git checkout -b release-$GAF_VER
+  git checkout -b release-[version]
 
-  # Run following the release:prepare goal to update the pom version and tag the code - when prompted enter [release version]-RC1 for the version.
+  # Run following the release:prepare goal to update the pom version and tag the code - when prompted enter [version]-RC1 for the version.
   mvn release:prepare release:clean 
   ```
 
@@ -131,12 +127,12 @@ In particular:
 
   ```bash
   git reset --hard
-  git checkout release-$GAF_VER
+  git checkout release-[version]
   git pull
   mvn release:prepare release:clean
   ```
 
-* When no further bugs run the release:prepare goal a final time and set the version to [release version] without the RC bit.
+* When no further bugs run the release:prepare goal a final time and set the version to [version] without the RC bit.
 * Create a pull request to merge the release branch into master
 * Create a pull request to merge the master branch into develop
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
@@ -151,6 +147,6 @@ In particular:
 * Update the Javadoc
 
   ```bash
-  git checkout gaffer2-[release version]
+  git checkout gaffer2-[version]
   mvn clean install javadoc:javadoc scm-publish:publish-dcm
   ```
