@@ -123,7 +123,7 @@ In particular:
 
 * Test the release
 * Make any changes required by creating issues, branching off the release branch and creating pull requests back into the release branch.
-* Release the next RC version using the following and when prompted for the version enter $GAF_VER-RC[next RC version]:
+* Release the next RC version using the following:
 
   ```bash
   git reset --hard
