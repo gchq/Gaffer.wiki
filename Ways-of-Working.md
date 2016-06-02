@@ -134,7 +134,19 @@ In particular:
 
 * When no further bugs run the release:prepare goal a final time and set the version to [version] without the RC bit.
 * Create a pull request to merge the release branch into master
-* Create a pull request to merge the master branch into develop
+* Merge master into develop:
+
+  ```bash
+  git checkout master
+  git pull
+  git checkout develop
+  git pull
+  git checkout -b update-develop
+  git merge master
+  git push -u origin update-develop
+  # Create a pull request to merge update-develop into develop
+  ```
+
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
   ```
