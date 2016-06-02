@@ -148,5 +148,5 @@ In particular:
 
   ```bash
   git checkout gaffer2-[version]
-  mvn clean install javadoc:javadoc scm-publish:publish-dcm
+  mvn clean install javadoc:javadoc dcm-publish:publish-scm
   ```
