@@ -29,7 +29,13 @@ mvn clean package
 
 You can then find the desired jar in the accumulo-store projects target directory.
 
-Place the iterators jar into the /lib/ext folder in Accumulo on each tablet server. You may wish to set-up a puppet script to automate this for you see: https://puppetlabs.com/puppet/what-is-puppet
+Place the iterators jar into the /lib/ext folder in Accumulo on each tablet server. These will be produced by the default maven build:
+- accumulo-store-iterators-[version].jar                  (required)
+- simple-serialisation-[version]-library-serialisers.jar  (optional)
+- simple-function-[version]-library-functions.jar         (optional)
+- any other custom functions, serialisers or generators   (optional)
+
+ You may wish to set-up a puppet script to automate this for you see: https://puppetlabs.com/puppet/what-is-puppet
 
 You have now deployed the core of gaffer and it is ready to be used, however before you go any further you need to think about your data as you might wish to deploy serialisers to serialise your data efficiently (the accumulo-store uses java serialisation by default) and functions to aggregate your data if your data contains any properties,
 
