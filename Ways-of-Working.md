@@ -146,7 +146,12 @@ In particular:
   git push -u origin update-develop
   # Create a pull request to merge update-develop into develop
   ```
+* Update the Javadoc
 
+  ```bash
+  git checkout gaffer2-[version]
+  mvn clean install javadoc:javadoc scm-publish:publish-scm
+  ```
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
   ```
@@ -156,9 +161,3 @@ In particular:
   ```
 
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
-* Update the Javadoc
-
-  ```bash
-  git checkout gaffer2-[version]
-  mvn clean install javadoc:javadoc scm-publish:publish-scm
-  ```
