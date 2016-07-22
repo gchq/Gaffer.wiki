@@ -73,7 +73,7 @@ In particular please ensure you have adhered to the following:
 * Use Loggers instead of System.out.print and throwable.printStackTrace.
 
 #### Javadoc
-Ensure your java code sufficient javadocs explaining what the section of code does and the intended use of it. Javadocs should be used in addition to clean readable code, it is not an excuse to write lazy code.
+Ensure your java code has sufficient javadocs explaining what the section of code does and the intended use of it. Javadocs should be used in addition to clean readable code, it is not an excuse to write lazy code.
 
 In particular:
 * All public classes (not required for test classes unless an explanation of the testing is required)
