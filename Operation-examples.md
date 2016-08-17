@@ -16,18 +16,19 @@ _This page has been generated from code. To make any changes please updated the 
 
 
 1. [AddElements](#addelements-example)
-2. [GenerateElements](#generateelements-example)
-3. [GenerateObjects](#generateobjects-example)
-4. [GetAdjacentEntitySeeds](#getadjacententityseeds-example)
-5. [GetAllEdges](#getalledges-example)
-6. [GetAllElements](#getallelements-example)
-7. [GetAllEntities](#getallentities-example)
-8. [GetEdgesBySeed](#getedgesbyseed-example)
-9. [GetElementsSeed](#getelementsseed-example)
-10. [GetEntitiesBySeed](#getentitiesbyseed-example)
-11. [GetRelatedEdges](#getrelatededges-example)
-12. [GetRelatedElements](#getrelatedelements-example)
-13. [GetRelatedEntities](#getrelatedentities-example)
+2. [GetRelatedEntities](#getrelatedentities-example)
+3. [GenerateElements](#generateelements-example)
+4. [GenerateObjects](#generateobjects-example)
+5. [GetAdjacentEntitySeeds](#getadjacententityseeds-example)
+6. [GetAllEdges](#getalledges-example)
+7. [GetAllElements](#getallelements-example)
+8. [GetAllEntities](#getallentities-example)
+9. [GetEdgesBySeed](#getedgesbyseed-example)
+10. [GetElementsBySeed](#getelementsbyseed-example)
+11. [GetEntitiesBySeed](#getentitiesbyseed-example)
+12. [GetRelatedEdges](#getrelatededges-example)
+13. [GetRelatedElements](#getrelatedelements-example)
+14. [GetRelatedEntities](#getrelatedentities-example)
 
 
 AddElements example
@@ -98,6 +99,88 @@ This operation can also be written in JSON:
   } ]
 }
 ```
+
+
+
+
+GetRelatedEntities example
+-----------------------------------------------
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+-----------------------------------------------
+
+#### Count all element groups
+
+
+```java
+new OperationChain.Builder()
+                .first(new GetAllElements<>())
+                .then(new CountGroups())
+                .build()
+```
+
+
+Result:
+
+```
+GroupCounts{entityGroups={entity=5}, edgeGroups={edge=6}, limitHit=false}
+```
+
+This operation chain can also be written in JSON:
+
+```json
+{
+  "operations" : [ {
+    "class" : "gaffer.operation.impl.get.GetAllElements"
+  }, {
+    "class" : "gaffer.operation.impl.CountGroups"
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Count all element groups with limit
+
+
+```java
+new OperationChain.Builder()
+                .first(new GetAllElements<>())
+                .then(new CountGroups(5))
+                .build()
+```
+
+
+Result:
+
+```
+GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
+```
+
+This operation chain can also be written in JSON:
+
+```json
+{
+  "operations" : [ {
+    "class" : "gaffer.operation.impl.get.GetAllElements"
+  }, {
+    "class" : "gaffer.operation.impl.CountGroups",
+    "limit" : 5
+  } ]
+}
+```
+
+-----------------------------------------------
 
 
 
@@ -915,9 +998,9 @@ This operation can also be written in JSON:
 
 
 
-GetElementsSeed example
+GetElementsBySeed example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsSeed.html).
+See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
 
 Using this simple directed graph:
 
@@ -935,7 +1018,7 @@ Using this simple directed graph:
 
 
 ```java
-new GetElementsSeed.Builder<>()
+new GetElementsBySeed.Builder<>()
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .build();
@@ -945,8 +1028,8 @@ new GetElementsSeed.Builder<>()
 Results:
 
 ```
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 ```
 
 This operation can also be written in JSON:
@@ -973,7 +1056,7 @@ This operation can also be written in JSON:
 
 
 ```java
-new GetElementsSeed.Builder<>()
+new GetElementsBySeed.Builder<>()
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .view(new View.Builder()
@@ -1368,8 +1451,8 @@ new GetRelatedElements.Builder<EdgeSeed, Element>()
 Results:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 ```
 
@@ -1416,8 +1499,8 @@ new GetRelatedElements.Builder<EdgeSeed, Element>()
 Results:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 
 This operation can also be written in JSON:
