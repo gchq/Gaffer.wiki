@@ -186,7 +186,7 @@ First we'll look at `"vertex.string"`:
 }
 ```
 
-This basically says that any object of type `"vertex.string"` is a Java String. The [`Validator`] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/Validator.html) says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data1"` Edge where the source and destination vertices are not a non-null String will be rejected.
+This basically says that any object of type `"vertex.string"` is a Java String. The [Exists] (http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Exists.html) validate function says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data1"` Edge where the source and destination vertices are not a non-null String will be rejected.
 
 The property `"count"` on the `"data1"` Edges is of type `"count.int"`:
 
