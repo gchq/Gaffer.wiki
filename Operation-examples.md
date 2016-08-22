@@ -17,19 +17,22 @@ _This page has been generated from code. To make any changes please update the o
 
 1. [AddElements](#addelements-example)
 2. [CountGroups](#countgroups-example)
-3. [GenerateElements](#generateelements-example)
-4. [GenerateObjects](#generateobjects-example)
-5. [GetAdjacentEntitySeeds](#getadjacententityseeds-example)
-6. [GetAllEdges](#getalledges-example)
-7. [GetAllElements](#getallelements-example)
-8. [GetAllEntities](#getallentities-example)
-9. [GetEdgesBySeed](#getedgesbyseed-example)
-10. [GetElementsBySeed](#getelementsbyseed-example)
-11. [GetEntitiesBySeed](#getentitiesbyseed-example)
-12. [GetRelatedEdges](#getrelatededges-example)
-13. [GetRelatedElements](#getrelatedelements-example)
-14. [GetRelatedEntities](#getrelatedentities-example)
+3. [Deduplicate](#deduplicate-example)
+4. [GenerateElements](#generateelements-example)
+5. [GenerateObjects](#generateobjects-example)
+6. [GetAdjacentEntitySeeds](#getadjacententityseeds-example)
+7. [GetAllEdges](#getalledges-example)
+8. [GetAllElements](#getallelements-example)
+9. [GetAllEntities](#getallentities-example)
+10. [GetEdgesBySeed](#getedgesbyseed-example)
+11. [GetElementsBySeed](#getelementsbyseed-example)
+12. [GetEntitiesBySeed](#getentitiesbyseed-example)
+13. [GetRelatedEdges](#getrelatededges-example)
+14. [GetRelatedElements](#getrelatedelements-example)
+15. [GetRelatedEntities](#getrelatedentities-example)
 
+
+In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-specific-operation-examples).
 
 AddElements example
 -----------------------------------------------
@@ -191,6 +194,184 @@ Result:
 
 ```
 GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
+```
+-----------------------------------------------
+
+
+
+
+Deduplicate example
+-----------------------------------------------
+See javadoc - [gaffer.operation.impl.Deduplicate](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/Deduplicate.html).
+
+Note - deduplication is done using an in memory HashSet, so it is not advised for a large number of results.
+#### Without deduplicating edges
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+new GetRelatedEdges.Builder<>()
+                .addSeed(new EntitySeed(1))
+                .addSeed(new EntitySeed(2))
+                .build()
+```
+
+As JSON:
+
+```json
+{
+  "seeds" : [ {
+    "gaffer.operation.data.EntitySeed" : {
+      "vertex" : 1
+    }
+  }, {
+    "gaffer.operation.data.EntitySeed" : {
+      "vertex" : 2
+    }
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+```
+
+Results:
+
+```
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+```
+-----------------------------------------------
+
+#### With deduplicate edges flag
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+new GetRelatedEdges.Builder<>()
+                .addSeed(new EntitySeed(1))
+                .addSeed(new EntitySeed(2))
+                .deduplicate(true)
+                .build()
+```
+
+As JSON:
+
+```json
+{
+  "deduplicate" : true,
+  "seeds" : [ {
+    "gaffer.operation.data.EntitySeed" : {
+      "vertex" : 1
+    }
+  }, {
+    "gaffer.operation.data.EntitySeed" : {
+      "vertex" : 2
+    }
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+```
+
+Results:
+
+```
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+```
+-----------------------------------------------
+
+#### With deduplicate edges chain
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+new OperationChain.Builder()
+                .first(new GetRelatedEdges.Builder<>()
+                        .addSeed(new EntitySeed(1))
+                        .addSeed(new EntitySeed(2))
+                        .build())
+                .then(new Deduplicate<Edge>())
+                .build()
+```
+
+As JSON:
+
+```json
+{
+  "operations" : [ {
+    "class" : "gaffer.operation.impl.get.GetRelatedEdges",
+    "seeds" : [ {
+      "gaffer.operation.data.EntitySeed" : {
+        "vertex" : 1
+      }
+    }, {
+      "gaffer.operation.data.EntitySeed" : {
+        "vertex" : 2
+      }
+    } ]
+  }, {
+    "class" : "gaffer.operation.impl.Deduplicate"
+  } ]
+}
+```
+
+Result:
+
+```
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
 
