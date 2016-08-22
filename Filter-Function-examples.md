@@ -40,7 +40,7 @@ _This page has been generated from code. To make any changes please update the f
 
 AgeOff example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AgeOff.html).
+See javadoc - [gaffer.function.simple.filter.AgeOff](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AgeOff.html).
 
 #### Age off in milliseconds
 
@@ -68,10 +68,10 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1471863828886</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1471863728886</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1471863928886</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1471863828886</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1471869476148</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1471869376148</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1471869576148</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1471869476148</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -81,7 +81,7 @@ Example inputs:
 
 And example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/And.html).
+See javadoc - [gaffer.function.simple.filter.And](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/And.html).
 
 #### Is less than 3 and is more than 0
 
@@ -200,7 +200,7 @@ Example inputs:
 
 AreEqual example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AreEqual.html).
+See javadoc - [gaffer.function.simple.filter.AreEqual](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AreEqual.html).
 
 #### Are equal
 
@@ -240,7 +240,7 @@ Example inputs:
 
 Exists example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Exists.html).
+See javadoc - [gaffer.function.simple.filter.Exists](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Exists.html).
 
 #### Exists
 
@@ -280,7 +280,7 @@ Example inputs:
 
 FreqMapIsMoreThan example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/FreqMapIsMoreThan.html).
+See javadoc - [gaffer.function.simple.filter.FreqMapIsMoreThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/FreqMapIsMoreThan.html).
 
 #### Freq map is more than 2
 
@@ -360,7 +360,7 @@ Example inputs:
 
 HyperLogLogPlusIsLessThan example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/HyperLogLogPlusIsLessThan.html).
+See javadoc - [gaffer.function.simple.filter.HyperLogLogPlusIsLessThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/HyperLogLogPlusIsLessThan.html).
 
 #### Hyper log log plus is less than 2
 
@@ -434,7 +434,7 @@ Example inputs:
 
 IsA example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/IsA.html).
+See javadoc - [gaffer.function.IsA](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/IsA.html).
 
 #### Is a string
 
@@ -507,7 +507,7 @@ Example inputs:
 
 IsEqual example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsEqual.html).
+See javadoc - [gaffer.function.simple.filter.IsEqual](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsEqual.html).
 
 #### Is equal to 5
 
@@ -616,7 +616,7 @@ Example inputs:
 
 IsFalse example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsFalse.html).
+See javadoc - [gaffer.function.simple.filter.IsFalse](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsFalse.html).
 
 #### Is false
 
@@ -656,7 +656,7 @@ Example inputs:
 
 IsIn example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsIn.html).
+See javadoc - [gaffer.function.simple.filter.IsIn](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsIn.html).
 
 #### Is in set
 
@@ -705,7 +705,7 @@ Example inputs:
 
 IsLessThan example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsLessThan.html).
+See javadoc - [gaffer.function.simple.filter.IsLessThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsLessThan.html).
 
 #### Is less than 5
 
@@ -860,7 +860,7 @@ Example inputs:
 
 IsMoreThan example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsMoreThan.html).
+See javadoc - [gaffer.function.simple.filter.IsMoreThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsMoreThan.html).
 
 #### Is more than 5
 
@@ -1007,7 +1007,7 @@ Example inputs:
 
 IsShorterThan example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsShorterThan.html).
+See javadoc - [gaffer.function.simple.filter.IsShorterThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsShorterThan.html).
 
 #### Is shorter than 4
 
@@ -1054,7 +1054,7 @@ Example inputs:
 
 IsTrue example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsTrue.html).
+See javadoc - [gaffer.function.simple.filter.IsTrue](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsTrue.html).
 
 #### Is true
 
@@ -1094,7 +1094,7 @@ Example inputs:
 
 IsXLessThanY example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXLessThanY.html).
+See javadoc - [gaffer.function.simple.filter.IsXLessThanY](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXLessThanY.html).
 
 #### Is x less than y
 
@@ -1141,7 +1141,7 @@ Example inputs:
 
 IsXMoreThanY example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXMoreThanY.html).
+See javadoc - [gaffer.function.simple.filter.IsXMoreThanY](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXMoreThanY.html).
 
 #### Is x more than y
 
@@ -1188,7 +1188,7 @@ Example inputs:
 
 MapContains example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MapContains.html).
+See javadoc - [gaffer.function.simple.filter.MapContains](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MapContains.html).
 
 #### Map contains
 
@@ -1228,7 +1228,7 @@ Example inputs:
 
 MultiRegex example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MultiRegex.html).
+See javadoc - [gaffer.function.simple.filter.MultiRegex](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MultiRegex.html).
 
 #### Multi regex with pattern
 
@@ -1276,7 +1276,7 @@ Example inputs:
 
 Not example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Not.html).
+See javadoc - [gaffer.function.simple.filter.Not](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Not.html).
 
 #### Does not exist
 
@@ -1356,7 +1356,7 @@ Example inputs:
 
 Or example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Or.html).
+See javadoc - [gaffer.function.simple.filter.Or](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Or.html).
 
 #### Is less than 2 or is more than 2
 
@@ -1474,7 +1474,7 @@ Example inputs:
 
 Regex example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Regex.html).
+See javadoc - [gaffer.function.simple.filter.Regex](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Regex.html).
 
 #### Regex with pattern
 
