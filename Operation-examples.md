@@ -33,7 +33,7 @@ _This page has been generated from code. To make any changes please update the o
 
 AddElements example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
+See javadoc - [gaffer.operation.impl.add.AddElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
 #### Add elements
 
@@ -89,6 +89,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.add.AddElements"
+```
+
 Updated graph:
 ```
     --> 4 <--
@@ -103,7 +109,7 @@ Updated graph:
 
 CountGroups example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/CountGroups.html).
+See javadoc - [gaffer.operation.impl.CountGroups](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/CountGroups.html).
 
 #### Count all element groups
 
@@ -193,7 +199,7 @@ GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
 
 GenerateElements example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
+See javadoc - [gaffer.operation.impl.generate.GenerateElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
 
 #### Generate elements from strings
 
@@ -226,6 +232,12 @@ As JSON:
   },
   "objects" : [ "1,1", "1,2,1" ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.generate.GenerateElements"
 ```
 
 Results:
@@ -280,6 +292,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.generate.GenerateElements"
+```
+
 Results:
 
 ```
@@ -293,7 +311,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GenerateObjects example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
+See javadoc - [gaffer.operation.impl.generate.GenerateObjects](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
 
 #### Generate strings from elements
 
@@ -352,6 +370,12 @@ As JSON:
     "directed" : true
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.generate.GenerateObjects"
 ```
 
 Results:
@@ -421,6 +445,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.generate.GenerateObjects"
+```
+
 Results:
 
 ```
@@ -434,7 +464,7 @@ DomainObject2{a=5, b=6, c=1}
 
 GetAdjacentEntitySeeds example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
+See javadoc - [gaffer.operation.impl.get.GetAdjacentEntitySeeds](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
 
 #### Get adjacent entity seeds from vertex 2
 
@@ -467,6 +497,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
 
 Results:
@@ -512,6 +548,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
 
 Results:
@@ -600,6 +642,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
+```
+
 Results:
 
 ```
@@ -612,7 +660,7 @@ EntitySeed{vertex=3}
 
 GetAllEdges example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
+See javadoc - [gaffer.operation.impl.get.GetAllEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
 
 #### Get all edges
 
@@ -637,6 +685,12 @@ As JSON:
 
 ```json
 { }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllEdges"
 ```
 
 Results:
@@ -701,6 +755,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllEdges"
+```
+
 Results:
 
 ```
@@ -714,7 +774,7 @@ Edge{source=3, destination=4, directed=true, group='edge', properties={count=<ja
 
 GetAllElements example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
+See javadoc - [gaffer.operation.impl.get.GetAllElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
 
 #### Get all elements
 
@@ -739,6 +799,12 @@ As JSON:
 
 ```json
 { }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllElements"
 ```
 
 Results:
@@ -827,6 +893,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllElements"
+```
+
 Results:
 
 ```
@@ -842,7 +914,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetAllEntities example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
+See javadoc - [gaffer.operation.impl.get.GetAllEntities](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
 
 #### Get all entities
 
@@ -867,6 +939,12 @@ As JSON:
 
 ```json
 { }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllEntities"
 ```
 
 Results:
@@ -930,6 +1008,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllEntities"
+```
+
 Results:
 
 ```
@@ -943,7 +1027,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetEdgesBySeed example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetEdgesBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
 
 #### Get edges by edge seeds 1 to 2 and 2 to 3
 
@@ -985,6 +1069,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetEdgesBySeed"
 ```
 
 Results:
@@ -1060,6 +1150,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetEdgesBySeed"
+```
+
 Results:
 
 ```
@@ -1072,7 +1168,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetElementsBySeed example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetElementsBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
 
 #### Get entities and edges by entity seed 2 and edge seed 2 to 3
 
@@ -1112,6 +1208,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetElementsBySeed"
 ```
 
 Results:
@@ -1204,6 +1306,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetElementsBySeed"
+```
+
 Results:
 
 ```
@@ -1216,7 +1324,7 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 GetEntitiesBySeed example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetEntitiesBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
 
 #### Get entities by entity seed 1 and 2
 
@@ -1254,6 +1362,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetEntitiesBySeed"
 ```
 
 Results:
@@ -1325,6 +1439,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetEntitiesBySeed"
+```
+
 Results:
 
 ```
@@ -1337,7 +1457,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetRelatedEdges example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 #### Get all edges that are connected to vertex 2
 
@@ -1370,6 +1490,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -1415,6 +1541,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -1484,6 +1616,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+```
+
 Results:
 
 ```
@@ -1496,7 +1634,7 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 GetRelatedElements example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
 
 #### Get entities and edges that are related to vertex 2
 
@@ -1529,6 +1667,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedElements"
 ```
 
 Results:
@@ -1575,6 +1719,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedElements"
 ```
 
 Results:
@@ -1663,6 +1813,12 @@ As JSON:
 }
 ```
 
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedElements"
+```
+
 Results:
 
 ```
@@ -1676,7 +1832,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetRelatedEntities example
 -----------------------------------------------
-See [javadoc](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedEntities](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
 
 #### Get all entities that are connected to edge 1 to 2
 
@@ -1711,6 +1867,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEntities"
 ```
 
 Results:
@@ -1777,6 +1939,12 @@ As JSON:
     }
   } ]
 }
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetRelatedEntities"
 ```
 
 Results:
