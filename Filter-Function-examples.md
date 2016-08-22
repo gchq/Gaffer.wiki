@@ -68,10 +68,10 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1471858420717</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1471858320717</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1471858520717</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1471858420717</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1471863828886</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1471863728886</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1471863928886</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1471863828886</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1216,12 +1216,9 @@ java.util.Map
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.String</td><td>a</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.String</td><td>b</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.String</td><td>c</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.String</td><td>1</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.String</td><td>2</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.String</td><td>3</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.util.HashMap</td><td>{a=1, b=2, c=3}</td><td>true</td></tr>
+<tr><td>java.util.HashMap</td><td>{b=2, c=3}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{a=null, b=2, c=3}</td><td>true</td></tr>
 </table>
 
 -----------------------------------------------
