@@ -221,7 +221,6 @@ The next file used to instantiate our Graph is StoreTypes. For this example it i
 {
   "types": {
     "count.int": {
-      "position": "VALUE",
       "aggregateFunction": {
         "class": "gaffer.function.simple.aggregate.Sum"
       }
@@ -231,12 +230,9 @@ The next file used to instantiate our Graph is StoreTypes. For this example it i
 ```
 
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
+It describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
 
-Our StoreTypes basically says 'in each row in the database, for the type `"count.int"` put the value into the `"value"` position in Accumulo. Other positions are explained in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
-
-The StoreTypes file describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
-
-For the count type we also supply an [AggregateFunction](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/gaffer-core/function/src/main/java/gaffer/function/AggregateFunction.java). Gaffer allows Edges of the same Group to be aggregated at query time.
+In our StoreTypes file we supply an [AggregateFunction](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/gaffer-core/function/src/main/java/gaffer/function/AggregateFunction.java) for the count.int type. Gaffer allows Edges of the same Group to be aggregated at query time.
 
 If you run this example you'll see that the last thing that's printed to the console is:
 
@@ -722,7 +718,7 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 
 ```
 
-Because we've added an extra property we need to add it to the DataSchema - all the edges get a new `"visibility"` property:
+Because we've added an extra property we need to add it to the DataSchema - all the edges get a new `"visibility"` property. We have also told Gaffer that whenever it sees a property called 'visibility' this is a special property and should be used for restricting a user's visibility of the data.:
 ```json
 {
   "edges": {
@@ -753,7 +749,8 @@ Because we've added an extra property we need to add it to the DataSchema - all 
         "visibility": "visibility.string"
       }
     }
-  }
+  },
+  "visibilityProperty": "visibility"
 }
 ```
 
@@ -807,18 +804,16 @@ and we've defined a new `"visibility.string"` type in our DataTypes, which is a 
 }
 ```
 
-We've also updated the StoreTypes and specified that the visibility property is aggregated using the [VisibilityAggregator](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
+We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
 ```json
 {
   "types": {
     "count.int": {
-      "position": "VALUE",
       "aggregateFunction": {
         "class": "gaffer.function.simple.aggregate.Sum"
       }
     },
     "visibility.string": {
-      "position": "VISIBILITY",
       "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
       "aggregateFunction": {
         "class": "gaffer.example.gettingstarted.function.aggregate.VisibilityAggregator"
@@ -843,7 +838,24 @@ for (Element e : graph5.execute(getRelatedEdges)) {
 
 and we get nothing back. This is because the user we ran the query with was not allowed to see "public" or "private", no edges were returned.
 
-We can create a user that can see "private" Edges (and therefore "public" ones as well):
+We can create a user that can see `public` Edges (and therefore not `private` edges):
+
+```java
+final User publicUser = new User.Builder()
+    .userId("publicUser")
+    .dataAuth("public")
+    .build();
+```
+
+If we rerun the query with the public user, we just get back the `public` Edges:
+
+```
+Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
+Edge{source=1, destination=4, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
+
+```
+
+We can also create a user that can see `private` Edges (and therefore `public` ones as well):
 
 ```java
 final User privateUser = new User.Builder()
@@ -852,141 +864,7 @@ final User privateUser = new User.Builder()
     .build();
 ```
 
-If we rerun the query now, we get back all of the Edges:
-
-```
-Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
-Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>2}} 
-Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
-
-```
-
-Notice that the Edges have been aggregated within their visibilities but not across them.
-
-Let's look in a bit more detail at what's going on here.
-
-####Accumulo, Visibilities and Aggregation
-
-So far, we haven't really had to know much about the store that we are using behind our Graph.
-
-We're running our Graph on top of [Accumulo] (https://accumulo.apache.org), which is a distributed key value store. 
-
-In this section we'll go into a bit more detail about Accumulo. That said, this is not intended as an in depth exploration of what Accumulo is or how it works, but more of a general overview of the parts important for understanding this example. Sometimes we will forego accuracy for the sake of clarity. The link above goes into much more depth.
-
-Accumulo is interesting mainly because it does two things:
-* Manages row level security.
-* Aggregates data as a background process and at query time.
-
-#####Accumulo
-
-Accumulo is a key value store, but the key has some structure, consisting of a number of 'columns':
-
-* RowId
-* Column Family
-* Column Qualifier
-* Column Visibility
-* TimeStamp
-
-The AccumuloStore requires some way of mapping parts of a Gaffer Element into an Accumulo Row. This is done using a [AccumuloKeyPackage](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/accumulo-store/src/main/java/gaffer/accumulostore/key/AccumuloKeyPackage.java) and the `storeTypes.json`. Let’s take another look at the `storeTypes.json` file for this example:
-```json
-{
-  "types": {
-    "count.int": {
-      "position": "VALUE",
-      "aggregateFunction": {
-        "class": "gaffer.function.simple.aggregate.Sum"
-      }
-    },
-    "visibility.string": {
-      "position": "VISIBILITY",
-      "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
-      "aggregateFunction": {
-        "class": "gaffer.example.gettingstarted.function.aggregate.VisibilityAggregator"
-      }
-    }
-  }
-}
-```
-
-You’ll see that there’s a `position` that tells Gaffer where to put the property of a given type in the Accumulo key. In this example, the `count` property goes into the Accumulo value and the `visibility` property goes into the Accumulo Column Visibility. The `AccumuloKeyPackage` is then used to do the work to serialise these objects into the Accumulo rows. By default standard Java serialisation is used. 
-
-The `AccumuloKeyPackage` fixes what’s written into the RowId and Column Family. For an Edge, the vertices go in the RowId and the group goes in the Column Family. For an Entity, the vertex goes in the RowId and the Group in the Column Family. (More on Entities in future examples). 
-
-We’ve override the default serialisation for the `visibility.string` type to use our own custom serialiser for the visibility property: [`gaffer.example.gettingstarted.serialiser.VisibilitySerialiser`](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java). To see how this works we need to understand how Accumulo’s row level security works, at least at a high level.
-
-#####Accumulo's Visibility Column and Visibility Serialisers
-
-The full detail is [here](https://accumulo.apache.org/1.4/user_manual/Security.html) and [here](https://accumulo.apache.org/1.5/apidocs/org/apache/accumulo/core/security/ColumnVisibility.html). Basically,  Accumulo decides what a user can or can’t see based on some strings that it holds in its visibility column and some boolean operators that are applied to them. The strings are tokens that represent visibility labels. Boolean operators define what combinations are allowed. Connections to Accumulo are via an Accumulo user who has a particular set of ‘authorisations’. These authorisations are matched against the tokens and boolean operations held in the visibility column for each row and the row is returned if there is a positive match. 
-
-In our example, we have elements with either `public` or `private` labels and we want people with `public` authorisations to only be able to see the `public` elements and those with `private` to see both `public` and `private`.
-
-If we look at the VisibilitySerialiser class:
-
-
-```java
-public class VisibilitySerialiser implements Serialisation {
-    private static final long serialVersionUID = -8830741085664334048L;
-
-    public boolean canHandle(final Class clazz) {
-        return String.class.equals(clazz);
-    }
-
-    public byte[] serialise(final Object object) throws SerialisationException {
-        String value = (String) object;
-        try {
-            if (value.equals("public")) {
-                value = "(private|public)";
-            }
-            return value.getBytes(CommonConstants.UTF_8);
-        } catch (UnsupportedEncodingException e) {
-            throw new SerialisationException(e.getMessage(), e);
-        }
-    }
-
-    public Object deserialise(final byte[] bytes) throws SerialisationException {
-        try {
-            String value = new String(bytes, CommonConstants.UTF_8);
-            if (value.equals("(private|public)")) {
-                value = "public";
-            }
-            return value;
-        } catch (UnsupportedEncodingException e) {
-            throw new SerialisationException(e.getMessage(), e);
-        }
-    }
-}
-```
- 
-We can see that in the `serialise()` method a `public` label on an element gets converted into an Accumulo token that allows access to users with either `public` or `private` access. That means the element is returned to anyone with either `public` or `private` credentials. If the element is `public` then we simply pass that value through to Accumulo. Crucially, if a user has no credentials, they see nothing at all. The `deserialise()` method converts back to the label on the element (which is the value held inside the `visibility` property).
-
-So if we run the example we see that for the first query, where we haven’t passed any authorisations through to Accumulo, we get nothing back.
-
-For the second query we have added some user Authorisations to our operation and we get back the public and private edges.
-
-Notice that the `count`s for these edges have been aggregated within visibilities - we have aggregated the `private` and `public` ones separately. 
-
-Clearly, we should be able to override this and just get the aggregated `count` for all of the edges we are allowed to see and give the resulting edge some sort of merged visibility representing the aggregate. 
-
-This brings us on to the next topic.
-
-#####Accumulo compactions and aggregations.
-
-So if we want to aggregate our edges _across_ visibilities we need to describe how we merge visibilities together. 
-
-In our case using `public` and `private`, we might suggest that if any of the edges that we are merging have the `private` label, then we label the merged (aggregated) edge as `private`. If the set we are merging are all at `public`, we simply label the result `public`.
-
-So we would take these edges
-
-```
-Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
-Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>2}} 
-Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
-
-```
-
-and get these
+If we rerun the query with the private user, we get back all of the Edges:
 
 ```
 Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>4}} 
@@ -995,56 +873,7 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 
 ```
 
-To do this we need to use a custom aggregator function: [VisibilityAggregator](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java). If you look at this function you’ll see that it does just what we described above - takes a set of visibilities and returns `private` if one or more are `private` and public otherwise. (Notice it also complains if there is a visibility which is not `public` or `private`).
-
-We supply this aggregator function in `storeTypes.json` with the `visibility.string` type:
-
-```json
-"visibility.string": {
-      "position": "VISIBILITY",
-      "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
-      "aggregateFunction": {
-        "class": "gaffer.example.gettingstarted.function.VisibilityAggregator"
-      }
-    }
-```
-
-You might say, ‘But we had already supplied that when we ran the previous query but we still didn’t aggregate across visibilities’. And you are correct.
-
-First let’s look at how to make the Gaffer Operation merge across visibilities and then explain what’s going on.
-
-If we add this to the query:
-
-```java
-getRelatedEdges.setSummarise(true);
-```
-
-and rerun it we get these Edges
-
-```
-Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>4}} 
-Edge{source=1, destination=3, directed=false, group='red', properties={visibility=<java.lang.String>private, count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
-
-```
-
-which is exactly what we wanted.
-
-I grant that this can be confusing. On the one hand we get some properties aggregated for free whenever we run a query (the `count`s for example). But for some of the properties, we have to explicitly tell the query to summarise the results using the `setSummarise(true)` flag.
-
-This is a quirk of Accumulo. But a powerful quirk.
-
-Accumulo runs things called ‘compactions’ on the data in it. The full details are in the Accumulo documentation but we will describe it briefly here.
-
-If we have several rows where the _whole_ key is _identical_ , Accumulo will, as a background process, merge the values together. The logic for doing the merge is supplied via an Accumulo [iterator](http://accumulo.apache.org/1.6/accumulo_user_manual.html#_iterators). 
-
-At query time, Accumulo gives us a bit more flexibility in which keys we define as equal. We have to have equal RowIds (although we can do [range scans](https://accumulo.apache.org/user_manual_1.3-incubating/Writing_Accumulo_Clients.html#a-idscannera-scanner)) but we can be flexible on the rest, as long as we can tell Accumulo how to merge rows with the different keys. To do this we again use an Iterator.
-
-So Accumulo can summarise our data for us as a background process or, in a slightly more flexible way, at query time.
-
-What does this mean for a Gaffer graph stored in Accumulo? Well, any of the properties on our Elements that we put in the Accumulo value will always be summarised, using the compaction time iterator logic. Those that we put in the key (outside of the RowId and Column Family) we can _choose_ to summarise at query time as long as we supply functions that can describe how to do it. If we don’t choose to summarise at query time, we just get the compaction time logic applied.
-
-So in this example, because we put the `count` property in the Accumulo value, it always gets merged. The visibility only gets merged when we specify full summarisation using the `setSummarise(true)` flag.
+Notice that the Edges have been aggregated. The `public` and `private` edges have been merged into a single Edge with `private` visibility.
 
 
 
@@ -1152,11 +981,11 @@ public class DataGenerator6 extends OneToOneElementGenerator<String> {
 When we execute this query we get:
 
 ```csv
+2,3,1
 3,1,1
 3,4,1
 4,1,2
 4,2,1
-2,3,1
 
 ```
 
@@ -1172,4 +1001,51 @@ For more examples of different types of operations see [Operation Examples](http
 
 The code for this example is [LoadAndQuery7](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
-Walkthrough coming soon.
+This example extends the previous operation chain example and demonstrates how a subgraph could be create using a single operation chain.
+
+The schema and data is the same as the previous example. We start by loading the data into the graph as we have done previously.
+
+The operation chain is built up using several [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [UpdateExport](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/export/UpdateExport.html) operation.
+In order to chain the get related edges operations together we also have to extract the destination vertex of each edge first using an [EntitySeedExtractor](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/data/generator/EntitySeedExtractor.html):
+
+```java
+final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
+        new IsEdgeValidator(),
+        new AlwaysValid<EntitySeed>(),
+        true,
+        IdentifierType.DESTINATION);
+```
+
+For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
+
+We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [FetchExport](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/export/FetchExport.html) operation to return the set of edges.
+
+The full chain looks like:
+```java
+final OperationChain opChain = new OperationChain.Builder()
+        .first(new InitialiseSetExport())
+        .then(new GetRelatedEdges.Builder<EntitySeed>()
+                .seeds(seeds)
+                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                .view(view)
+                .build())
+        .then(new UpdateExport())
+        .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
+        .then(new GetRelatedEdges.Builder<EntitySeed>()
+                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                .view(view)
+                .build())
+        .then(new UpdateExport())
+        .then(new FetchExport())
+        .build();
+```
+
+For each 'hop' we could use a different View, to specify the edges we wish to hop down and different filters to apply.
+
+The result is:
+
+```csv
+Edge{source=1, destination=2, directed=true, group='data', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
+
+```
