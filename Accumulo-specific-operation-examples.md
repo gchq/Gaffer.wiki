@@ -130,7 +130,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -407,7 +407,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -558,7 +558,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -571,7 +571,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -862,7 +862,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -875,7 +875,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
