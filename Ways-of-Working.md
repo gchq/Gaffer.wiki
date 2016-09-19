@@ -47,7 +47,7 @@ If a code change requires users of Gaffer to make changes in order for them to a
 ## Pull Requests
 Pull requests will undergo an in depth review by a Gaffer committer to check the code changes are compliant with our coding style. This is a community so please be respectful of other members - offer encouragement, support and suggestions.
 
-Currently we cannot accept third party pull requests, however we are hoping to shortly.
+Please agree to the [GCHQ OSS Contributor License Agreement](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/GCHQ-OSS-Contributor-License-Agreement-V1.0) before submitting a pull request.
 
 ## Coding style
 Please ensure your coding style is consistent with rest of the Gaffer project and follow coding standards and best practices.
