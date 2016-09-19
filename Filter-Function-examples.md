@@ -68,10 +68,10 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1471869476148</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1471869376148</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1471869576148</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1471869476148</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1474295523006</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1474295423006</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1474295623006</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1474295523006</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -590,7 +590,9 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsEqual",
-  "value" : 5
+  "value" : {
+    "java.lang.Long" : 5
+  }
 }
 ```
 
@@ -1037,8 +1039,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@709ba3fb</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@3d36e4cd</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@2f177a4b</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@4278a03f</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
