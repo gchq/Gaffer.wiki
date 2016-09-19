@@ -30,6 +30,7 @@ _This page has been generated from code. To make any changes please update the o
 13. [GetRelatedEdges](#getrelatededges-example)
 14. [GetRelatedElements](#getrelatedelements-example)
 15. [GetRelatedEntities](#getrelatedentities-example)
+16. [Limit](#limit-example)
 
 
 In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-specific-operation-examples).
@@ -789,7 +790,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -802,7 +803,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -921,7 +922,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -1046,7 +1047,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -1059,7 +1060,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -1174,7 +1175,7 @@ As JSON:
   "view" : {
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -1303,7 +1304,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 2
@@ -1448,7 +1449,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -1461,7 +1462,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -1596,7 +1597,7 @@ As JSON:
   "view" : {
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -1776,7 +1777,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -1959,7 +1960,7 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -1972,7 +1973,7 @@ As JSON:
     },
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -2100,7 +2101,7 @@ As JSON:
   "view" : {
     "entities" : {
       "entity" : {
-        "filterFunctions" : [ {
+        "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
             "value" : 1
@@ -2132,5 +2133,58 @@ Results:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+```
+-----------------------------------------------
+
+
+
+
+Limit example
+-----------------------------------------------
+See javadoc - [gaffer.operation.impl.Limit](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/Limit.html).
+
+#### Limit elements to 3
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+new OperationChain.Builder()
+                .first(new GetAllElements<>())
+                .then(new Limit.Builder<Element>()
+                        .limitResults(3)
+                        .build())
+                .build()
+```
+
+As JSON:
+
+```json
+{
+  "operations" : [ {
+    "class" : "gaffer.operation.impl.get.GetAllElements"
+  }, {
+    "class" : "gaffer.operation.impl.Limit",
+    "resultLimit" : 3
+  } ]
+}
+```
+
+Result:
+
+```
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
