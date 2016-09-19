@@ -1,5 +1,3 @@
-# GCHQ Open Source Contributor License Agreement V1.0
-
 Thank you for your contribution to GCHQ software projects. In order to clarify the ownership and licensing of intellectual property rights in the project and to grant licenses to the project to others, GCHQ requires that you accept the terms of this Contributor License Agreement ("Agreement"). This license is for your protection as a Contributor as well as the protection of GCHQ staff and contractor personnel, its licensees, together with users of the open source material; it does not change your rights to use your own Contributions for any other purpose.
 
 You accept and agree to the following terms and conditions for Your present and future Contributions submitted to GCHQ. Except for license granted herein to GCHQ and recipients of software distributed by GCHQ, you reserve all right, title and interest in and to Your Contributions.
