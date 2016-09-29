@@ -163,9 +163,9 @@ In particular:
 * Create a release in GitHub (Gaffer [version]) containing links to the resolved issues, similar to:
 
   ```
-  [0.3.2 issues resolved](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2)
+  [0.3.2 issues resolved](https://github.com/gchq/Gaffer/issues?q=milestone%3Av0.3.2)
 
-  [0.3.2 issues with migration steps](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)
+  [0.3.2 issues with migration steps](https://github.com/gchq/Gaffer/issues?q=milestone%3Av0.3.2+label%3Amigration-required)
   ```
 
 * We are currently investigating the use of the maven release plugin to push artefacts up to a repository
