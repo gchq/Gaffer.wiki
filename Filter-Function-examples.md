@@ -68,10 +68,10 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1474295523006</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1474295423006</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1474295623006</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1474295523006</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1475157764837</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1475157664837</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1475157864837</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1475157764837</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1516,3 +1516,5 @@ Example inputs:
 </table>
 
 -----------------------------------------------
+
+
