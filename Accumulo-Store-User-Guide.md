@@ -15,22 +15,22 @@ limitations under the License.
 *THIS USER GUIDE IS CURRENTLY BEING UPDATED*
 
 1. [Introduction](#introduction)
-2. [Use cases](#usecases)
-3. [Accumulo Set Up](#accumulosetup)
-4. [Properties file](#propertiesfile)
+2. [Use cases](#use-cases)
+3. [Accumulo Set Up](#accumulo-set-up)
+4. [Properties file](#properties-file)
 5. [Schema](#schema)
-6. [Inserting data](#insertingdata)
+6. [Inserting data](#inserting-data)
 7. [Queries](#queries)
 8. [Visibility](#visibility)
 9. [Timestamp](#timestamp)
-10. [Validation and age-off of data](#validationandage-offofdata)
-11. [Key packages](#keypackages)
-12. [Trouble shooting](#troubleshooting)
+10. [Validation and age-off of data](#validation-and-age-off-of-data)
+11. [Key packages](#key-packages)
+12. [Trouble shooting](#trouble-shooting)
 
 Introduction
 -----------------------------------------------
 
-Gaffer contains a store implemented using Accumulo. This offers the following functionality:
+Gaffer contains a store implemented using Apache Accumulo. This offers the following functionality:
 
 - Scalability to large volumes of data;
 - Resilience to failures of hardware;
@@ -42,7 +42,7 @@ Gaffer contains a store implemented using Accumulo. This offers the following fu
 Use cases
 -----------------------------------------------
 
-Gaffer's `AccumuloStore` is particularly well-suited to graphs where the properties on vertices and edges are formed by aggregating interactions over time windows. For example, suppose that we want to produce daily summaries of the interactions between vertices, e.g. on January 1st 2016, 25 interactions between A and B were observed. TODO
+Gaffer's `AccumuloStore` is particularly well-suited to graphs where the properties on vertices and edges are formed by aggregating interactions over time windows. For example, suppose that we want to produce daily summaries of the interactions between vertices, e.g. on January 1st 2016, 25 interactions between A and B were observed, on January 2nd, 10 interactions between A and B were observed. Gaffer allows this data to be continually updated (e.g. if a new interaction between A and B is observed on January 2nd then an edge for January 2nd between A and B with a count of 1 can be inserted and this will automatically be merged with the existing edge and the count updated). This ability to update the properties without having to perform a query, then an update then a put, is important for scaling to large volumes.
 
 Accumulo set up
 -----------------------------------------------
@@ -78,7 +78,7 @@ simple-types-library/target/simple-types-library-0.4.4-SNAPSHOT.jar
 ```
 In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed along side these jars.
 
-These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Altertnatively, these files can be put into the `lib` directory and Accumulo can be restarted.
+These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Alternatively, these files can be put into the `lib` directory and Accumulo can be restarted.
 
 At this stage you have installed Gaffer into your Accumulo cluster. It is now ready for loading data.
 
@@ -128,9 +128,44 @@ As noted above, if this is the first time that a `Graph` has been created with t
 Inserting data
 -----------------------------------------------
 
-There are two ways of inserting data into a Gaffer `AccumuloStore`: continous load, and bulk import.
+There are two ways of inserting data into a Gaffer `AccumuloStore`: continuous load, and bulk import. To ingest large volumes of data, it is recommended to first set appropriate split points on the table. The split points represent how Accumulo partitions the data into multiple tablets. This is best done for continuous load, and essential for bulk imports.
 
-TODO - document setting of split points.
+**Setting appropriate split points**
+
+The `SampleDataForSplitPoints` operation can be used to produce a file of split points that can then be used to set the split points on the table. It runs a MapReduce job that samples a percentage of the data, which is set to a single reducer. That reducer simply writes the sorted data to file. This file is then read and sampled to produce split points that split the data into approximately equal-sized partitions.
+
+To run this operation, use:
+
+```java
+SampleDataForSplitPoints sample = new SampleDataForSplitPoints.Builder()
+        .addInputPath(inputPath)
+        .resultingSplitsFilePath(splitsFilePath)
+        .outputPath(outputPath)
+        .jobInitialiser(jobInitialiser)
+        .validate(true)
+        .proportionToSample(0.01F)
+        .mapperGenerator(myMapperGeneratorClass)
+        .build();
+graph.execute(sample, new User());
+```
+where:
+
+- `inputPath` is a string giving a directory in HDFS containing your data;
+- `splitsFilePath` is a string giving a file in HDFS where the output of the operation will be stored (this file should not exist before the operation is run);
+- `outputPath` is a string giving a directory in HDFS where the output of the MapReduce job will be stored;
+- `jobInitialiser` is an instance of the `JobInitialiser` interface that is used to initialise the MapReduce job. If your data is in text files then you can use the built-in `TextJobInitialiser`. An `AvroJobInitialiser` is also provided;
+- The `true` option in the `validate` method indicates that every element will be validated;
+- The `0.01F` option in the `proportionToSample` method causes 1% of the data to be sampled. This is the amount of data that will be sent to the single reducer so it should be small enough for a single reducer to handle;
+- `myMapperGeneratorClass` is a `Class` that extends the `MapperGenerator` interface. This is used to generate a `Mapper` class that is used to convert your data into `Element`s. Gaffer contains two built-in generators: `TextMapperGenerator` and `AvroMapperGenerator`. The former requires your data to be stored in text files in HDFS; the latter requires your data to be stored in Avro files.
+
+To apply these split points to the table, run:
+
+```java
+SplitTable splitTable = new SplitTable.Builder()
+        .inputPath(splitsFilePath)
+        .build();
+graph.execute(splitTable, new User());
+```
 
 **Continuous load**
 
@@ -140,7 +175,7 @@ This is done by using the `AddElements` operation and is as simple as the follow
 AddElements addElements = new AddElements.Builder()
         .elements(elements)
         .build();
-graph.execute(addElements);
+graph.execute(addElements, new User());
 ```
 
 **Bulk import**
@@ -157,18 +192,18 @@ AddElementsFromHdfs addElementsFromHdfs = new AddElementsFromHdfs.Builder()
         .inputPaths(inputDirs)
         .outputPath(outputDir)
         .failurePath(failureDir)
-        .mapperGenerator(mapperGeneratorClass)
+        .mapperGenerator(myMapperGeneratorClass)
         .jobInitialiser(jobInitialiser)
         .build();
 ```
 
 where:
 
-- `inputDirs` is a `List` of strings specifying the directory in HDFS containing your data
-- `outputDir` is a string specifying the directory in HDFS where output from the MapReduce job will temporarily be stored (this directory does not need to exist)
-- `failureDir` is a string specifying the directory in HDFS which Accumulo will use to store files that were not successfully imported
-- `mapperGeneratorClass` is a `Class` that extends the `MapperGenerator` interface. This is used to generate a `Mapper` class that is used to convert your data into `Element`s. Gaffer contains two built-in generators: `TextMapperGenerator` and `AvroMapperGenerator`. The former requires your data to be stored in text files in HDFS; the latter requires your data to be stored in Avro files.
-- `jobInitialiser` is an instance of the `JobInitialiser` interface that is used to initialise the MapReduce job. If your data is in text files then you can use built-in `TextJobInitialiser`. An `AvroJobInitialiser` is also provided.
+- `inputDirs` is a `List` of strings specifying the directory in HDFS containing your data;
+- `outputDir` is a string specifying the directory in HDFS where output from the MapReduce job will temporarily be stored (this directory does not need to exist);
+- `failureDir` is a string specifying the directory in HDFS which Accumulo will use to store files that were not successfully imported;
+- `myMapperGeneratorClass` is a `Class` that extends the `MapperGenerator` interface. This is used to generate a `Mapper` class that is used to convert your data into `Element`s. Gaffer contains two built-in generators: `TextMapperGenerator` and `AvroMapperGenerator`. The former requires your data to be stored in text files in HDFS; the latter requires your data to be stored in Avro files;
+- `jobInitialiser` is an instance of the `JobInitialiser` interface that is used to initialise the MapReduce job. If your data is in text files then you can use the built-in `TextJobInitialiser`. An `AvroJobInitialiser` is also provided.
 
 The operation can then be executed as normal using:
 
@@ -177,6 +212,8 @@ graph.execute(addElementsFromHdfs, new User());
 ```
 
 However, note that the Java jar file that contains this code must be executed using the `hadoop` command to ensure that the Hadoop configuration is available.
+
+TODO - note the options that allow the number of reducers to be set to a minimum or a maximum.
 
 Queries
 -----------------------------------------------
