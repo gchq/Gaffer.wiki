@@ -12,441 +12,268 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-## Setting up
-Firstly to use the accumulo-store you will need an Accumulo cluster setup and working; to do this please follow the Accumulo guides https://accumulo.apache.org/1.6/accumulo_user_manual.html once you have a working Accumulo cluster you must create the accumulo-store-iterators jar
+*THIS USER GUIDE IS CURRENTLY BEING UPDATED*
 
-clone the project with:
+1. [Introduction](#introduction)
+2. [Use cases](#usecases)
+3. [Accumulo Set Up](#accumulosetup)
+4. [Properties file](#propertiesfile)
+5. [Schema](#schema)
+6. [Inserting data](#insertingdata)
+7. [Queries](#queries)
+8. [Visibility](#visibility)
+9. [Timestamp](#timestamp)
+10. [Validation and age-off of data](#validationandage-offofdata)
+11. [Key packages](#keypackages)
+12. [Trouble shooting](#troubleshooting)
+
+Introduction
+-----------------------------------------------
+
+Gaffer contains a store implemented using Accumulo. This offers the following functionality:
+
+- Scalability to large volumes of data;
+- Resilience to failures of hardware;
+- The ability to store any properties (subject to serialisers being provided if Gaffer is not aware of the objects);
+- User-configured persistent aggregation of properties for the same vertices and edges;
+- Flexibly query-time filtering, aggregation and transformation;
+- Integration with Apache Spark to allow Gaffer data stored in Accumulo to be analysed as either an RDD or a Dataframe.
+
+Use cases
+-----------------------------------------------
+
+Gaffer's `AccumuloStore` is particularly well-suited to graphs where the properties on vertices and edges are formed by aggregating interactions over time windows. For example, suppose that we want to produce daily summaries of the interactions between vertices, e.g. on January 1st 2016, 25 interactions between A and B were observed. TODO
+
+Accumulo set up
+-----------------------------------------------
+
+Gaffer has been extensively tested with Accumulo version 1.7.2. It should work with any of the 1.7.* versions of Accumulo.
+
+For the purposes of unit testing and very small-scale ephemeral examples, Gaffer offers a [MockAccumuloStore](accumulo-store/src/main/java/gaffer/accumulostore/MockAccumuloStore.java). This uses Accumulo's `MockInstance` to create an in-memory Accumulo store that runs within the same JVM as the client code. All data in this store will disappear when the JVM is shut down.
+
+Gaffer can also be used with a `MiniAccumuloCluster`. This is an Accumulo cluster that runs in one JVM. To set up a `MiniAccumuloCluster` with Gaffer support, see the project in the Gaffer tools repository.
+
+All real applications and tests of Gaffer's `AccumuloStore` will use an Accumulo cluster running on a real Hadoop cluster consisting of multiple servers. Instructions on setting up an Accumulo cluster can be found in [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual).
+
+To use Gaffer's Accumulo store, it is necessary to add several jar files to the class path of all of Accumulo's tablet servers. These jar files contain Gaffer code that runs inside Accumulo's tablet servers to provide functionality such as aggregation and querying at ingest and query time. To create these jars you will need git and maven installed. First clone Gaffer using:
 
 ```sh
-git clone https://github.com/GovernmentCommunicationsHeadquarters/Gaffer
+git clone https://github.com/gchq/Gaffer
 ```
 
 Then run:
 
 ```sh
-mvn clean package
+mvn -Pquick clean package
 ```
 
-You can then find the desired jar in the accumulo-store projects target directory.
+This will compile Gaffer into jar files. It is recommended that the following jar files are installed on Accumulo's tablet servers:
 
-Place the iterators jar into the /lib/ext folder in Accumulo on each tablet server. These will be produced by the default maven build:
-- accumulo-store-iterators-[version].jar                  (required)
-- simple-serialisation-[version]-library-serialisers.jar  (optional)
-- simple-function-[version]-library-functions.jar         (optional)
-- any other custom functions, serialisers or generators   (optional)
-
- You may wish to set-up a puppet script to automate this for you see: https://puppetlabs.com/puppet/what-is-puppet
-
-You have now deployed the core of gaffer and it is ready to be used, however before you go any further you need to think about your data as you might wish to deploy serialisers to serialise your data efficiently (the accumulo-store uses java serialisation by default) and functions to aggregate your data if your data contains any properties,
-
-It is recommended you deploy the simple-functions-library and the simple-serialisation-library these libraries contain common components that can be used for a wide range of filtering and aggregation functions as well as serialisation methods for commonly used data types.
-
-Which serialisers and function to use should become apparent while you write your schemas see [Getting Started](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Getting-Started#creating-a-graph-object).
-
-The next thing to do is to set-up your store properties for Accumulo,
-There are many properties that can be added to the store properties but many have sensible defaults in case they are not provided.
-You should consider and set these options yourself in order for the accumulo-store to properly function
-
-#### Required:
+```sh
+accumulo-store/target/accumulo-store-iterators-0.4.4-SNAPSHOT.jar
+gaffer-core/serialisation/target/serialisation-0.4.4-SNAPSHOT.jar
+simple-function-library/target/simple-function-library-0.4.4-SNAPSHOT.jar
+simple-serialisation-library/target/simple-serialisation-library-0.4.4-SNAPSHOT.jar
+simple-types-library/target/simple-types-library-0.4.4-SNAPSHOT.jar
 ```
-accumulo.instance - The name of the Accumulo cluster you wish to connect to.
+In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed along side these jars.
 
-accumulo.zookeepers - A comma separated list of zookeeper servers and ports in the format {hostname}:{port}.
+These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Altertnatively, these files can be put into the `lib` directory and Accumulo can be restarted.
 
-accumulo.table - The name of the Accumulo table to be used by gaffer.
+At this stage you have installed Gaffer into your Accumulo cluster. It is now ready for loading data.
 
-accumulo.user - The Accumulo user you wish to connect as.
+Properties file
+-----------------------------------------------
 
-accumulo.password - The password for the Accumulo user provided above.
-```
+The next stage is to create a properties file that Gaffer will use to instantiate a connection to your Accumulo cluster. This requires the following properties:
 
-#### Optional:
+- `gaffer.store.class`: The name of the Gaffer class that implements this store. For a full or mini Accumulo cluster this should be `gaffer.accumulostore.AccumuloStore`. To use the `MockAccumuloStore`, it should be `gaffer.accumulostore.MockAccumuloStore`.
+- `gaffer.store.properties.class`: This is the name of the Gaffer class that contains the properties for this store. This should always be `gaffer.accumulostore.AccumuloProperties`.
+- `accumulo.instance`: The instance name of your Accumulo cluster.
+- `accumulo.zookeepers`: A comma separated list of the Zookeeper servers that your Accumulo cluster is using. Each server should specify the hostname and port separated by a colon, i.e. host:port.
+- `accumulo.table`: The name of the Accumulo table to use.
+- `accumulo.user`: The name of your Accumulo user.
+- `accumulo.password`: The password for the above Accumulo user.
 
-```
-gaffer.store.accumulo.keypackage.class - The qualified name (package.subpackage.className.class) of the Class to be used as the keypackage. By default the ByteEntityKeyPackage will be used.
+A typical properties file will look like:
 
-accumulo.ageOffTimeInDays - The number of day's data should be retained. By default this will be 365.
-
-accumulo.batchScannerThreads - The number of threads to use in the Accumulo batch scanners. By default this will be 10.
-
-accumulo.entriesForBatchScanner - The max number of items that should be read into an Accumulo batch scanner at any one time. By default this will be 50000.
-
-accumulo.clientSideBloomFilterSize - The size in bytes that should be used for the creation of bloom filters on the client's side. By default this will be 838860800.
-
-accumulo.falsePositiveRate - The allowable rate of false positives for bloom filter. By default this will be 0.0002.
-
-accumulo.maxBloomFilterToPassToAnIterator - The size in bytes that should be used for the creation of bloom filters on the server side. By default this will be 8388608.
-
-accumulo.maxBufferSizeForBatchWriterInBytes - The memory buffer size in bytes that should be used for the Accumulo batch writers. By default this will be 1000000.
-
-accumulo.maxTimeOutForBatchWriterInMilliseconds - The time out/latency that should be used for the Accumulo batch writers. By default this value will be 1000 (1 second).
-
-accumulo.numThreadsForBatchWriter - The number of threads that should be used for the Accumulo batch writers. By default this will be 10.
-
-accumulo.splits.file.path - The path in HDFS of a splits file to be created/overwritten when doing a bulk load operation when using the accumulo-store's built in partitioner strategy. By default this file will be written to /data/splits.txt.
-
-accumulo.file.replication - The replication factor to be applied to tables created by gaffer (when loading into a table the first time). By default the table will use your general Accumulo settings value.
+```sh
+gaffer.store.class=gaffer.accumulostore.AccumuloStore
+gaffer.store.properties.class=gaffer.accumulostore.AccumuloProperties
+accumulo.instance=myInstance
+accumulo.zookeepers=server1.com:2181,server2.com:2181,server3.com:2181
+accumulo.table=gafferTable
+accumulo.user=myUser
+accumulo.password=myPassword
 ```
 
-## Accumulo Store features
+Note that if the graph does not exist, it will be created when a `Graph` object is instantiated using these properties and the schema (see next section). In this case the user must have permission to create a table. If the graph already exists then the user simply needs permission to read the table. For information about protecting data via setting the visibility, see [Visibilty](#visibility).
 
-The accumulo-store has many features in gaffer terms the Accumulo is capable of the following.
+Other properties can be specified in this file. For details see [Advanced Properties](#advancedproperties). To improve query performance, see the property `accumulo.batchScannerThreads`. Increasing this from the default value of 10 can significantly increase the rate at which data is returned from queries.
 
-### Aggregation
-The accumulo-store is capable of aggregating Data both within the table and at query time.
-Aggregation that takes place within the table occurs on any compaction, data will be aggregated where the whole Accumulo key (Minus timestamp) is equal, in gaffer terms this means where the Identifier(s), direction (if an edge, group and the features in the column qualifier are equal. To have a better understanding of this read ahead to Data Model(s) and considerations.
-The result of the merged Accumulo records is what is kept in the Accumulo table, not the original component records.
+Schema
+-----------------------------------------------
 
-Aggregation at query time is more flexible and means that data will be aggregated where only the Identifier(s), direction (if an edge) and group are equal, in order to create a meaningful aggregation result, you should combine the query time aggregation option with filters, such as filtering out column qualifier values. Because filtering is performed before query time aggregation if a record fails a filter check none of its properties will affect the merged result.
+See [Getting Started](Getting-Started.md) for details of how to write a schema that tells Gaffer what data will be stored, and how to aggregate it. Once the schema has been created, a `Graph` object can be created using:
 
-### Filtering
-Filters can be applied to a query after results are found by Accumulo and aggregated on the table, you can use any function that implements the filter interface, any element that fails validation will not be passed on to any future iterator i.e. to the Query Time Aggregator.
-
-### Transformations
-Transformations can be applied as the last stage in a query, transformations can change properties or create new properties by running functions over existing properties.
-
-### Accumulo Specific Operations
-As standard with gaffer all operations that can be run on the accumulo-store should be passed through the graph interface, we will detail the additional options that can be applied on all operations here as well as the additional operations the accumulo-store can run.
-
-When using the accumulo-store all operations must have the option,
-accumulostore.operation.authorisations (AccumuloStore Constant OPERATION_AUTHORISATIONS)
-This will set the Accumulo authorisations to be applied to the current operation, these may be the same as or less than the authorisations of the current user connected to Accumulo as, but not more or an Accumulo exception will be thrown.
-
-Additionally all operations performed on the accumulo-store have the following option available,
-accumulostore.operation.return_matched_id_as_edge_source (AccumuloStore Constant OPERATION_RETURN_MATCHED_SEEDS_AS_EDGE_SOURCE)
-
-This option will ensure that all returned edges have the seed that was queried for as their source the identifier that was found when querying.
-I.e. if you search for B and find the edge A-B, the edge will be returned as B-A, this can be useful in some circumstances, one of these is
-If you wish to traverse an edge then use the other end of the edge as the seeds of the next query to continue traversal.
-
-For example, you have a very simple graph of A-B, B-C
-
-If you give a seed of B
-
-You will get the edges back as
-
-B-A
-
-B-C
-
-Which means if you take the "Destination" of these edges you have traversed out one step from B in both directions to get A and C and from here can traverse out from A and C.
-
-Without this option you would have the edges returned as
-
-A-B
-
-B-C
-
-And you would have to do more complex inspection of your results before using them as seeds for a new query. You would need in this case to compare the destination against your initial seed, and if they were equal you would then need to pick out the source. The option does this more efficiently by de-serialising the values into set positons based on their key order rather than doing potentially large comparisons.
-
-The Accumulo implementation of the addElementsFromHdfsOperation has two options of its own that do things particular to Accumulo,
-
-The first option for this operation is the option
-
-    accumulostore.operation.hdfs.use_accumulo_partitioner (AccumuloStore Constant OPERATION_HDFS_USE_ACCUMULO_PARTITONER)
-
-This option will make the accumulo-store use Accumulo's KeyRangePartitioner for the addElementsFromHdfs operation the number of reducers in this case will be the number of spits in a splits file +1 and the splits file will be passed to the partitioner. Which splits file will be used by the partitioner and how many reducers are set will depend if the accumulostore.operation.hdfs.user_provided_splits_file option is set,
-
-If that option is set, the splits file used by the partitioner will be one provided with the operation and the number of reducers will be the number of splits in this file +1.
-Otherwise the accumulo-store will ask the table for its split points, write a file to the location specified in the store properties and the number of reducers will become the number of splits in table +1.
-
-It is generally recommended to use this option for the reasons described in the Accumulo Bulk Import Documentation, using a partitioner that is not the Accumulo range partitioner can cause load issues.
-accumulostore.operation.hdfs.user_provided_splits_file (AccumuloStore Constant OPERATION_HDFS_SPLITS_FILE)
-This option is used with the addElementsFromHdfs operation, when it is set, the value of the option will be used by the operation as the splits file to use with the KeyRangePartitioner.
-
-
-### addElementsFromHdfsOperation:
-
-There are a few things to be aware of when using the addElementsFromHdfsOperation.
-
-The first is this will only function if the client sending this operation did so by using the Hadoop jar command, the store's handler will not automatically run over the map/reduce framework.
-
-When creating the job you must specify the input path, the output path and the failure path.
-
-The input path must be to a folder which contains the files to be loaded in it, the input path will not be scanned recursively to any level to ensure users have a reasonable idea of the data that is loaded in.
-
-The output path must not exist on HDFS, as this folder is temporary it can be specified by the user will be created for you, you should clean this up after you are done however, the reason the folder must not already exist is that in cases of multiple users loading, specifying the same folder as the output for two different bulk loads would cause interference between the bulk loads and may even load in data that does not match the gaffer schemas into the table causing errors/unreadable/un maintainable data.
-
-The failure path must exist on HDFS unlike the output path, this is so that user's don't write files at arbitrary places on HDFS in the event of failure, your system administrator should decide on a folder structure for failed files so alerts can be set up an failures can be monitored appropriately.
-
-It is important to be aware of is if you are loading for the first time and choosing not to use the Accumulo KeyRangePartitioner (either by not setting it through the accumulo-store option or by not setting a partitioner on the operation its-self) be aware that this may result in files that are too large for any one Accumulo tablet to handle and Accumulo may struggle or even in extreme cases fail to adopt the file.
-
-Also to note is that the number of records output form the reducer of the map/reduce job of the addElementsFromHdfsOperation may not reflect what will appear in your table during/after import. This is because the map/reduce job reduces Accumulo keys where the Accumulo keys are exactly the same (Are fields are equal). However in the table inside Accumulo the aggregator uses the Accumulo combiner iterator which will reduce Accumulo keys where the timestamp is not equal (but every other field is equal), this aggregator is used whenever a compaction takes place, which can occur during an import meaning your table may show fewer entries than the number of records output by the reduce phase of your map/reduce job.
-
-The accumulo-store also comes packaged with a few of its own operations they are:
-
-### GetEdgesInRanges
-
-This operation takes a pair of Element Seeds
-
-And Returns all Edges that occur between the Identifiers Given in the table
-
-What is between the two Identifiers depends not just on what the logical expectation is but also on how data is ordered in the table (Based on your chosen serialiser)
-
-For example if you pick String serialisation the String 01 is not in the range String 1 - String 100 but is in the range String 01 - String 100
-But if you used Integer Serialisation for your tables vertex's the Integer 01 does lie in the range Integer 1- Integer 100.
-
-Example: If you have a graph of A, A-B, B, B-C, C and you provide a seed a pair of Entity Seeds A, B if you would expect back
-A-B, B-C.
-
-Note because of the way the accumulo-store store's its edges in your store you will have the graph A, A-B, B, B-A, B-C, C, C-B.
-So doing a range scan A,B will get 2x the edge A-B, because the scan will find the edge B-A in the range scan as well as the edge A-B but one will be re-flipped to the originally inserted edge when returning it to the user.
-
-### GetEdgesBetweenSets
-
-This operation takes two iterables (ideally sets) of Entity Seeds and will return all Edges where both ends exist in a different sets.
-
-E.g. If you provide set1 as A,B and set 2 as C.
-
-And in the store you have put the Edges A-B, A-C and B-C.
-You will get the Edges A-C and B-C from the query but not the Edge A-B.
-
-### GetEdgesWithinSet
-
-This operation takes an iterable (ideally a set) of Entity Seeds and will return all Edges where both ends of the Edge exist in the set.
-
-E.g. If you provide the set as A,B
-
-And in the store you have put the Edges A-B, A-C and B-C.
-
-You will get the Edge A-B from the query but not the Edges A-C or B-C.
-
-### GetElementsBetweenSets
-
-This operation takes two iterables (ideally sets) of Entity Seeds and will return all Edges where both ends exist in a different sets and all Entities matching the seeds in the first set.
-
-E.g. If you provide set1 as A,B and set 2 as C.
-
-And in the store you have put the Edges A-B, A-C and B-C and the Entities A,B and C. You will get the Edges A-C and B-C and the Entities A and B from the query but not the Edge A-B or the Entity C.
-
-### GetElementsInRanges
-
-This operation takes a pair of Element Seeds
-
-And Returns all Edges and Entities that occur between the Identifiers Given in the table.
-
-What is between the two Identifiers depends not just on what the logical expectation is but also on how data is ordered in the table (Based on your chosen serialiser)
-
-For example if you pick String serialisation the String 01 is not in the range String 1 - String 100 but is in the range String 01 - String 100
-
-But if you used Integer Serialisation for your tables vertex's the Integer 01 does lie in the range Integer 1- Integer 100.
-
-### GetElementsWithinSet
-
-This operation takes an iterable (ideally a set) of Entity Seeds and will return all Edges where both ends Exist within the set and all Entities matching the seeds in the set.
-
-E.g. If you provide the set as A,B
-
-And in the store you have put the Edges A-B, A-C and B-C.
-
-You will get the Edge A-B from the query but not the Edges A-C or B-C.
-
-### GetEntitiesInRanges
-
-This operation takes a pair of Element Seeds
-
-And Returns all Edges and Entities that occur between the Identifiers Given in the table.
-
-What is between the two Identifiers depends not just on what the logical expectation is but also on how data is ordered in the table (Based on your chosen serialiser)
-
-For example if you pick String serialisation the String 01 is not in the range String 1 - String 100 but is in the range String 01 - String 100
-
-But if you used Integer Serialisation for your tables vertex's the Integer 01 does lie in the range Integer 1- Integer 100.
-
-## Data Model(s) and considerations
-
-The accumulo-store has its own data model,
-
-This model is almost completely flexible, with different approaches being pluggable with the idea Accumulo Key Package.
-
-The accumulo-store comes packaged with an example of two different key models.
-
-The way they are constructed and why will be explained in the following pages
-
-Common to both provided key package implementations are:
-
-Edges Are Inserted Twice, One Source First One Destination First.
-
-I.e. if you Insert the Edge A-B, the edge will be stored as A-B and B-A,
-
-So that the edge can be scanned for from either end.
-
-Values are stored as writeable maps of StringWritable, BytesWritable, the serialisers specified for each property define for the BytesWritable will be converted back to their original objects.
-
-The byte character 0 is used as a delimiter within key fields,
-
-So in the following pages when you see 0 it denotes the delimiter within the key, all other occurrences of the byte 0 are escaped.
-
-The following models are specific ways of structuring Accumulo keys.
-
-### The byteEntity key package
-
-The byte Entity package constructs its Accumulo keys in the following fashion;
-
-For Entities:
-<table>
-<tr>
-    <th>Row ID</th>
-    <th>Col Fam</th>
-    <th>Col Qualifier</th>
-    <th>Visibility</th>
-    <th>Timestamp</th>
-</tr>
-<tr>
-    <td>The vertex identifier 0 1</td>
-    <td>Gaffer Schema Group</td>
-    <td>User Defined Property (Multiple values separated by 0 may be here)</td>
-    <td>User Defined Property</td>
-    <td>User Defined Property DEFAULT: The system time at the point of key creation</td>
-</tr>
-</table>
-
-The purpose of the 1 at the end of the Row ID is that when doing filtering or conversions when trying to determine what type of Element (Edge or Entity) the returned Accumulo Key is you can inspect the last byte of the Row ID only rather than doing any deeper inspection.
-
-Also when doing a query, if only entities are desired for a query the range only has to be, The Identifier to The Identifier 0 1 1 inclusive, in extra 1 is inserted at the end of the upper range to ensure everything within the desired range is properly returned.
-
-For Edges:
-
-The process is more complicated, although the way the Accumulo key is constructed is the same, the value of the Row ID is different depending on the type of Edge;
-
-A value denoting the type of Edge has been inserted is placed after the Source Identifier and after the Destination Identifier;
-
-If An Edge is Undirected then this Value is 4 for both Edges Inserted.
-
-If An Edge is directed then the Edge that is inserted the right way around has the value 2 and the flipped edge has the value set to 3. This is so that later when returning the edge if the value is 3 the converter can flip the edge back to the correct way, returning the edge as it was inserted.
-
-<table>
-<tr>
-    <th>Row ID</th>
-    <th>Col Fam</th>
-    <th>Col Qualifier</th>
-    <th>Visibility</th>
-    <th>Timestamp</th>
-</tr>
-<tr>
-    <td>The Source vertex Identifier 0 (4 or 2 or 3) 0 the Destination vertex identifier 0 (4 or 2 or 3)</td>
-    <td>Gaffer Schema Group</td>
-    <td>User Defined Property (Multiple values separated by 0 may be here)</td>
-    <td>User Defined Property</td>
-    <td>User Defined Property DEFAULT: The system time at the point of key creation</td>
-</tr>
-</table>
-
-The purpose of having the flag twice once after the source and once after the destination is twofold, having it at the end means when doing filtering or conversions when trying to determine what type of Element (Edge or Entity) the returned Accumulo Key is you can inspect the last byte only rather than doing any deeper inspection.
-
-Having it after the source means you can do a lot of filtering of Edge Types based on how you create your range(s),
-For example to search for only edges with a source of A where the edges are directed
-You create the inclusive Range A 0 3 to A 0 4 1
-
-The 1 at the end is to include all edges in the range, as they should all be less than this range, because the Key structure of the Edges means all the desired edges should have the form A 0 4 0
-
-Similarly for Undirected Edges you would do A 0 2 to A 0 2 1
-And for all edges A 0 2 to A 0 4 1
-
-Note if you're doing a range query (I.e. Not looking up a single values and using a wider range) these filtering options need to be done in an iterator.
-
-### The classic key package:
-
-This key package is based on the design used by gaffer version 0.30
-
-It constructs its Accumulo keys in the following fashion;
-
-For Entities:
-
-The method of constructing an entity here is simple.
-<table>
-<tr>
-    <th>Row ID</th>
-    <th>Col Fam</th>
-    <th>Col Qualifier</th>
-    <th>Visibility</th>
-    <th>Timestamp</th>
-</tr>
-<tr>
-    <td>The vertex identifier 0 1</td>
-    <td>Gaffer Schema Group</td>
-    <td>User Defined Property (Multiple values separated by 0 may be here)</td>
-    <td>User Defined Property</td>
-    <td>User Defined Property DEFAULT: The system time at the point of key creation</td>
-</tr>
-</table>
-
-For Edges:
-
-The process is more complicated, although the way the Accumulo key is constructed is the same, the value of the Row ID is different depending on the type of Edge;
-
-A value denoting the type of Edge has been inserted is placed after the Source Identifier and after the Destination Identifier;
-
-If An Edge is Undirected then this Value is 1 for both Edges Inserted.
-
-If An Edge is directed then the Edge that is inserted the right way around has the value 2 and the flipped edge has the value set to 3. This is so that later when returning the edge if the value is 3 the converter can flip the edge back to the correct way, returning the edge as it was inserted.
-
-<table>
-<tr>
-    <th>Row ID</th>
-    <th>Col Fam</th>
-    <th>Col Qualifier</th>
-    <th>Visibility</th>
-    <th>Timestamp</th>
-</tr>
-<tr>
-    <td>The Source vertex Identifier 0 the Destination vertex identifier 0 (1 or 2 or 3) </td>
-    <td>Gaffer Schema Group</td>
-    <td>User Defined Property (Multiple values separated by 0 may be here)</td>
-    <td>User Defined Property</td>
-    <td>User Defined Property DEFAULT: The system time at the point of key creation</td>
-</tr>
-</table>
-
-This Implementation takes less space in the Row ID than the previously shown implementation, but means for the gaffer standard operations more filtering has to be done by Accumulo because more items will be initially returned by the query range.
-Also in order to determine during filtering if a Key is a gaffer Edge or Entity the whole Row ID must be iterated though checking if the delimiter character 0 is present.
-
-## Iterators
-
-Due to the accumulo stores pluggable key packages, the iterators used may vary depending on which is used, the common iterators that should be used across implementation are detailed here.
-
-### Common Iterators
-
-#### Aggregator
-
-The aggregator applies a reduce function to elements with identical (rowKey, column family, column qualifier, visibility) the new value will be determined by the aggregation instructions given in your schema.
-
-#### ElementFilter
-
-The ElementFilter makes sure only returns elements that pass validation against a provided view are returned, this view can contain user provided filter functions that will be executed in this iterator.
-
-## Administration
-
-### Updating the table aggregator after a schema change.
-
-If your schema's have changed for any reason such as updating the aggregation or serialisation used (Note any new serialisation mechanism must be able to also convert your old serialised values) you can apply the changes to the tables aggregator by using the main method of the AddUpdateTableIterator class under the gaffer.accumulostore.utils package.
-
-You will need to build an executable jar containing both the accumulo-store and any functions/serialisation libraries you are using setting the main class as gaffer.accumulostore.utils.AddUpdateTableIterator
-
-You can then call the main method and update the tables aggregator with the command //TO BE UPDATED
-
-## Common Issues
-
-### I've tried to bulk load data in but got nothing!
-
-The thing to check is that your mapper output records was >0
-
-If not check that the group name in your schema matches the group name of the data you are trying to ingest, note that group names are case sensitive.
-
-After checking your group name, check the validation applied at ingest in your schema your data may be failing the criteria you set here.
-
-### I've tried to bulk load but there are fewer entries than I was expecting.
-
-The accumulo-store merges any records where their keys are the same (minus timestamp), first check your data model to see what is being stored in your key to see if you are just seeing a normal reduction.
-
-If you are basing your expected number of entries on the reduce phase output records of a bulk import job see the operation notes: addElementsFromHdfsOperation:
-
-For reasons why your expected and actual entries number may validly differ.
-
-
-### My hadoop cluster has lost a file due to a NameNode failure. How can I remove the file?
-
-There's a utility that will check every file reference and ensure that the file exists in HDFS. Optionally, it will remove the reference:
-```bash
-/bin/accumulo org.apache.accumulo.server.util.RemoveEntriesForMissingFiles
+```java
+Graph graph = new Graph.Builder()
+      .addSchemas(schemas)
+      .storeProperties(storeProperties)
+      .build();
 ```
+
+As noted above, if this is the first time that a `Graph` has been created with these properties, then the corresponding Accumulo table will be created and the correct iterators set-up.
+
+Inserting data
+-----------------------------------------------
+
+There are two ways of inserting data into a Gaffer `AccumuloStore`: continous load, and bulk import.
+
+TODO - document setting of split points.
+
+**Continuous load**
+
+This is done by using the `AddElements` operation and is as simple as the following where `elements` is a Java `Iterable` of Gaffer `Element`s that match the schema specified when the graph was created:
+
+```java
+AddElements addElements = new AddElements.Builder()
+        .elements(elements)
+        .build();
+graph.execute(addElements);
+```
+
+**Bulk import**
+
+To ingest data via bulk import, a MapReduce job is used to convert your data into files of Accumulo key-value pairs that are pre-sorted to match the distribution of data in Accumulo. Once these files are created, Accumulo moves them from their current location in HDFS to the correct directory within Accumulo's data directory. The data in them is then available for query immediately.
+
+Gaffer provides code to make this as simple as possible. The `addElementsFromHdfs` operation is used to bulk import data.
+
+
+Create the `addElementsFromHdfs`operation using:
+
+```java
+AddElementsFromHdfs addElementsFromHdfs = new AddElementsFromHdfs.Builder()
+        .inputPaths(inputDirs)
+        .outputPath(outputDir)
+        .failurePath(failureDir)
+        .mapperGenerator(mapperGeneratorClass)
+        .jobInitialiser(jobInitialiser)
+        .build();
+```
+
+where:
+
+- `inputDirs` is a `List` of strings specifying the directory in HDFS containing your data
+- `outputDir` is a string specifying the directory in HDFS where output from the MapReduce job will temporarily be stored (this directory does not need to exist)
+- `failureDir` is a string specifying the directory in HDFS which Accumulo will use to store files that were not successfully imported
+- `mapperGeneratorClass` is a `Class` that extends the `MapperGenerator` interface. This is used to generate a `Mapper` class that is used to convert your data into `Element`s. Gaffer contains two built-in generators: `TextMapperGenerator` and `AvroMapperGenerator`. The former requires your data to be stored in text files in HDFS; the latter requires your data to be stored in Avro files.
+- `jobInitialiser` is an instance of the `JobInitialiser` interface that is used to initialise the MapReduce job. If your data is in text files then you can use built-in `TextJobInitialiser`. An `AvroJobInitialiser` is also provided.
+
+The operation can then be executed as normal using:
+
+```java
+graph.execute(addElementsFromHdfs, new User());
+```
+
+However, note that the Java jar file that contains this code must be executed using the `hadoop` command to ensure that the Hadoop configuration is available.
+
+Queries
+-----------------------------------------------
+
+The Accumulo store supports all the standard queries. See [Getting Started](Getting-Started) for more details.
+
+Visibility
+-----------------------------------------------
+
+Gaffer can take advantage of Accumulo's built-in fine-grained security to ensure that users only see data that they have authorisation to. This is done by specifying a "visibilityProperty" in the schema. This is a string that tells Accumulo which key in the `Properties` on each `Element` should be used for the visibility. The value of this property will be placed in the column visibility in each Accumulo key. This means that a user has to have authorisations corresponding to that visibility in order to see the data.
+
+If no "visibilityProperty" is specified then the column visibility is empty which means that everyone can see it.
+
+TODO - mention query-time aggregation over visibility.
+
+Timestamp
+-----------------------------------------------
+
+Accumulo keys have a timestamp field. The user can specify which property is used for this by setting "timestampProperty" in the schema to the name of the property. If this is not specified then the time when the conversion to a key-value happens is used.
+
+Validation and age-off of data
+-----------------------------------------------
+
+In production systems where data is continually being ingested, it is necessary to periodically remove data so that the total size of the graph does not become too large. The `AccumuloStore` allows the creator of the graph to specify custom logic to decide what data should be removed. This logic is applied during compactions, so that the data is permanently deleted. It is also applied during queries so that even if a compaction has not happened recently, the data that should be removed is still hidden from the user.
+
+A common approach is simply to delete data that is older than a certain date. In this case, within the properties on each element there will be a time window specified. For example, the properties may contain a "day" property, and the store may be configured so that once the day is more than one year ago, it will be deleted. This can be implemented as follows:
+
+- Each element has a property called, for example, "day", which is a `Long` which contains the start of the time window. Every time an element is observed this property is set to the previous midnight expressed in milliseconds since the epoch.
+- In the schema the validation of this property is expressed as follows:
+```sh
+"long": {
+    "class": "java.lang.Long",
+    "validateFunctions": [
+        {
+            "function": {
+                "class": "gaffer.function.simple.filter.AgeOff",
+                "ageOffDays": "100"
+              }
+        }
+    ]
+}
+```
+- Then data will be aged-off whenever it is more than 100 days old.
+
+Key-packages
+-----------------------------------------------
+
+In Gaffer's `AccumuloStore` a key-package contains all the logic for:
+
+- Converting `Element`s into Accumulo key-value pairs, and vice-versa;
+- Generating ranges of Accumulo keys that correspond to the seeds of a query;
+- Creating the iterator settings necessary to perform the persistent aggregation that happens at compaction time, and the filtering and aggregation that happens during queries;
+- Creating the `KeyFunctor` used to configure the Bloom filters in Accumulo.
+
+A key-package is an implementation of the `AccumuloKeyPackage` interface. Gaffer provides two implementations: `ByteEntityKeyPackage` and `ClassicKeyPackage`. These names are essentially meaningless. The "classic" in `ClassicKeyPackage` refers to the fact that it is almost exactly the same as the implementation in the first version of Gaffer (known as "Gaffer1").
+
+Both key-packages should provide good performance for most use-cases. There will be slight differences in performance between the two for different queries. The `ByteEntityKeyPackage` will be slightly faster if the query specifies that only out-going or in-coming edges are required. The `ClassicKeyPackage` will be faster when querying for all edges involving a pair of vertices.
+
+**`ClassicKeyPackage` details**
+
+TODO
+
+**`ByteEntityKeyPackage` details**
+
+TODO
+
+Advanced properties
+-----------------------------------------------
+
+The following properties can also be specified in the properties file. If they are not specified, then sensible defaults are used.
+
+- `gaffer.store.accumulo.keypackage.class`: The full name of the class to be used as the key-package. By default `ByteEntityKeyPackage` will be used.
+- `accumulo.batchScannerThreads`: The number of threads to use when `BatchScanner`s are created to query Accumulo. The default of this is 10.
+- `accumulo.entriesForBatchScanner`: The maximum number of ranges that should be given to an Accumulo `BatchScanner` at any one time. The default value is  50000.
+- `accumulo.clientSideBloomFilterSize`: The size in bits of the Bloom filter used in the client during operations such as `GetElementsBetweenSets`. The default value is 838860800, i.e. 100MB.
+- `accumulo.falsePositiveRate`: The desired rate of false positives for Bloom filters that are passed to an iterator in operations such as `GetElementsBetweenSets`. The default value is 0.0002.
+- `accumulo.maxBloomFilterToPassToAnIterator`: The maximum size in bits of Bloom filters that will be created in an iterator on Accumulo's tablet server during operations such as `GetElementsBetweenSets`. By default this will be 8388608, i.e. 1MB.
+- `accumulo.maxBufferSizeForBatchWriterInBytes`: The size of the buffer in bytes used in Accumulo `BatchWriter`s when data is being ingested. The default value is 1000000.
+- `accumulo.maxTimeOutForBatchWriterInMilliseconds`: The maximum latency used in Accumulo `BatchWriter`s when data is being ingested. Th default value is 1000, i.e. 1 second.
+- `accumulo.numThreadsForBatchWriter`: The number of threads used in Accumulo `BatchWriter`s when data is being ingested. The default value is 10.
+- `accumulo.splits.file.path`: The path in HDFS where a splits file will be created when performing a `AddElementsFromHdfs` bulk import operation. The default value is `/data/splits.txt`.
+- `accumulo.file.replication`: The number of replicas of each file in tables created by Gaffer. If this is not set then your general Accumulo setting will apply, which is normally the same as the default on your HDFS instance.
+- `gaffer.store.accumulo.enable.validator.iterator`: This specifies whether the validation iterator is applied. The default value is true.
+
+Trouble shooting
+-----------------------------------------------
+
+**Data hasn't appeared after I performed a bulk import**
+
+Accumulo's UI often shows that there are 0 entries in a table after a bulk import. This is generally because Accumulo does not know how many entries have been added until it has performed a major compaction. Open the Accumulo shell, change to the table you specified in your Accumulo properties file, and type `compact`. You should see compactions starting for that table in Accumulo's UI, and the number of entries should then start to increase.
+
+If this not solved the problem, look at the logs of your bulk import MapReduce job and check that the number of entries output by both the Mapper and the Reducer was positive.
+
+Next check that the elements you generate pass your validation checks.
+
+If all the above fails, try inserting a small amount of data using `AddElements` to see whether the problem is your bulk import job or your data generation.
+
+**Queries result in no data**
+
+Check that you have the correct authorisations to see the data you inserted. Check with the administrator of your Accumulo cluster.
