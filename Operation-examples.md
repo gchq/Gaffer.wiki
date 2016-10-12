@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AddElements](#addelements-example)
@@ -33,11 +33,11 @@ _This page has been generated from code. To make any changes please update the o
 16. [Limit](#limit-example)
 
 
-In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-specific-operation-examples).
+In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/gchq/Gaffer/wiki/Accumulo-specific-operation-examples).
 
 AddElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.add.AddElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
+See javadoc - [gaffer.operation.impl.add.AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
 #### Add elements
 
@@ -73,22 +73,24 @@ As JSON:
 
 ```json
 {
+  "validate" : true,
+  "skipInvalidElements" : false,
   "elements" : [ {
-    "class" : "gaffer.data.element.Entity",
     "properties" : {
       "count" : 1
     },
     "group" : "entity",
-    "vertex" : 6
+    "vertex" : 6,
+    "class" : "gaffer.data.element.Entity"
   }, {
-    "class" : "gaffer.data.element.Edge",
     "properties" : {
       "count" : 1
     },
     "group" : "edge",
     "source" : 5,
     "destination" : 6,
-    "directed" : true
+    "directed" : true,
+    "class" : "gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -113,7 +115,7 @@ Updated graph:
 
 CountGroups example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.CountGroups](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/CountGroups.html).
+See javadoc - [gaffer.operation.impl.CountGroups](http://gchq.github.io/Gaffer/gaffer/operation/impl/CountGroups.html).
 
 #### Count all element groups
 
@@ -142,7 +144,13 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements"
+    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "includeEntities" : true,
+    "includeEdges" : "ALL",
+    "includeIncomingOutGoing" : "OUTGOING",
+    "seedMatching" : "EQUAL",
+    "populateProperties" : true,
+    "deduplicate" : false
   }, {
     "class" : "gaffer.operation.impl.CountGroups"
   } ]
@@ -183,7 +191,13 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements"
+    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "includeEntities" : true,
+    "includeEdges" : "ALL",
+    "includeIncomingOutGoing" : "OUTGOING",
+    "seedMatching" : "EQUAL",
+    "populateProperties" : true,
+    "deduplicate" : false
   }, {
     "class" : "gaffer.operation.impl.CountGroups",
     "limit" : 5
@@ -203,7 +217,7 @@ GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
 
 Deduplicate example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.Deduplicate](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/Deduplicate.html).
+See javadoc - [gaffer.operation.impl.Deduplicate](http://gchq.github.io/Gaffer/gaffer/operation/impl/Deduplicate.html).
 
 Note - deduplication is done using an in memory HashSet, so it is not advised for a large number of results.
 #### Without deduplicating edges
@@ -232,14 +246,20 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 1
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -289,15 +309,20 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
   "deduplicate" : true,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 1
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -350,14 +375,20 @@ As JSON:
 {
   "operations" : [ {
     "class" : "gaffer.operation.impl.get.GetRelatedEdges",
+    "includeEntities" : false,
+    "includeEdges" : "ALL",
+    "includeIncomingOutGoing" : "BOTH",
+    "seedMatching" : "RELATED",
+    "populateProperties" : true,
+    "deduplicate" : false,
     "seeds" : [ {
-      "gaffer.operation.data.EntitySeed" : {
-        "vertex" : 1
-      }
+      "class" : "gaffer.operation.data.EntitySeed",
+      "vertex" : 1,
+      "class" : "gaffer.operation.data.EntitySeed"
     }, {
-      "gaffer.operation.data.EntitySeed" : {
-        "vertex" : 2
-      }
+      "class" : "gaffer.operation.data.EntitySeed",
+      "vertex" : 2,
+      "class" : "gaffer.operation.data.EntitySeed"
     } ]
   }, {
     "class" : "gaffer.operation.impl.Deduplicate"
@@ -381,7 +412,7 @@ Edge{source=1, destination=4, directed=true, group='edge', properties={count=<ja
 
 GenerateElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.generate.GenerateElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
+See javadoc - [gaffer.operation.impl.generate.GenerateElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
 
 #### Generate elements from strings
 
@@ -410,7 +441,8 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.generator.DataGenerator"
+    "class" : "gaffer.example.operation.generator.DataGenerator",
+    "skipInvalid" : false
   },
   "objects" : [ "1,1", "1,2,1" ]
 }
@@ -459,7 +491,8 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.GenerateElementsExample$DomainObjectGenerator"
+    "class" : "gaffer.example.operation.GenerateElementsExample$DomainObjectGenerator",
+    "skipInvalid" : false
   },
   "objects" : [ {
     "class" : "gaffer.example.operation.GenerateElementsExample$DomainObject1",
@@ -493,7 +526,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GenerateObjects example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.generate.GenerateObjects](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
+See javadoc - [gaffer.operation.impl.generate.GenerateObjects](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
 
 #### Generate strings from elements
 
@@ -532,24 +565,25 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.generator.DataGenerator"
+    "class" : "gaffer.example.operation.generator.DataGenerator",
+    "skipInvalid" : false
   },
   "elements" : [ {
-    "class" : "gaffer.data.element.Entity",
     "properties" : {
       "count" : 1
     },
     "group" : "entity",
-    "vertex" : 6
+    "vertex" : 6,
+    "class" : "gaffer.data.element.Entity"
   }, {
-    "class" : "gaffer.data.element.Edge",
     "properties" : {
       "count" : 1
     },
     "group" : "edge",
     "source" : 5,
     "destination" : 6,
-    "directed" : true
+    "directed" : true,
+    "class" : "gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -605,24 +639,25 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.GenerateObjectsExample$DomainObjectGenerator"
+    "class" : "gaffer.example.operation.GenerateObjectsExample$DomainObjectGenerator",
+    "skipInvalid" : false
   },
   "elements" : [ {
-    "class" : "gaffer.data.element.Entity",
     "properties" : {
       "count" : 1
     },
     "group" : "entity",
-    "vertex" : 6
+    "vertex" : 6,
+    "class" : "gaffer.data.element.Entity"
   }, {
-    "class" : "gaffer.data.element.Edge",
     "properties" : {
       "count" : 1
     },
     "group" : "edge",
     "source" : 5,
     "destination" : 6,
-    "directed" : true
+    "directed" : true,
+    "class" : "gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -646,7 +681,7 @@ DomainObject2{a=5, b=6, c=1}
 
 GetAdjacentEntitySeeds example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAdjacentEntitySeeds](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
+See javadoc - [gaffer.operation.impl.get.GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
 
 #### Get adjacent entity seeds from vertex 2
 
@@ -673,10 +708,16 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -723,11 +764,16 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -790,36 +836,47 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
   },
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -842,7 +899,7 @@ EntitySeed{vertex=3}
 
 GetAllEdges example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
+See javadoc - [gaffer.operation.impl.get.GetAllEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
 
 #### Get all edges
 
@@ -866,7 +923,14 @@ new GetAllEdges();
 As JSON:
 
 ```json
-{ }
+{
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
+}
 ```
 
 When used in a chain add the class as a property:
@@ -922,18 +986,28 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 2
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
-    }
-  }
+    },
+    "entities" : { }
+  },
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
 }
 ```
 
@@ -956,7 +1030,7 @@ Edge{source=3, destination=4, directed=true, group='edge', properties={count=<ja
 
 GetAllElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
+See javadoc - [gaffer.operation.impl.get.GetAllElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
 
 #### Get all elements
 
@@ -980,7 +1054,14 @@ new GetAllElements<>();
 As JSON:
 
 ```json
-{ }
+{
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
+}
 ```
 
 When used in a chain add the class as a property:
@@ -1047,31 +1128,43 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 2
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 2
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
-  }
+  },
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
 }
 ```
 
@@ -1096,7 +1189,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetAllEntities example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllEntities](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
+See javadoc - [gaffer.operation.impl.get.GetAllEntities](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
 
 #### Get all entities
 
@@ -1120,7 +1213,14 @@ new GetAllEntities();
 As JSON:
 
 ```json
-{ }
+{
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
+}
 ```
 
 When used in a chain add the class as a property:
@@ -1173,20 +1273,30 @@ As JSON:
 ```json
 {
   "view" : {
+    "edges" : { },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 2
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
-  }
+  },
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false
 }
 ```
 
@@ -1209,7 +1319,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetEdgesBySeed example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetEdgesBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetEdgesBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
 
 #### Get edges by edge seeds 1 to 2 and 2 to 3
 
@@ -1237,18 +1347,24 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   }, {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 2,
-      "destination" : 3,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1304,30 +1420,40 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 2
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
-    }
+    },
+    "entities" : { }
   },
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   }, {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 2,
-      "destination" : 3,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1350,7 +1476,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetElementsBySeed example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetElementsBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetElementsBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
 
 #### Get entities and edges by entity seed 2 and edge seed 2 to 3
 
@@ -1378,16 +1504,22 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 2,
-      "destination" : 3,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1449,41 +1581,53 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
   },
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 2,
-      "destination" : 3,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1506,7 +1650,7 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 GetEntitiesBySeed example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetEntitiesBySeed](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
+See javadoc - [gaffer.operation.impl.get.GetEntitiesBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
 
 #### Get entities by entity seed 1 and 2
 
@@ -1534,14 +1678,20 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 1
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1595,28 +1745,38 @@ As JSON:
 ```json
 {
   "view" : {
+    "edges" : { },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
   },
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 1
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "gaffer.operation.data.EntitySeed"
   }, {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1639,7 +1799,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetRelatedEdges example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 #### Get all edges that are connected to vertex 2
 
@@ -1666,10 +1826,16 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1716,11 +1882,16 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1777,23 +1948,32 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
-    }
+    },
+    "entities" : { }
   },
+  "includeEntities" : false,
+  "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1816,7 +1996,7 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 GetRelatedElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
 
 #### Get entities and edges that are related to vertex 2
 
@@ -1843,10 +2023,16 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2
-    }
+    "class" : "gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1893,12 +2079,18 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1960,37 +2152,49 @@ As JSON:
   "view" : {
     "edges" : {
       "edge" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
   },
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2014,7 +2218,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetRelatedEntities example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedEntities](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
+See javadoc - [gaffer.operation.impl.get.GetRelatedEntities](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
 
 #### Get all entities that are connected to edge 1 to 2
 
@@ -2041,12 +2245,18 @@ As JSON:
 
 ```json
 {
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2099,26 +2309,36 @@ As JSON:
 ```json
 {
   "view" : {
+    "edges" : { },
     "entities" : {
       "entity" : {
+        "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
             "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "orEqualTo" : false,
             "value" : 1
           },
           "selection" : [ {
-            "key" : "count"
+            "key" : "count",
+            "isId" : false
           } ]
         } ]
       }
     }
   },
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "deduplicate" : false,
   "seeds" : [ {
-    "gaffer.operation.data.EdgeSeed" : {
-      "source" : 1,
-      "destination" : 2,
-      "directed" : true
-    }
+    "class" : "gaffer.operation.data.EdgeSeed",
+    "source" : 1,
+    "destination" : 2,
+    "directed" : true,
+    "class" : "gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2141,7 +2361,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 Limit example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.Limit](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/Limit.html).
+See javadoc - [gaffer.operation.impl.Limit](http://gchq.github.io/Gaffer/gaffer/operation/impl/Limit.html).
 
 #### Limit elements to 3
 
@@ -2172,9 +2392,21 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements"
+    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "includeEntities" : true,
+    "includeEdges" : "ALL",
+    "includeIncomingOutGoing" : "OUTGOING",
+    "seedMatching" : "EQUAL",
+    "populateProperties" : true,
+    "deduplicate" : false
   }, {
     "class" : "gaffer.operation.impl.Limit",
+    "includeEntities" : true,
+    "includeEdges" : "ALL",
+    "includeIncomingOutGoing" : "BOTH",
+    "seedMatching" : "RELATED",
+    "populateProperties" : true,
+    "deduplicate" : false,
     "resultLimit" : 3
   } ]
 }

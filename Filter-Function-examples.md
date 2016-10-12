@@ -12,26 +12,26 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AgeOff](#ageoff-example)
 2. [And](#and-example)
 3. [AreEqual](#areequal-example)
 4. [Exists](#exists-example)
-5. [FreqMapIsMoreThan](#freqmapismorethan-example)
-6. [HyperLogLogPlusIsLessThan](#hyperloglogplusislessthan-example)
-7. [IsA](#isa-example)
-8. [IsEqual](#isequal-example)
-9. [IsFalse](#isfalse-example)
-10. [IsIn](#isin-example)
-11. [IsLessThan](#islessthan-example)
-12. [IsMoreThan](#ismorethan-example)
-13. [IsShorterThan](#isshorterthan-example)
-14. [IsTrue](#istrue-example)
-15. [IsXLessThanY](#isxlessthany-example)
-16. [IsXMoreThanY](#isxmorethany-example)
-17. [MapContains](#mapcontains-example)
+5. [HyperLogLogPlusIsLessThan](#hyperloglogplusislessthan-example)
+6. [IsA](#isa-example)
+7. [IsEqual](#isequal-example)
+8. [IsFalse](#isfalse-example)
+9. [IsIn](#isin-example)
+10. [IsLessThan](#islessthan-example)
+11. [IsMoreThan](#ismorethan-example)
+12. [IsShorterThan](#isshorterthan-example)
+13. [IsTrue](#istrue-example)
+14. [IsXLessThanY](#isxlessthany-example)
+15. [IsXMoreThanY](#isxmorethany-example)
+16. [MapContains](#mapcontains-example)
+17. [MapFilter](#mapfilter-example)
 18. [MultiRegex](#multiregex-example)
 19. [Not](#not-example)
 20. [Or](#or-example)
@@ -40,7 +40,7 @@ _This page has been generated from code. To make any changes please update the f
 
 AgeOff example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.AgeOff](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AgeOff.html).
+See javadoc - [gaffer.function.simple.filter.AgeOff](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/AgeOff.html).
 
 #### Age off in milliseconds
 
@@ -68,10 +68,10 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1475157764837</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1475157664837</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1475157864837</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1475157764837</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1476275157920</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1476275057920</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1476275257920</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1476275157920</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -81,7 +81,7 @@ Example inputs:
 
 And example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.And](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/And.html).
+See javadoc - [gaffer.function.simple.filter.And](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/And.html).
 
 #### Is less than 3 and is more than 0
 
@@ -107,12 +107,14 @@ As JSON:
   "functions" : [ {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsLessThan",
+      "orEqualTo" : false,
       "value" : 3
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "orEqualTo" : false,
       "value" : 0
     },
     "selection" : [ 0 ]
@@ -163,12 +165,14 @@ As JSON:
   "functions" : [ {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsLessThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 1 ]
@@ -200,7 +204,7 @@ Example inputs:
 
 AreEqual example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.AreEqual](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/AreEqual.html).
+See javadoc - [gaffer.function.simple.filter.AreEqual](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/AreEqual.html).
 
 #### Are equal
 
@@ -240,7 +244,7 @@ Example inputs:
 
 Exists example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Exists](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Exists.html).
+See javadoc - [gaffer.function.simple.filter.Exists](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Exists.html).
 
 #### Exists
 
@@ -278,89 +282,9 @@ Example inputs:
 
 
 
-FreqMapIsMoreThan example
------------------------------------------------
-See javadoc - [gaffer.function.simple.filter.FreqMapIsMoreThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/FreqMapIsMoreThan.html).
-
-#### Freq map is more than 2
-
-As Java:
-
-```java
-new FreqMapIsMoreThan("key1", 2)
-```
-
-As JSON:
-
-```json
-{
-  "class" : "gaffer.function.simple.filter.FreqMapIsMoreThan",
-  "key" : "key1",
-  "frequency" : 2
-}
-```
-
-Input type:
-
-```
-gaffer.types.simple.FreqMap
-```
-
-Example inputs:
-<table>
-<tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
-</table>
-
------------------------------------------------
-
-#### Freq map is more than or equal to 2
-
-As Java:
-
-```java
-new FreqMapIsMoreThan("key1", 2)
-```
-
-As JSON:
-
-```json
-{
-  "class" : "gaffer.function.simple.filter.FreqMapIsMoreThan",
-  "key" : "key1",
-  "frequency" : 2,
-  "orEqualTo" : true
-}
-```
-
-Input type:
-
-```
-gaffer.types.simple.FreqMap
-```
-
-Example inputs:
-<table>
-<tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
-</table>
-
------------------------------------------------
-
-
-
-
 HyperLogLogPlusIsLessThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.HyperLogLogPlusIsLessThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/HyperLogLogPlusIsLessThan.html).
+See javadoc - [gaffer.function.simple.filter.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/HyperLogLogPlusIsLessThan.html).
 
 #### Hyper log log plus is less than 2
 
@@ -375,6 +299,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.HyperLogLogPlusIsLessThan",
+  "orEqualTo" : false,
   "value" : 2
 }
 ```
@@ -434,7 +359,7 @@ Example inputs:
 
 IsA example
 -----------------------------------------------
-See javadoc - [gaffer.function.IsA](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/IsA.html).
+See javadoc - [gaffer.function.IsA](http://gchq.github.io/Gaffer/gaffer/function/IsA.html).
 
 #### Is a string
 
@@ -507,7 +432,7 @@ Example inputs:
 
 IsEqual example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsEqual](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsEqual.html).
+See javadoc - [gaffer.function.simple.filter.IsEqual](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsEqual.html).
 
 #### Is equal to 5
 
@@ -618,7 +543,7 @@ Example inputs:
 
 IsFalse example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsFalse](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsFalse.html).
+See javadoc - [gaffer.function.simple.filter.IsFalse](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsFalse.html).
 
 #### Is false
 
@@ -658,7 +583,7 @@ Example inputs:
 
 IsIn example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsIn](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsIn.html).
+See javadoc - [gaffer.function.simple.filter.IsIn](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsIn.html).
 
 #### Is in set
 
@@ -707,7 +632,7 @@ Example inputs:
 
 IsLessThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsLessThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsLessThan.html).
+See javadoc - [gaffer.function.simple.filter.IsLessThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsLessThan.html).
 
 #### Is less than 5
 
@@ -722,6 +647,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsLessThan",
+  "orEqualTo" : false,
   "value" : 5
 }
 ```
@@ -797,6 +723,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsLessThan",
+  "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
   }
@@ -836,6 +763,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsLessThan",
+  "orEqualTo" : false,
   "value" : "B"
 }
 ```
@@ -862,7 +790,7 @@ Example inputs:
 
 IsMoreThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsMoreThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsMoreThan.html).
+See javadoc - [gaffer.function.simple.filter.IsMoreThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsMoreThan.html).
 
 #### Is more than 5
 
@@ -877,6 +805,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "orEqualTo" : false,
   "value" : 5
 }
 ```
@@ -944,6 +873,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
   }
@@ -983,6 +913,7 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "orEqualTo" : false,
   "value" : "B"
 }
 ```
@@ -1009,7 +940,7 @@ Example inputs:
 
 IsShorterThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsShorterThan](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsShorterThan.html).
+See javadoc - [gaffer.function.simple.filter.IsShorterThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsShorterThan.html).
 
 #### Is shorter than 4
 
@@ -1024,7 +955,8 @@ As JSON:
 ```json
 {
   "class" : "gaffer.function.simple.filter.IsShorterThan",
-  "maxLength" : 4
+  "maxLength" : 4,
+  "orEqualTo" : false
 }
 ```
 
@@ -1039,8 +971,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@2f177a4b</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@4278a03f</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@30b7c004</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@79efed2d</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1056,7 +988,7 @@ Example inputs:
 
 IsTrue example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsTrue](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsTrue.html).
+See javadoc - [gaffer.function.simple.filter.IsTrue](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsTrue.html).
 
 #### Is true
 
@@ -1096,7 +1028,7 @@ Example inputs:
 
 IsXLessThanY example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsXLessThanY](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXLessThanY.html).
+See javadoc - [gaffer.function.simple.filter.IsXLessThanY](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsXLessThanY.html).
 
 #### Is x less than y
 
@@ -1143,7 +1075,7 @@ Example inputs:
 
 IsXMoreThanY example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsXMoreThanY](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/IsXMoreThanY.html).
+See javadoc - [gaffer.function.simple.filter.IsXMoreThanY](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsXMoreThanY.html).
 
 #### Is x more than y
 
@@ -1190,7 +1122,7 @@ Example inputs:
 
 MapContains example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.MapContains](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MapContains.html).
+See javadoc - [gaffer.function.simple.filter.MapContains](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/MapContains.html).
 
 #### Map contains
 
@@ -1228,9 +1160,137 @@ Example inputs:
 
 
 
+MapFilter example
+-----------------------------------------------
+See javadoc - [gaffer.function.MapFilter](http://gchq.github.io/Gaffer/gaffer/function/MapFilter.html).
+
+#### Freq map is more than 2
+
+As Java:
+
+```java
+new MapFilter("key1", new IsMoreThan(2L))
+```
+
+As JSON:
+
+```json
+{
+  "class" : "gaffer.function.MapFilter",
+  "function" : {
+    "class" : "gaffer.function.simple.filter.IsMoreThan",
+    "orEqualTo" : false,
+    "value" : {
+      "java.lang.Long" : 2
+    }
+  },
+  "key" : "key1"
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+#### Freq map is more than or equal to 2
+
+As Java:
+
+```java
+new MapFilter("key1", new IsMoreThan(2L, true))
+```
+
+As JSON:
+
+```json
+{
+  "class" : "gaffer.function.MapFilter",
+  "function" : {
+    "class" : "gaffer.function.simple.filter.IsMoreThan",
+    "orEqualTo" : true,
+    "value" : {
+      "java.lang.Long" : 2
+    }
+  },
+  "key" : "key1"
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+#### Map with date key has a value that exists
+
+As Java:
+
+```java
+new MapFilter(new Date(0L), new Exists())
+```
+
+As JSON:
+
+```json
+{
+  "class" : "gaffer.function.MapFilter",
+  "function" : {
+    "class" : "gaffer.function.simple.filter.Exists"
+  },
+  "key" : {
+    "java.util.Date" : 0
+  }
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Oct 12 13:25:58 BST 2016=2}</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+
+
+
 MultiRegex example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.MultiRegex](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/MultiRegex.html).
+See javadoc - [gaffer.function.simple.filter.MultiRegex](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/MultiRegex.html).
 
 #### Multi regex with pattern
 
@@ -1278,7 +1338,7 @@ Example inputs:
 
 Not example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Not](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Not.html).
+See javadoc - [gaffer.function.simple.filter.Not](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Not.html).
 
 #### Does not exist
 
@@ -1358,7 +1418,7 @@ Example inputs:
 
 Or example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Or](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Or.html).
+See javadoc - [gaffer.function.simple.filter.Or](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Or.html).
 
 #### Is less than 2 or is more than 2
 
@@ -1384,12 +1444,14 @@ As JSON:
   "functions" : [ {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsLessThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
@@ -1439,12 +1501,14 @@ As JSON:
   "functions" : [ {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsLessThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
       "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 1 ]
@@ -1476,7 +1540,7 @@ Example inputs:
 
 Regex example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Regex](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Regex.html).
+See javadoc - [gaffer.function.simple.filter.Regex](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Regex.html).
 
 #### Regex with pattern
 
@@ -1516,5 +1580,3 @@ Example inputs:
 </table>
 
 -----------------------------------------------
-
-

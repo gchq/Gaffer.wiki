@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/gchq/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
@@ -31,10 +31,10 @@ _This page has been generated from code. To make any changes please update the g
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
 To do this you need to do a few things:
- - Choose a database - called the Gaffer [Store](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/store/Store.html) We've provided a couple for you and in the following examples we'll be using the [MockAccumuloStore](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/accumulostore/MockAccumuloStore.html). The MockAccumuloStore behaves exactly the same as the full [AccumuloStore](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/accumulostore/AccumuloStore.html) but means that you can run the code on your local machine without having to have a full Accumulo cluster.
- - Write an [ElementGenerator](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html) to convert your data into Gaffer Graph [Element](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/Element.html). We've provided some interfaces for you.
- - Write a [Schema](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/store/schema/Schema.html). This is a json document that describes your graph and is made up of 3 parts:
-  - DataSchema - the Elements in your Graph; what classes represent your vertices, what [Properties](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/Properties.html) your Elements have and so on.
+ - Choose a database - called the Gaffer [Store](http://gchq.github.io/Gaffer/gaffer/store/Store.html) We've provided a couple for you and in the following examples we'll be using the [MockAccumuloStore](http://gchq.github.io/Gaffer/gaffer/accumulostore/MockAccumuloStore.html). The MockAccumuloStore behaves exactly the same as the full [AccumuloStore](http://gchq.github.io/Gaffer/gaffer/accumulostore/AccumuloStore.html) but means that you can run the code on your local machine without having to have a full Accumulo cluster.
+ - Write an [ElementGenerator](http://gchq.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html) to convert your data into Gaffer Graph [Element](http://gchq.github.io/Gaffer/gaffer/data/element/Element.html). We've provided some interfaces for you.
+ - Write a [Schema](http://gchq.github.io/Gaffer/gaffer/store/schema/Schema.html). This is a json document that describes your graph and is made up of 3 parts:
+  - DataSchema - the Elements in your Graph; what classes represent your vertices, what [Properties](http://gchq.github.io/Gaffer/gaffer/data/element/Properties.html) your Elements have and so on.
   - DataTypes - list of all the data types that are used in your data schema. For each type it defines the java class and a list of validation functions.
   - StoreTypes - describes how your data types are mapped into your Store, how they are aggregated and how they are serialised.
  - Write a Store Properties file. This contains information and settings about the specific instance of your store, for example hostnames, ports and so on.
@@ -46,7 +46,7 @@ But before that you will need to download the code and compile it - sorry we are
 Start by cloning the gaffer GitHub project.
 
 ```bash
-git clone https://github.com/GovernmentCommunicationsHeadquarters/Gaffer.git
+git clone https://github.com/gchq/Gaffer.git
 ```
 
 Then from inside the Gaffer folder run the maven 'quick' build. There are quite a few dependencies to download so it is not actually that quick.
@@ -55,16 +55,16 @@ Then from inside the Gaffer folder run the maven 'quick' build. There are quite 
 mvn clean install -Pquick
 ```
 
-We've written some [Examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
+We've written some [Examples](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
 
 
 ### Example 1 - Load some data and run a simple query
 
-The code for this example is [LoadAndQuery1](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
+The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
 We'll walk through it in some detail.
 
-First, let’s do the most basic thing; take some data from a file, load it into a [MockAccumuloStore](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/accumulostore/MockAccumuloStore.html) and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the [ElementGenerator](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html) and [Schema](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/store/schema/Schema.html) we introduced in the previous section.
+First, let’s do the most basic thing; take some data from a file, load it into a [MockAccumuloStore](http://gchq.github.io/Gaffer/gaffer/accumulostore/MockAccumuloStore.html) and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the [ElementGenerator](http://gchq.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html) and [Schema](http://gchq.github.io/Gaffer/gaffer/store/schema/Schema.html) we introduced in the previous section.
 
 ```csv
 1,2
@@ -102,7 +102,7 @@ public class DataGenerator1 extends OneToOneElementGenerator<String> {
 }
 ```
 
-The `getElement` method takes a line from the data file as a String and returns a Gaffer [Edge](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/Edge.html).
+The `getElement` method takes a line from the data file as a String and returns a Gaffer [Edge](http://gchq.github.io/Gaffer/gaffer/data/element/Edge.html).
 
 We can do the following to take our integer pairs from csv and create Edges from them.
 
@@ -138,7 +138,7 @@ Edge{source=2, destination=3, directed=false, group='data', properties={count=<j
 
 #### Creating a Graph Object
 
-The next thing we do is create a Gaffer [Graph](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/graph/Graph.html).
+The next thing we do is create a Gaffer [Graph](http://gchq.github.io/Gaffer/gaffer/graph/Graph.html).
 
 ```java
 Graph graph = new Graph.Builder()
@@ -149,10 +149,10 @@ Graph graph = new Graph.Builder()
 
 To do this we reference 4 files:
 
-- [dataSchema.json](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataSchema.json)
-- [dataTypes.json](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataTypes.json)
-- [storeTypes.json](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/storeTypes.json)
-- [mockaccumulostore.properties](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/mockaccumulostore.properties)
+- [dataSchema.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataSchema.json)
+- [dataTypes.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataTypes.json)
+- [storeTypes.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/storeTypes.json)
+- [mockaccumulostore.properties](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/mockaccumulostore.properties)
 
 You'll notice that the `DataSchema`, `DataTypes` and `StoreTypes` are added to the Graph using the same method, `addSchema`. They can all be combined into a single file or broken into multiple parts, each added to the Graph using the `addSchema` method. However in these examples we'll keep the logical separation into `DataSchema`, `DataTypes` and `StoreTypes` because this helps to illustrate the different roles that the schemas fulfil.
 
@@ -224,7 +224,7 @@ The DataTypes is a json document that describes the types of objects used by Ele
 }
 ```
 
-First we'll look at `"vertex.string"`. This basically says that any object of type `"vertex.string"` is a Java String. The [Exists](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/filter/Exists.html) says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data"` Edge where the source and destination vertices are not a non-null String will be rejected.
+First we'll look at `"vertex.string"`. This basically says that any object of type `"vertex.string"` is a Java String. The [Exists](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Exists.html) says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data"` Edge where the source and destination vertices are not a non-null String will be rejected.
 
 The property `"count"` on the `"data"` Edges is of type `"count.int"`. This says that any object of type `"count.int"` is a Java Integer. This time the validator mandates that the count object's value must be greater than or equal to 0. If we have a `"data"` Edge with a count that's not an Integer or is an Integer but has a value less than 0 it won't be loaded into the Graph.
 
@@ -246,7 +246,7 @@ The next file used to instantiate our Graph is StoreTypes. For this example it i
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 It describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
 
-In our StoreTypes file we supply an [AggregateFunction](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/gaffer-core/function/src/main/java/gaffer/function/AggregateFunction.java) for the count.int type. Gaffer allows Edges of the same Group to be aggregated at query time.
+In our StoreTypes file we supply an [AggregateFunction](https://github.com/gchq/Gaffer/blob/master/gaffer-core/function/src/main/java/gaffer/function/AggregateFunction.java) for the count.int type. Gaffer allows Edges of the same Group to be aggregated at query time.
 
 If you run this example you'll see that the last thing that's printed to the console is:
 
@@ -259,7 +259,7 @@ Edge{source=1, destination=4, directed=false, group='data', properties={count=<j
 
 You can see that the counts have been aggregated. If you look in the data file, the pair '1,2' appears 3 times. When we generated the Edges we added a count for each of these and set it to 1 so we had 3 Edges from 1 to 2, each with a count of 1.
 
-We've used the [Sum](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/simple/aggregate/Sum.html) Aggregate Function in the DataSchema for the `”count”` property so when we query for them these three Edges with counts of 1 are returned as a single Edge with a count of 3.
+We've used the [Sum](http://gchq.github.io/Gaffer/gaffer/function/simple/aggregate/Sum.html) Aggregate Function in the DataSchema for the `”count”` property so when we query for them these three Edges with counts of 1 are returned as a single Edge with a count of 3.
 
 ##### The StoreProperties
 
@@ -275,7 +275,7 @@ accumulo.password=password
 
 ```
 
-Finally we have the StoreProperties. As we said previously, this contains information specific to the actual instance of the Store you are using. This is covered in more detail in the [Accumulo Store User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-Store-User-Guide).
+Finally we have the StoreProperties. As we said previously, this contains information specific to the actual instance of the Store you are using. This is covered in more detail in the [Accumulo Store User Guide](https://github.com/gchq/Gaffer/wiki/Accumulo-Store-User-Guide).
 
 #### Loading and Querying Data
 
@@ -289,9 +289,9 @@ AddElements addElements = new AddElements.Builder()
 graph.execute(addElements);
 ```
 
-To do anything with the Elements in a Gaffer Graph we use an [Operation](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/Operation.html). In this case our Operation is [AddElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
+To do anything with the Elements in a Gaffer Graph we use an [Operation](http://gchq.github.io/Gaffer/gaffer/operation/Operation.html). In this case our Operation is [AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
-Finally, we run a query to return all Edges in our Graph that contain the vertex "1". To do this we use a [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation.
+Finally, we run a query to return all Edges in our Graph that contain the vertex "1". To do this we use a [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation.
 
 ```java
 GetRelatedEdges query = new GetRelatedEdges.Builder()
@@ -331,7 +331,7 @@ Edge{source=1, destination=4, directed=false, group='data', properties={count=<j
 
 ### Example 2 - Querying for specific Groups
 
-The code for this example is [LoadAndQuery2](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
+The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
 This time we'll see at what happens when we have more than one Group.
 
@@ -427,9 +427,9 @@ The StoreProperties haven't changed because we are using exactly the same Store 
 
 #### Loading and Querying the Data
 
-We create a Graph and load the data using the [AddElements](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html) Operation exactly the same as in the previous example.
+We create a Graph and load the data using the [AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html) Operation exactly the same as in the previous example.
 
-This time we'll run 2 queries using [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
+This time we'll run 2 queries using [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "1"
 
@@ -457,7 +457,7 @@ Edge{source=1, destination=4, directed=false, group='red', properties={count=<ja
 
 The `”count”` properties are still aggregated but only within each Group.
 
-Our second query is to return all "red" Edges. We still use the [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation like before but this time we add a [View](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) to it:
+Our second query is to return all "red" Edges. We still use the [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation like before but this time we add a [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) to it:
 
 ```java
 View view = new View.Builder()
@@ -481,13 +481,13 @@ Edge{source=1, destination=4, directed=false, group='red', properties={count=<ja
 
 Compare these results with the ones from the previous query.
 
-We'll explore the [View](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) in more detail over the next few examples.
+We'll explore the [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) in more detail over the next few examples.
 
 
 
 ### Example 3 - Filtering
 
-The code for this example is [LoadAndQuery3](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
+The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
 In this example we’ll query for some Edges and filter the results based on the aggregated value of a property.
 
@@ -515,7 +515,7 @@ Edge{source=1, destination=3, directed=false, group='data', properties={count=<j
 
 Now let’s look at how to filter which Edges are returned based on the aggregated value of their count. For example, only return Edges containing vertex `”1”` where the `”count”` > 3.
 
-We do this using a [View](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) and [ViewElementDefinition](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/elementdefinition/view/ViewElementDefinition.html) like this:
+We do this using a [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) and [ViewElementDefinition](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/ViewElementDefinition.html) like this:
 
 ```java
     ViewElementDefinition viewElementDefinition = new ViewElementDefinition.Builder()
@@ -574,7 +574,7 @@ In the dataTypes file we specify validation conditions. You’ll see that we’v
 }
 ```
 
-Our ViewElementDefinition allows us to override this by using a [FilterFunction](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/FilterFunction.html) function.
+Our ViewElementDefinition allows us to override this by using a [FilterFunction](http://gchq.github.io/Gaffer/gaffer/function/FilterFunction.html) function.
 
 If we run the query, we now get only those vertex `”1”` Edges where the `”count”` > 3:
 
@@ -587,7 +587,7 @@ Edge{source=1, destination=2, directed=false, group='data', properties={count=<j
 
 ### Example 4 - Transforms
 
-The code for this example is [LoadAndQuery4](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
+The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
 In this example we’ll look at how to query for a some Edges and then add a new property to the Edges in the result set.
 
@@ -624,7 +624,7 @@ Edge{source=1, destination=3, directed=false, group='data', properties={count=<j
 
 ```
 
-Then we run a [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) query for vertex `”1”` like we’ve done before to get the aggregated results:
+Then we run a [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) query for vertex `”1”` like we’ve done before to get the aggregated results:
 
 ```
 Edge{source=1, destination=2, directed=false, group='data', properties={count=<java.lang.Integer>8, thing=<java.lang.Integer>223}} 
@@ -636,7 +636,7 @@ Nothing we haven’t seen before.
 
 Now we’ll add a new property to these results at query time. This is an example of a transient property - a property that is not persisted, just created at query time by transform functions. We’ll calculate the mean value of `”thing”` for each Edge summary.
 
-To do this we create an [ElementTransformer](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/element/function/ElementTransformer.html):
+To do this we create an [ElementTransformer](http://gchq.github.io/Gaffer/gaffer/data/element/function/ElementTransformer.html):
 
 ```java
 ElementTransformer mean = new ElementTransformer.Builder()
@@ -645,7 +645,7 @@ ElementTransformer mean = new ElementTransformer.Builder()
     .execute(new MeanTransform())
     .build();
 ```
-This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
+This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
 
 We add the new `”mean”` property to the result Edge set using a `ViewElementDefinition`:
 
@@ -679,7 +679,7 @@ Comparing with the previous query we’ve now got a new `”mean”` property on
 
 ### Example 5 - Visibilities
 
-The code for this example is [LoadAndQuery5](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
+The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
 In this example we'll add a visibility to our Edges so that we can control access to them.
 
@@ -818,7 +818,7 @@ and we've defined a new `"visibility.string"` type in our DataTypes, which is a 
 }
 ```
 
-We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
+We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
 ```json
 {
   "types": {
@@ -893,7 +893,7 @@ Notice that the Edges have been aggregated. The `public` and `private` edges hav
 
 ### Example 6 - Operation Chains
 
-The code for this example is [LoadAndQuery6](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
+The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
 In the previous examples we have had several steps to get data into Gaffer.
 In this example we will show you a way of using an operation chain to both generate the elements from the data file and add them directly to the graph.
@@ -954,8 +954,8 @@ final OperationChain<Iterable<String>> opChain =
                     .build())
             .build();
 ```
-This operation chain takes starts with a seed (vertex) traverses down all outgoing edges using the [GetAdjacentEntitySeeds](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html) operation and then returns all the following connected edges using the [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operation. Before returning the results the edges are converted back into the original csv data format using the [GenerateObjects](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html) operation.
-In order to convert the edges back into the initial csv format we have implemented the getObjects method in [ElementGenerator](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html). The generator adds the count property as a third variable in the csv output.
+This operation chain takes starts with a seed (vertex) traverses down all outgoing edges using the [GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html) operation and then returns all the following connected edges using the [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operation. Before returning the results the edges are converted back into the original csv data format using the [GenerateObjects](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html) operation.
+In order to convert the edges back into the initial csv format we have implemented the getObjects method in [ElementGenerator](http://gchq.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html). The generator adds the count property as a third variable in the csv output.
 
 
 ```java
@@ -1007,20 +1007,20 @@ You can see the data has been converted straight back into csv.
 
 Operation chains work with any combination of operations where sequential operations have compatible output/input formats.
 
-For more examples of different types of operations see [Operation Examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/operation-examples).
+For more examples of different types of operations see [Operation Examples](https://github.com/gchq/Gaffer/wiki/operation-examples).
 
 
 
 ### Example 7 - Subgraphs
 
-The code for this example is [LoadAndQuery7](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
+The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
 This example extends the previous operation chain example and demonstrates how a subgraph could be create using a single operation chain.
 
 The schema and data is the same as the previous example. We start by loading the data into the graph as we have done previously.
 
-The operation chain is built up using several [GetRelatedEdges](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [UpdateExport](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/export/UpdateExport.html) operation.
-In order to chain the get related edges operations together we also have to extract the destination vertex of each edge first using an [EntitySeedExtractor](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/data/generator/EntitySeedExtractor.html):
+The operation chain is built up using several [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [UpdateExport](http://gchq.github.io/Gaffer/gaffer/operation/impl/export/UpdateExport.html) operation.
+In order to chain the get related edges operations together we also have to extract the destination vertex of each edge first using an [EntitySeedExtractor](http://gchq.github.io/Gaffer/gaffer/operation/data/generator/EntitySeedExtractor.html):
 
 ```java
 final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
@@ -1032,7 +1032,7 @@ final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
 
 For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
 
-We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [FetchExport](http://governmentcommunicationsheadquarters.github.io/Gaffer/gaffer/operation/impl/export/FetchExport.html) operation to return the set of edges.
+We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [FetchExport](http://gchq.github.io/Gaffer/gaffer/operation/impl/export/FetchExport.html) operation to return the set of edges.
 
 The full chain looks like:
 ```java
@@ -1063,3 +1063,4 @@ Edge{source=1, destination=2, directed=true, group='data', properties={count=<ja
 Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
 
 ```
+
