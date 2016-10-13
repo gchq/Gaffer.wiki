@@ -70,13 +70,13 @@ mvn -Pquick clean package
 This will compile Gaffer into jar files. It is recommended that the following jar files are installed on Accumulo's tablet servers:
 
 ```sh
-accumulo-store/target/accumulo-store-iterators-0.4.4-SNAPSHOT.jar
-gaffer-core/common-util/target/common-util-0.4.4-SNAPSHOT.jar
+accumulo-store/target/accumulo-store-iterators-[GAFFER-VERSION].jar
+gaffer-core/common-util/target/common-util-[GAFFER-VERSION].jar
 
 # Optional
-simple-function-library/target/simple-function-library-0.4.4-SNAPSHOT-functions.jar
-simple-serialisation-library/target/simple-serialisation-library-0.4.4-SNAPSHOT-serialisers.jar
-simple-types-library/target/simple-types-library-0.4.4-SNAPSHOT.jar
+simple-function-library/target/simple-function-library-[GAFFER-VERSION]-functions.jar
+simple-serialisation-library/target/simple-serialisation-library-[GAFFER-VERSION]-serialisers.jar
+simple-types-library/target/simple-types-library-[GAFFER-VERSION].jar
 ```
 In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed along side these jars.
 
