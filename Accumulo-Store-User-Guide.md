@@ -26,6 +26,7 @@ limitations under the License.
 10. [Validation and age-off of data](#validation-and-age-off-of-data)
 11. [Key packages](#key-packages)
 12. [Trouble shooting](#trouble-shooting)
+13. [Implementation details](#implementation-details)
 
 Introduction
 -----------------------------------------------
@@ -109,7 +110,7 @@ accumulo.password=myPassword
 
 Note that if the graph does not exist, it will be created when a `Graph` object is instantiated using these properties and the schema (see next section). In this case the user must have permission to create a table. If the graph already exists then the user simply needs permission to read the table. For information about protecting data via setting the visibility, see [Visibilty](#visibility).
 
-Other properties can be specified in this file. For details see [Advanced Properties](#advancedproperties). To improve query performance, see the property `accumulo.batchScannerThreads`. Increasing this from the default value of 10 can significantly increase the rate at which data is returned from queries.
+Other properties can be specified in this file. For details see [Advanced Properties](#advanced-properties). To improve query performance, see the property `accumulo.batchScannerThreads`. Increasing this from the default value of 10 can significantly increase the rate at which data is returned from queries.
 
 Schema
 -----------------------------------------------
@@ -272,14 +273,6 @@ A key-package is an implementation of the `AccumuloKeyPackage` interface. Gaffer
 
 Both key-packages should provide good performance for most use-cases. There will be slight differences in performance between the two for different queries. The `ByteEntityKeyPackage` will be slightly faster if the query specifies that only out-going or in-coming edges are required. The `ClassicKeyPackage` will be faster when querying for all edges involving a pair of vertices.
 
-**`ClassicKeyPackage` details**
-
-TODO
-
-**`ByteEntityKeyPackage` details**
-
-TODO
-
 Advanced properties
 -----------------------------------------------
 
@@ -314,3 +307,149 @@ If all the above fails, try inserting a small amount of data using `AddElements`
 **Queries result in no data**
 
 Check that you have the correct authorisations to see the data you inserted. Check with the administrator of your Accumulo cluster.
+
+Implementation details
+-----------------------------------------------
+
+This section contains brief details on the implementation of the `AccumuloStore`. The core of the functionality is implemented in the key-packages, the iterators and the retrievers. Each of these is described in some detail below. It is assumed that the reader has some familiarity with the design of Accumulo (see [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual)). The important features for Gaffer are:
+
+- Accumulo stores data in key-value pairs, where a key has multiple parts, namely a row ID, a column family, a column qualifier, a column visibility, and a timestamp. Each of these is simply a byte array, with the exception of the timestamp which is a long. The value is simply a byte array.
+- Data in Accumulo is stored ordered by key. Keys are stored sorted by increasing row ID, then column family, then column qualifier, then column visibility, then by decreasing timestamp.
+- Accumulo allows locality groups to be set which group together column families. This means that scans that only need to read certain groups can skip groups they do not need to read.
+- Accumulo allows data to be tagged with a visibility which restricts which users can view it.
+- Accumulo allows the user to configure iterators that run either at scan time, or compaction time. Gaffer adds iterators to scans to filter data. It uses compaction time iterators to persistently aggregate the properties of elements together.
+
+**Key-packages**
+
+Both key-packages convert each `Entity` into a single Accumulo key-value and each `Edge` into two key-values. The row ID (also known as the row-key) of the key-value formed from the `Entity` is the vertex serialised to a byte array. This allows the `Entity`s associated to a vertex to be quickly retrieved. It is necessary to store each `Edge` as two key-values so that it can found from both the source vertex and the destination vertex: one key-value has a row ID consisting of the source vertex serialised to a byte array, followed by a delimiter, followed by the destination vertex serialised to a byte array; the other key-value has the opposite, with the destination vertex followed by the source vertex. A flag is also stored to indicate which of these two versions the key is so that the original `Edge` can be recreated.
+
+An important feature of the row IDs created by both key-packages is that it is possible to create ranges of keys that either only contain the `Entity`s or only contain the `Edge`s or contain both. This means that if, for example, a user states that they only want to retrieve the `Entity`s for a particular vertex then only relevant key-value pairs need to be read. In the case of a high-degree vertex, this means that queries for just the `Entity`s will still be very quick.
+
+The two key-packages differ in subtle details of how the row ID is created.
+
+***`ClassicKeyPackage` details***
+
+The Classic key-package constructs the following Accumulo key-value pair for an `Entity`:
+
+<table>
+<tr>
+    <th>Row ID</th>
+    <th>Column Family</th>
+    <th>Column Qualifier</th>
+    <th>Visibility</th>
+    <th>Timestamp</th>
+    <th>Value</th>
+</tr>
+<tr>
+    <td>(serialised_vertex)01</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>all other properties</td>
+</tr>
+</table>
+
+In the row ID the 0 is a delimiter to split the serialised vertex from the 1. The 1 indicates that this is an `Entity`. By having this flag at the end of the row id it is easy to determine if the key relates to an `Entity` or an `Edge`.
+
+The following Accumulo key-value pairs are created for an `Edge`:
+
+<table>
+<tr>
+    <th>Row ID</th>
+    <th>Column Family</th>
+    <th>Column Qualifier</th>
+    <th>Visibility</th>
+    <th>Timestamp</th>
+    <th>Value</th>
+</tr>
+<tr>
+    <td>(serialised_source_vertex)0(serialised_destination_vertex)0x</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>timestamp</td>
+    <td>all other properties</td>
+</tr>
+<tr>
+    <td>(serialised_destination_vertex)0(serialised_source_vertex)0y</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>timestamp</td>
+    <td>all other properties</td>
+</tr>
+</table>
+
+If the `Edge` is undirected then x and y are both 1 for both key-values. If the `Edge` is directed then x is 2 and y is 3.
+
+***`ByteEntityKeyPackage` details***
+
+The ByteEntity key-package constructs the following Accumulo key-value pair for an `Entity`:
+
+<table>
+<tr>
+    <th>Row ID</th>
+    <th>Column Family</th>
+    <th>Column Qualifier</th>
+    <th>Visibility</th>
+    <th>Timestamp</th>
+    <th>Value</th>
+</tr>
+<tr>
+    <td>(serialised_vertex)01</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>timestamp</td>
+    <td>all other properties</td>
+</tr>
+</table>
+
+In the row ID the 0 is a delimiter to split the serialised vertex from the 1. The 1 indicates that this is an `Entity`. By having this flag at the end of the row id it is easy to determine if the key relates to an `Entity` or an `Edge`.
+
+The following Accumulo key-value pairs are created for an `Edge`:
+
+<table>
+<tr>
+    <th>Row ID</th>
+    <th>Column Family</th>
+    <th>Column Qualifier</th>
+    <th>Visibility</th>
+    <th>Timestamp</th>
+    <th>Value</th>
+</tr>
+<tr>
+    <td>(serialised_source_vertex)0x0(serialised_destination_vertex)0x</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>timestamp</td>
+    <td>all other properties</td>
+</tr>
+<tr>
+    <td>(serialised_destination_vertex)0y0(serialised_source_vertex)0y</td>
+    <td>group</td>
+    <td>group by properties</td>
+    <td>visibility property</td>
+    <td>timestamp</td>
+    <td>all other properties</td>
+</tr>
+</table>
+
+If the `Edge` is undirected then both x and y are 4. If the `Edge` is directed then x is 2 and y is 3.
+
+The flag is repeated twice to allow filters that need to know whether the key corresponds to a `Entity` or an `Edge` to avoid having to fully deserialise the row ID. For a query such as find all out-going edges from this vertex, the flag that is directly after the source vertex can be used to restrict the range of row IDs queried for.
+
+Note that in a range query filtering to restrict the results to say only out-going edges happens in an iterator.
+
+**Iterators**
+
+TODO
+
+**Retrievers**
+
+TODO
+
+**Locality groups**
+
+Accumulo's ability to have a large number of different column families allows Gaffer to store lots of different types of data in the same table. Specifying the locality groups means that when a query for a particular group is made, graph elements from other groups do not need to be read.
