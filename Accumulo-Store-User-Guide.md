@@ -71,8 +71,9 @@ This will compile Gaffer into jar files. It is recommended that the following ja
 
 ```sh
 accumulo-store/target/accumulo-store-iterators-0.4.4-SNAPSHOT.jar
-gaffer-core/function/target/function-0.4.4-SNAPSHOT.jar
-gaffer-core/serialisation/target/serialisation-0.4.4-SNAPSHOT.jar
+gaffer-core/common-util/target/common-util-0.4.4-SNAPSHOT.jar
+
+# Optional
 simple-function-library/target/simple-function-library-0.4.4-SNAPSHOT-functions.jar
 simple-serialisation-library/target/simple-serialisation-library-0.4.4-SNAPSHOT-serialisers.jar
 simple-types-library/target/simple-types-library-0.4.4-SNAPSHOT.jar
