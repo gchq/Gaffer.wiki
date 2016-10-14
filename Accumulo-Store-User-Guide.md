@@ -75,9 +75,8 @@ accumulo-store/target/accumulo-store-iterators-[GAFFER-VERSION].jar
 gaffer-core/common-util/target/common-util-[GAFFER-VERSION].jar
 
 # Optional
-simple-function-library/target/simple-function-library-[GAFFER-VERSION]-functions.jar
-simple-serialisation-library/target/simple-serialisation-library-[GAFFER-VERSION]-serialisers.jar
-simple-types-library/target/simple-types-library-[GAFFER-VERSION].jar
+function-library/target/function-library-[GAFFER-VERSION]-functions.jar
+serialisation-library/target/serialisation-library-[GAFFER-VERSION]-serialisers.jar
 ```
 In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed along side these jars.
 
