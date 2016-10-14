@@ -110,6 +110,7 @@ In particular:
 
 ## Releases
 * All issues included in the release should be marked with the relevant milestone
+* Check the javadoc is all still valid - mvn clean install -Pquick && mvn javadoc:javadoc
 * Run the following (assuming develop is ahead of master), replacing [version] with the release version:
   
   ```bash
@@ -136,23 +137,14 @@ In particular:
 
 * When no further bugs run the release:prepare goal a final time and set the version to [version] without the RC bit.
 * Create a pull request to merge the release branch into master
-* Merge master into develop:
+* Then create a pull request to merge the master into develop
 
-  ```bash
-  git checkout master
-  git pull
-  git checkout develop
-  git pull
-  git checkout -b update-develop
-  git merge master
-  git push -u origin update-develop
-  # Create a pull request to merge update-develop into develop
   ```
 * Update the Javadoc
 
   ```bash
   git checkout gaffer2-[version]
-  mvn clean install -Pquick javadoc:javadoc scm-publish:publish-scm
+  mvn clean install -Pquick && mvn javadoc:javadoc scm-publish:publish-scm
   ```
 
 * Update the wiki examples (if required) by running the following classes:
