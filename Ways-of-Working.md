@@ -152,7 +152,7 @@ In particular:
 
   ```bash
   git checkout gaffer2-[version]
-  mvn clean install javadoc:javadoc scm-publish:publish-scm
+  mvn clean install -Pquick javadoc:javadoc scm-publish:publish-scm
   ```
 
 * Update the wiki examples (if required) by running the following classes:
