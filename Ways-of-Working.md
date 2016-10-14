@@ -45,7 +45,9 @@ If a code change requires users of Gaffer to make changes in order for them to a
 * Close the issue - add a comment saying it has been merged into develop
 
 ## Pull Requests
-Pull requests will undergo an in depth review by a Gaffer committer to check the code changes are compliant with our coding style. This is a community so please be respectful of other members - offer encouragement, support and suggestions.
+Pull requests will undergo an in depth review by a Gaffer committer to check the code changes are compliant with our coding style. This is a community so please be respectful of other members - offer encouragement, support and suggestions. 
+
+As described in our git branching model - please raise pull requests to merge you changes in our **develop** branch.
 
 Please agree to the [GCHQ OSS Contributor License Agreement](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/GCHQ-OSS-Contributor-License-Agreement-V1.0) before submitting a pull request.
 
