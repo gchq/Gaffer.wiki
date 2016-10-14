@@ -139,7 +139,6 @@ In particular:
 * Create a pull request to merge the release branch into master
 * Then create a pull request to merge the master into develop
 
-  ```
 * Update the Javadoc
 
   ```bash
