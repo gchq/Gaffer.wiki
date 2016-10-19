@@ -47,7 +47,7 @@ See javadoc - [gaffer.function.simple.filter.AgeOff](http://gchq.github.io/Gaffe
 As Java:
 
 ```java
-new AgeOff(100000L)
+        final AgeOff function = new AgeOff(100000L);
 ```
 
 As JSON:
@@ -68,10 +68,11 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.Long</td><td>1476453267618</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1476453167618</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1476453367618</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1476453267618</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1476890436465</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1476890336465</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1476890536465</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1476890436465</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -88,15 +89,15 @@ See javadoc - [gaffer.function.simple.filter.And](http://gchq.github.io/Gaffer/g
 As Java:
 
 ```java
-new And(Arrays.asList(
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsLessThan(3))
-                                .build(),
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsMoreThan(0))
-                                .build()))
+        final And function = new And(Arrays.asList(
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(0) // select first property
+                        .execute(new IsLessThan(2))
+                        .build(),
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(1) // select second property
+                        .execute(new IsMoreThan(2))
+                        .build()));
 ```
 
 As JSON:
@@ -146,15 +147,15 @@ Example inputs:
 As Java:
 
 ```java
-new And(Arrays.asList(
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsLessThan(2))
-                                .build(),
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(1) // select second property
-                                .execute(new IsMoreThan(2))
-                                .build()))
+        final And function = new And(Arrays.asList(
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(0) // select first property
+                        .execute(new IsLessThan(2))
+                        .build(),
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(1) // select second property
+                        .execute(new IsMoreThan(2))
+                        .build()));
 ```
 
 As JSON:
@@ -211,7 +212,7 @@ See javadoc - [gaffer.function.simple.filter.AreEqual](http://gchq.github.io/Gaf
 As Java:
 
 ```java
-new AreEqual()
+        final AreEqual function = new AreEqual();
 ```
 
 As JSON:
@@ -251,7 +252,7 @@ See javadoc - [gaffer.function.simple.filter.Exists](http://gchq.github.io/Gaffe
 As Java:
 
 ```java
-new Exists()
+        final Exists function = new Exists();
 ```
 
 As JSON:
@@ -291,7 +292,7 @@ See javadoc - [gaffer.function.simple.filter.HyperLogLogPlusIsLessThan](http://g
 As Java:
 
 ```java
-new HyperLogLogPlusIsLessThan(2)
+        final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2);
 ```
 
 As JSON:
@@ -325,7 +326,7 @@ Example inputs:
 As Java:
 
 ```java
-new HyperLogLogPlusIsLessThan(2, true)
+        final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2, true);
 ```
 
 As JSON:
@@ -366,7 +367,7 @@ See javadoc - [gaffer.function.IsA](http://gchq.github.io/Gaffer/gaffer/function
 As Java:
 
 ```java
-new IsA(String.class)
+        final IsA function = new IsA(String.class);
 ```
 
 As JSON:
@@ -399,7 +400,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsA(Number.class)
+        final IsA function = new IsA(Number.class);
 ```
 
 As JSON:
@@ -439,7 +440,7 @@ See javadoc - [gaffer.function.simple.filter.IsEqual](http://gchq.github.io/Gaff
 As Java:
 
 ```java
-new IsEqual(5)
+        final IsEqual function = new IsEqual(5);
 ```
 
 As JSON:
@@ -473,7 +474,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsEqual("5")
+        final IsEqual function = new IsEqual("5");
 ```
 
 As JSON:
@@ -507,7 +508,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsEqual(5L)
+        final IsEqual function = new IsEqual(5L);
 ```
 
 As JSON:
@@ -550,7 +551,7 @@ See javadoc - [gaffer.function.simple.filter.IsFalse](http://gchq.github.io/Gaff
 As Java:
 
 ```java
-new IsFalse()
+        final IsFalse function = new IsFalse();
 ```
 
 As JSON:
@@ -590,7 +591,7 @@ See javadoc - [gaffer.function.simple.filter.IsIn](http://gchq.github.io/Gaffer/
 As Java:
 
 ```java
-new IsIn(5, 5L, "5", '5')
+        final IsIn function = new IsIn(5, 5L, "5", '5');
 ```
 
 As JSON:
@@ -639,7 +640,7 @@ See javadoc - [gaffer.function.simple.filter.IsLessThan](http://gchq.github.io/G
 As Java:
 
 ```java
-new IsLessThan(5)
+        final IsLessThan function = new IsLessThan(5);
 ```
 
 As JSON:
@@ -677,7 +678,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsLessThan(5, true)
+        final IsLessThan function = new IsLessThan(5, true);
 ```
 
 As JSON:
@@ -715,7 +716,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsLessThan(5L)
+        final IsLessThan function = new IsLessThan(5L);
 ```
 
 As JSON:
@@ -755,7 +756,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsLessThan(B)
+        final IsLessThan function = new IsLessThan("B");
 ```
 
 As JSON:
@@ -797,7 +798,7 @@ See javadoc - [gaffer.function.simple.filter.IsMoreThan](http://gchq.github.io/G
 As Java:
 
 ```java
-new IsMoreThan(5)
+        final IsMoreThan function = new IsMoreThan(5);
 ```
 
 As JSON:
@@ -831,7 +832,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsMoreThan(5, true)
+        final IsMoreThan function = new IsMoreThan(5, true);
 ```
 
 As JSON:
@@ -865,7 +866,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsMoreThan(5L)
+        final IsMoreThan function = new IsMoreThan(5L);
 ```
 
 As JSON:
@@ -905,7 +906,7 @@ Example inputs:
 As Java:
 
 ```java
-new IsMoreThan(B)
+        final IsMoreThan function = new IsMoreThan("B");
 ```
 
 As JSON:
@@ -947,7 +948,7 @@ See javadoc - [gaffer.function.simple.filter.IsShorterThan](http://gchq.github.i
 As Java:
 
 ```java
-new IsShorterThan(4)
+        final IsShorterThan function = new IsShorterThan(4);
 ```
 
 As JSON:
@@ -971,12 +972,12 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@30b7c004</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@79efed2d</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@63a65a25</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@54c562f7</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c, 4=d}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{4=d}</td><td>true</td></tr>
 <tr><td>java.lang.Integer</td><td>10000</td><td>java.lang.IllegalArgumentException: Could not determine the size of the provided value</td></tr>
 <tr><td>java.lang.Long</td><td>10000</td><td>java.lang.IllegalArgumentException: Could not determine the size of the provided value</td></tr>
 </table>
@@ -995,7 +996,7 @@ See javadoc - [gaffer.function.simple.filter.IsTrue](http://gchq.github.io/Gaffe
 As Java:
 
 ```java
-new IsTrue()
+        final IsTrue function = new IsTrue();
 ```
 
 As JSON:
@@ -1035,7 +1036,7 @@ See javadoc - [gaffer.function.simple.filter.IsXLessThanY](http://gchq.github.io
 As Java:
 
 ```java
-new IsXLessThanY()
+        final IsXLessThanY function = new IsXLessThanY();
 ```
 
 As JSON:
@@ -1082,7 +1083,7 @@ See javadoc - [gaffer.function.simple.filter.IsXMoreThanY](http://gchq.github.io
 As Java:
 
 ```java
-new IsXMoreThanY()
+        final IsXMoreThanY function = new IsXMoreThanY();
 ```
 
 As JSON:
@@ -1129,7 +1130,7 @@ See javadoc - [gaffer.function.simple.filter.MapContains](http://gchq.github.io/
 As Java:
 
 ```java
-new MapContains("a")
+        final MapContains function = new MapContains("a");
 ```
 
 As JSON:
@@ -1169,7 +1170,7 @@ See javadoc - [gaffer.function.MapFilter](http://gchq.github.io/Gaffer/gaffer/fu
 As Java:
 
 ```java
-new MapFilter("key1", new IsMoreThan(2L))
+        final MapFilter function = new MapFilter("key1", new IsMoreThan(2L));
 ```
 
 As JSON:
@@ -1211,7 +1212,7 @@ Example inputs:
 As Java:
 
 ```java
-new MapFilter("key1", new IsMoreThan(2L, true))
+        final MapFilter function = new MapFilter("key1", new IsMoreThan(2L, true));
 ```
 
 As JSON:
@@ -1253,7 +1254,7 @@ Example inputs:
 As Java:
 
 ```java
-new MapFilter(new Date(0L), new Exists())
+        final MapFilter function = new MapFilter(new Date(0L), new Exists());
 ```
 
 As JSON:
@@ -1280,7 +1281,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Fri Oct 14 14:54:27 BST 2016=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Oct 19 16:20:36 BST 2016=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1297,7 +1298,7 @@ See javadoc - [gaffer.function.simple.filter.MultiRegex](http://gchq.github.io/G
 As Java:
 
 ```java
-new MultiRegex(new Pattern[]{Pattern.compile("[a-d]"), Pattern.compile("[0-4]")}
+        final MultiRegex function = new MultiRegex(new Pattern[]{Pattern.compile("[a-d]"), Pattern.compile("[0-4]")});
 ```
 
 As JSON:
@@ -1345,7 +1346,7 @@ See javadoc - [gaffer.function.simple.filter.Not](http://gchq.github.io/Gaffer/g
 As Java:
 
 ```java
-new Not(new Exists())
+        final Not function = new Not(new Exists());
 ```
 
 As JSON:
@@ -1381,7 +1382,7 @@ Example inputs:
 As Java:
 
 ```java
-new Not(new AreEqual())
+        final Not function = new Not(new AreEqual());
 ```
 
 As JSON:
@@ -1425,15 +1426,15 @@ See javadoc - [gaffer.function.simple.filter.Or](http://gchq.github.io/Gaffer/ga
 As Java:
 
 ```java
-new Or(Arrays.asList(
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsLessThan(2))
-                                .build(),
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsMoreThan(2))
-                                .build()))
+        final Or function = new Or(Arrays.asList(
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(0) // select first property
+                        .execute(new IsLessThan(2))
+                        .build(),
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(0) // select first property
+                        .execute(new IsMoreThan(2))
+                        .build()));
 ```
 
 As JSON:
@@ -1482,15 +1483,15 @@ Example inputs:
 As Java:
 
 ```java
-new Or(Arrays.asList(
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(0) // select first property
-                                .execute(new IsLessThan(2))
-                                .build(),
-                        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                                .select(1) // select second property
-                                .execute(new IsMoreThan(2))
-                                .build()))
+        final Or function = new Or(Arrays.asList(
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(0) // select first property
+                        .execute(new IsLessThan(2))
+                        .build(),
+                new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
+                        .select(1) // select second property
+                        .execute(new IsMoreThan(2))
+                        .build()));
 ```
 
 As JSON:
@@ -1547,7 +1548,7 @@ See javadoc - [gaffer.function.simple.filter.Regex](http://gchq.github.io/Gaffer
 As Java:
 
 ```java
-new Regex("[a-d0-4]")
+        final Regex function = new Regex("[a-d0-4]");
 ```
 
 As JSON:

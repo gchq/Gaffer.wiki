@@ -44,11 +44,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesBetweenSets.Builder()
+        final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeedB(new EntitySeed(2))
                 .addSeedB(new EntitySeed(4))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -110,25 +110,19 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesBetweenSets.Builder()
+        final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeedB(new EntitySeed(2))
                 .addSeedB(new EntitySeed(4))
                 .view(new View.Builder()
-                        .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
-                                        .select("count")
-                                        .execute(new IsMoreThan(2))
-                                        .build())
-                                .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .build())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -215,9 +209,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesInRanges.Builder<Pair<EdgeSeed>>()
+        final GetEdgesInRanges<Pair<EdgeSeed>> operation = new GetEdgesInRanges.Builder<Pair<EdgeSeed>>()
                 .addSeed(new Pair<>(new EdgeSeed(1, 2, true), new EdgeSeed(1, 4, true)))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -282,9 +276,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesInRanges.Builder<Pair<ElementSeed>>()
+        final GetEdgesInRanges<Pair<ElementSeed>> operation = new GetEdgesInRanges.Builder<Pair<ElementSeed>>()
                 .addSeed(new Pair<>((ElementSeed) new EdgeSeed(1, 2, true), new EdgeSeed(4, 5, true)))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -362,11 +356,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesWithinSet.Builder()
+        final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EntitySeed(3))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -425,19 +419,19 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesWithinSet.Builder()
+        final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EntitySeed(3))
                 .view(new View.Builder()
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .build())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -521,11 +515,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsBetweenSets.Builder<>()
+        final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeedB(new EntitySeed(2))
                 .addSeedB(new EntitySeed(4))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -588,25 +582,25 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsBetweenSets.Builder<>()
+        final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeedB(new EntitySeed(2))
                 .addSeedB(new EntitySeed(4))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .build())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -709,9 +703,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsInRanges.Builder<Pair<EntitySeed>, Element>()
+        final GetElementsInRanges<Pair<EntitySeed>, Element> operation = new GetElementsInRanges.Builder<Pair<EntitySeed>, Element>()
                 .addSeed(new Pair<>(new EntitySeed(1), new EntitySeed(4)))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -785,9 +779,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsInRanges.Builder<Pair<ElementSeed>, Element>()
+        final GetElementsInRanges<Pair<ElementSeed>, Element> operation = new GetElementsInRanges.Builder<Pair<ElementSeed>, Element>()
                 .addSeed(new Pair<>(new EntitySeed(4), new EdgeSeed(4, 5, true)))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -860,11 +854,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsWithinSet.Builder<>()
+        final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EntitySeed(3))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -926,25 +920,25 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsWithinSet.Builder<>()
+        final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EntitySeed(3))
                 .view(new View.Builder()
-                        .edge("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .build())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -1044,9 +1038,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEntitiesInRanges.Builder<Pair<EntitySeed>>()
+        final GetEntitiesInRanges<Pair<EntitySeed>> operation = new GetEntitiesInRanges.Builder<Pair<EntitySeed>>()
                 .addSeed(new Pair<>(new EntitySeed(1), new EntitySeed(4)))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -1109,9 +1103,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEntitiesInRanges.Builder<Pair<ElementSeed>>()
+        final GetEntitiesInRanges<Pair<ElementSeed>> operation = new GetEntitiesInRanges.Builder<Pair<ElementSeed>>()
                 .addSeed(new Pair<>(new EntitySeed(4), new EdgeSeed(4, 5, true)))
-                .build()
+                .build();
 ```
 
 As JSON:

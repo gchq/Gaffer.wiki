@@ -133,10 +133,10 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new OperationChain.Builder()
+        final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
                 .first(new GetAllElements<>())
                 .then(new CountGroups())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -180,10 +180,10 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new OperationChain.Builder()
+        final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
                 .first(new GetAllElements<>())
                 .then(new CountGroups(5))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -236,10 +236,10 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEdges.Builder<>()
+        final GetRelatedEdges<ElementSeed> operation = new GetRelatedEdges.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -298,11 +298,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEdges.Builder<>()
+        final GetRelatedEdges<ElementSeed> build = new GetRelatedEdges.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .deduplicate(true)
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -360,13 +360,13 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new OperationChain.Builder()
+        final OperationChain<CloseableIterable<Edge>> opChain = new OperationChain.Builder()
                 .first(new GetRelatedEdges.Builder<>()
                         .addSeed(new EntitySeed(1))
                         .addSeed(new EntitySeed(2))
                         .build())
                 .then(new Deduplicate<Edge>())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -430,7 +430,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GenerateElements.Builder<String>()
+        final GenerateElements<String> operation = new GenerateElements.Builder<String>()
                 .objects(Arrays.asList("1,1", "1,2,1"))
                 .generator(new DataGenerator())
                 .build();
@@ -478,7 +478,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GenerateElements.Builder<>()
+        final GenerateElements<Object> operation = new GenerateElements.Builder<>()
                 .objects(Arrays.asList(
                         new DomainObject1(1, 1),
                         new DomainObject2(1, 2, 1)))
@@ -544,7 +544,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GenerateObjects.Builder<Element, String>()
+        final GenerateObjects<Element, String> operation = new GenerateObjects.Builder<Element, String>()
                 .elements(Arrays.asList(
                         new Entity.Builder()
                                 .group("entity")
@@ -618,7 +618,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GenerateObjects.Builder<>()
+        final GenerateObjects<Element, Object> operation = new GenerateObjects.Builder<>()
                 .elements(Arrays.asList(
                         new Entity.Builder()
                                 .group("entity")
@@ -699,7 +699,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAdjacentEntitySeeds.Builder()
+        final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
                 .addSeed(new EntitySeed(2))
                 .build();
 ```
@@ -754,7 +754,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAdjacentEntitySeeds.Builder()
+        final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .build();
@@ -809,18 +809,18 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAdjacentEntitySeeds.Builder()
+        final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -917,7 +917,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllEdges();
+        final GetAllEdges operation = new GetAllEdges();
 ```
 
 As JSON:
@@ -967,10 +967,10 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllEdges.Builder()
+        final GetAllEdges operation = new GetAllEdges.Builder()
                 .view(new View.Builder()
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
@@ -1048,7 +1048,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllElements<>();
+        final GetAllElements<Element> operation = new GetAllElements<>();
 ```
 
 As JSON:
@@ -1103,16 +1103,16 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllElements.Builder<>()
+        final GetAllElements<Element> operation = new GetAllElements.Builder<>()
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
@@ -1207,7 +1207,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllEntities();
+        final GetAllEntities operation = new GetAllEntities();
 ```
 
 As JSON:
@@ -1256,10 +1256,10 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetAllEntities.Builder()
+        final GetAllEntities operation = new GetAllEntities.Builder()
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
@@ -1337,7 +1337,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesBySeed.Builder()
+        final GetEdgesBySeed operation = new GetEdgesBySeed.Builder()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .build();
@@ -1399,12 +1399,12 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEdgesBySeed.Builder()
+        final GetEdgesBySeed operation = new GetEdgesBySeed.Builder()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .view(new View.Builder()
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(2))
                                         .build())
@@ -1494,7 +1494,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsBySeed.Builder<>()
+        final GetElementsBySeed<ElementSeed, Element> operation = new GetElementsBySeed.Builder<>()
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .build();
@@ -1554,18 +1554,18 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetElementsBySeed.Builder<>()
+        final GetElementsBySeed<ElementSeed, Element> operation = new GetElementsBySeed.Builder<>()
                 .addSeed(new EntitySeed(2))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -1668,7 +1668,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEntitiesBySeed.Builder()
+        final GetEntitiesBySeed operation = new GetEntitiesBySeed.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .build();
@@ -1726,12 +1726,12 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetEntitiesBySeed.Builder()
+        final GetEntitiesBySeed operation = new GetEntitiesBySeed.Builder()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -1817,9 +1817,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEdges.Builder<EntitySeed>()
+        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -1872,7 +1872,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEdges.Builder<EntitySeed>()
+        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .build();
@@ -1927,12 +1927,12 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEdges.Builder<EntitySeed>()
+        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .view(new View.Builder()
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -2014,7 +2014,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedElements.Builder<EntitySeed, Element>()
+        final GetRelatedElements<EntitySeed, Element> operation = new GetRelatedElements.Builder<EntitySeed, Element>()
                 .addSeed(new EntitySeed(2))
                 .build();
 ```
@@ -2070,7 +2070,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedElements.Builder<EdgeSeed, Element>()
+        final GetRelatedElements<EdgeSeed, Element> operation = new GetRelatedElements.Builder<EdgeSeed, Element>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .build();
 ```
@@ -2126,17 +2126,17 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedElements.Builder<EdgeSeed, Element>()
+        final GetRelatedElements<EdgeSeed, Element> operation = new GetRelatedElements.Builder<EdgeSeed, Element>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
                                 .build())
                         .edge("edge", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -2236,9 +2236,9 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEntities.Builder<EdgeSeed>()
+        final GetRelatedEntities<EdgeSeed> operation = new GetRelatedEntities.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -2291,11 +2291,11 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new GetRelatedEntities.Builder<EdgeSeed>()
+        final GetRelatedEntities<EdgeSeed> operation = new GetRelatedEntities.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
-                                .filter(new ElementFilter.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
                                         .select("count")
                                         .execute(new IsMoreThan(1))
                                         .build())
@@ -2379,12 +2379,62 @@ Using this simple directed graph:
 As Java:
 
 ```java
-new OperationChain.Builder()
+        final GetAllElements<Element> operation = new GetAllElements.Builder<>()
+                .limitResults(3)
+                .build();
+```
+
+As JSON:
+
+```json
+{
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "OUTGOING",
+  "seedMatching" : "EQUAL",
+  "populateProperties" : true,
+  "deduplicate" : false,
+  "resultLimit" : 3
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "gaffer.operation.impl.get.GetAllElements"
+```
+
+Results:
+
+```
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+```
+-----------------------------------------------
+
+#### Limit elements to 3 in chain
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+        final OperationChain<CloseableIterable<Element>> opChain = new OperationChain.Builder()
                 .first(new GetAllElements<>())
                 .then(new Limit.Builder<Element>()
                         .limitResults(3)
                         .build())
-                .build()
+                .build();
 ```
 
 As JSON:
@@ -2420,4 +2470,5 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
+
 

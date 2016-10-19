@@ -106,12 +106,14 @@ The `getElement` method takes a line from the data file as a String and returns 
 
 We can do the following to take our integer pairs from csv and create Edges from them.
 
+
 ```java
-List<Element> elements = new ArrayList<>();
-DataGenerator1 data1Generator = new DataGenerator1();
-for (String s : DataUtils.getDataFromFile(DATA_1_PATH)) {
-        elements.add(data1Generator.getElement(s));
-}
+        final List<Element> elements = new ArrayList<>();
+        final DataGenerator1 dataGenerator = new DataGenerator1();
+        for (String s : DataUtils.loadData(getData())) {
+            elements.add(dataGenerator.getElement(s));
+        }
+
 ```
 
 First we take a line from the file as a String and split on `","` to get two Strings, one for each of the integers.
@@ -140,11 +142,13 @@ Edge{source=2, destination=3, directed=false, group='data', properties={count=<j
 
 The next thing we do is create a Gaffer [Graph](http://gchq.github.io/Gaffer/gaffer/graph/Graph.html).
 
+
 ```java
-Graph graph = new Graph.Builder()
-      .addSchemas(schemas)
-      .storeProperties(storeProperties)
-      .build();
+        final Graph graph = new Graph.Builder()
+                .addSchemas(getSchemas())
+                .storeProperties(getStoreProperties())
+                .build();
+
 ```
 
 To do this we reference 4 files:
@@ -281,26 +285,36 @@ Finally we have the StoreProperties. As we said previously, this contains inform
 
 Now we've generated some Graph Edges and created a Graph, let's put the Edges in the Graph.
 
-```java
-AddElements addElements = new AddElements.Builder()
-        .elements(elements)
-        .build();
+Start by creating a user:
 
-graph.execute(addElements);
+
+```java
+        final User user = new User("user01");
+
+```
+
+Then using that user we can add the elements:
+
+
+```java
+        final AddElements addElements = new AddElements.Builder()
+                .elements(elements)
+                .build();
+        graph.execute(addElements, user);
+
 ```
 
 To do anything with the Elements in a Gaffer Graph we use an [Operation](http://gchq.github.io/Gaffer/gaffer/operation/Operation.html). In this case our Operation is [AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
 
 Finally, we run a query to return all Edges in our Graph that contain the vertex "1". To do this we use a [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation.
 
-```java
-GetRelatedEdges query = new GetRelatedEdges.Builder()
-        .addSeed(new EntitySeed("1"))
-        .build();
 
-for (Element e : graph.execute(query)) {
-    System.out.println(e.toString());
-}
+```java
+        final GetRelatedEdges<EntitySeed> query = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .build();
+        final CloseableIterable<Edge> results = graph.execute(query, user);
+
 ```
 
 #### Summary
@@ -431,20 +445,7 @@ We create a Graph and load the data using the [AddElements](http://gchq.github.i
 
 This time we'll run 2 queries using [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
-The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "1"
-
-```java
-GetRelatedEdges getRelatedEdges = new GetRelatedEdges.Builder()
-         .addSeed(new EntitySeed("1"))
-         .build();
-
- for (Element e : graph.execute(getRelatedEdges)) {
-     System.out.println(e.toString());
- }
-```
-
-and get
-
+The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "1". The result is:
 ```
 Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>2}} 
 Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}} 
@@ -459,15 +460,17 @@ The `”count”` properties are still aggregated but only within each Group.
 
 Our second query is to return all "red" Edges. We still use the [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) Operation like before but this time we add a [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) to it:
 
-```java
-View view = new View.Builder()
-        .edge("red")
-        .build();
-getRelatedEdges.setView(view);
 
-for (Element e : graph.execute(getRelatedEdges)) {
-    System.out.println(e.toString());
-}
+```java
+        final View view = new View.Builder()
+                .edge("red")
+                .build();
+        final GetRelatedEdges<EntitySeed> getRelatedRedEdges = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .view(view)
+                .build();
+        final CloseableIterable<Edge> redResults = graph.execute(getRelatedRedEdges, user);
+
 ```
 
 and only get the "red" Edges containing Vertex "1" with their counts aggregated:
@@ -517,20 +520,22 @@ Now let’s look at how to filter which Edges are returned based on the aggregat
 
 We do this using a [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/View.html) and [ViewElementDefinition](http://gchq.github.io/Gaffer/gaffer/data/elementdefinition/view/ViewElementDefinition.html) like this:
 
+
 ```java
-    ViewElementDefinition viewElementDefinition = new ViewElementDefinition.Builder()
-                .filter(new ElementFilter.Builder()
-                        .select("count")
-                        .execute(new IsMoreThan(3))
+        final View view = new View.Builder()
+                .edge("data", new ViewElementDefinition.Builder()
+                        .preAggregationFilter(new ElementFilter.Builder()
+                                .select("count")
+                                .execute(new IsMoreThan(3))
+                                .build())
                         .build())
                 .build();
-
-
-        View view = new View.Builder()
-                .edge("data", viewElementDefinition)
+        final GetRelatedEdges<EntitySeed> getRelatedEdgesWithCountMoreThan3 = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .view(view)
                 .build();
+        final CloseableIterable<Edge> filteredResults = graph.execute(getRelatedEdgesWithCountMoreThan3, user);
 
-        getRelatedEdges.setView(view);
 ```
 
 In the dataTypes file we specify validation conditions. You’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
@@ -638,33 +643,37 @@ Now we’ll add a new property to these results at query time. This is an exampl
 
 To do this we create an [ElementTransformer](http://gchq.github.io/Gaffer/gaffer/data/element/function/ElementTransformer.html):
 
+
 ```java
-ElementTransformer mean = new ElementTransformer.Builder()
-    .select("thing", "count")
-    .project("mean")
-    .execute(new MeanTransform())
-    .build();
+        final ElementTransformer mean = new ElementTransformer.Builder()
+                .select("thing", "count")
+                .project("mean")
+                .execute(new MeanTransform())
+                .build();
+
 ```
+
 This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
 
-We add the new `”mean”` property to the result Edge set using a `ViewElementDefinition`:
+We add the new `”mean”` property to the result Edge set using a `View` and then execute the operation.
+
 
 ```java
-ViewElementDefinition viewElementDefinition = new ViewElementDefinition.Builder()
-    .transientProperty("mean", Float.class)
-    .transformer(mean)
-    .build();
+        final View view = new View.Builder()
+                .edge("data", new ViewElementDefinition.Builder()
+                        .transientProperty("mean", Float.class)
+                        .transformer(mean)
+                        .build())
+                .build();
+
+        final GetRelatedEdges<EntitySeed> getRelatedEdgesWithMean = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .view(view)
+                .build();
+        final CloseableIterable<Edge> transientResults = graph.execute(getRelatedEdgesWithMean, user);
+
 ```
 
-and then creating a `View` as we’ve done before:
-
-```java
-View view = new View.Builder()
-        .edge("data", viewElementDefinition)
-        .build();
-
-getRelatedEdges.setView(view);
-```
 If you run the query you’ll get:
 
 ```
@@ -838,30 +847,14 @@ We've also updated the StoreTypes and specified that the visibility property is 
 ```
 
 
-After creating a Graph and adding our Edges to it we run a simple query to get back all edges containing vertex `"1"`
+After creating a Graph and adding our Edges to it we run a simple query to get back all edges containing vertex `"1"`... and we get nothing back.
+This is because the user we ran the query with was not allowed to see "public" or "private", no edges were returned.
 
-```java
-GetRelatedEdges getRelatedEdges = new GetRelatedEdges.Builder()
-        .addSeed(new EntitySeed("1"))
-        .build();
+We can create a user that can see `public` Edges (and therefore not `private` edges) and update the query to use this user.
 
-for (Element e : graph5.execute(getRelatedEdges)) {
-    System.out.println(e.toString());
-}
-```
 
-and we get nothing back. This is because the user we ran the query with was not allowed to see "public" or "private", no edges were returned.
 
-We can create a user that can see `public` Edges (and therefore not `private` edges):
-
-```java
-final User publicUser = new User.Builder()
-    .userId("publicUser")
-    .dataAuth("public")
-    .build();
-```
-
-If we rerun the query with the public user, we just get back the `public` Edges:
+If we rerun the query with a public user, we just get back the `public` Edges:
 
 ```
 Edge{source=1, destination=2, directed=false, group='red', properties={visibility=<java.lang.String>public, count=<java.lang.Integer>2}} 
@@ -871,11 +864,19 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 
 We can also create a user that can see `private` Edges (and therefore `public` ones as well):
 
+
 ```java
-final User privateUser = new User.Builder()
-    .userId("privateUser")
-    .dataAuth("private")
-    .build();
+        final User privateUser = new User.Builder()
+                .userId("privateUser")
+                .dataAuth("private")
+                .build();
+
+        final GetRelatedEdges<EntitySeed> getPrivateRelatedEdges = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .build();
+
+        final CloseableIterable<Edge> privateResults = graph.execute(getPrivateRelatedEdges, privateUser);
+
 ```
 
 If we rerun the query with the private user, we get back all of the Edges:
@@ -918,42 +919,36 @@ The schema is very similar to the previous examples except that the edges are no
 Operation chains are simply a list of operations in which the operations are executed sequentially, using the output from the first operation as the input to the next operation.
 This allows us to simplifying the addition of elements from the data file. It can now be done as follows:
 
-```java
-final OperationChain addOpChain = new OperationChain.Builder()
-    .first(new GenerateElements.Builder<String>()
-            .generator(dataGenerator)
-            .objects(data)
-            .build())
-    .then(new AddElements())
-    .build();
-```
+
 
 This chain consists of 2 operations.
 The first, GenerateElements, which takes the data and a data generator and generates the Gaffer edges.
 The second, AddElements, simply takes the generated elements and adds them to the graph.
+This operation chain can then be executed on the graph as before.
 
-This is executed on the graph as before using:
-
-```java
-graph.execute(addOpChain, user);
-```
 
 Another example of using an operation chain is when we are traversing the graph.
+
+
 ```java
-final OperationChain<Iterable<String>> opChain =
-    new OperationChain.Builder()
-            .first(new GetAdjacentEntitySeeds.Builder()
-                    .addSeed(new EntitySeed("1"))
-                    .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                    .build())
-            .then(new GetRelatedEdges.Builder<EntitySeed>()
-                    .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                    .build())
-            .then(new GenerateObjects.Builder<Edge, String>()
-                    .generator(dataGenerator)
-                    .build())
-            .build();
+        final OperationChain<CloseableIterable<String>> opChain =
+                new OperationChain.Builder()
+                        .first(new GetAdjacentEntitySeeds.Builder()
+                                .addSeed(new EntitySeed("1"))
+                                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                                .build())
+                        .then(new GetRelatedEdges.Builder<EntitySeed>()
+                                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                                .build())
+                        .then(new GenerateObjects.Builder<Edge, String>()
+                                .generator(dataGenerator)
+                                .build())
+                        .build();
+
+        final CloseableIterable<String> results = graph.execute(opChain, user);
+
 ```
+
 This operation chain takes starts with a seed (vertex) traverses down all outgoing edges using the [GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html) operation and then returns all the following connected edges using the [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operation. Before returning the results the edges are converted back into the original csv data format using the [GenerateObjects](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html) operation.
 In order to convert the edges back into the initial csv format we have implemented the getObjects method in [ElementGenerator](http://gchq.github.io/Gaffer/gaffer/data/generator/ElementGenerator.html). The generator adds the count property as a third variable in the csv output.
 
@@ -1022,12 +1017,14 @@ The schema and data is the same as the previous example. We start by loading the
 The operation chain is built up using several [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [UpdateExport](http://gchq.github.io/Gaffer/gaffer/operation/impl/export/UpdateExport.html) operation.
 In order to chain the get related edges operations together we also have to extract the destination vertex of each edge first using an [EntitySeedExtractor](http://gchq.github.io/Gaffer/gaffer/operation/data/generator/EntitySeedExtractor.html):
 
+
 ```java
-final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
-        new IsEdgeValidator(),
-        new AlwaysValid<EntitySeed>(),
-        true,
-        IdentifierType.DESTINATION);
+        final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
+                new IsEdgeValidator(),
+                new AlwaysValid<EntitySeed>(),
+                true,
+                IdentifierType.DESTINATION);
+
 ```
 
 For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
@@ -1035,23 +1032,28 @@ For each edge this will check the input is an edge, skipping any entities (we on
 We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [FetchExport](http://gchq.github.io/Gaffer/gaffer/operation/impl/export/FetchExport.html) operation to return the set of edges.
 
 The full chain looks like:
+
+
 ```java
-final OperationChain opChain = new OperationChain.Builder()
-        .first(new InitialiseSetExport())
-        .then(new GetRelatedEdges.Builder<EntitySeed>()
-                .seeds(seeds)
-                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                .view(view)
-                .build())
-        .then(new UpdateExport())
-        .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
-        .then(new GetRelatedEdges.Builder<EntitySeed>()
-                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                .view(view)
-                .build())
-        .then(new UpdateExport())
-        .then(new FetchExport())
-        .build();
+        final OperationChain opChain = new OperationChain.Builder()
+                .first(new InitialiseSetExport())
+                .then(new GetRelatedEdges.Builder<EntitySeed>()
+                        .seeds(seeds)
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .view(view)
+                        .build())
+                .then(new UpdateExport())
+                .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
+                .then(new GetRelatedEdges.Builder<EntitySeed>()
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .view(view)
+                        .build())
+                .then(new UpdateExport())
+                .then(new FetchExport())
+                .build();
+
+        final Iterable<Edge> subGraph = (Iterable<Edge>) graph.execute(opChain, user);
+
 ```
 
 For each 'hop' we could use a different View, to specify the edges we wish to hop down and different filters to apply.
@@ -1063,4 +1065,3 @@ Edge{source=1, destination=2, directed=true, group='data', properties={count=<ja
 Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
 
 ```
-
