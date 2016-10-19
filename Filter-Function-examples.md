@@ -69,10 +69,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1476890436465</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1476890336465</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1476890536465</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1476890436465</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1476892074725</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1476891974725</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1476892174725</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1476892074725</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -92,11 +92,11 @@ As Java:
         final And function = new And(Arrays.asList(
                 new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
                         .select(0) // select first property
-                        .execute(new IsLessThan(2))
+                        .execute(new IsLessThan(3))
                         .build(),
                 new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                        .select(1) // select second property
-                        .execute(new IsMoreThan(2))
+                        .select(0) // select first property
+                        .execute(new IsMoreThan(0))
                         .build()));
 ```
 
@@ -1281,7 +1281,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Wed Oct 19 16:20:36 BST 2016=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Oct 19 16:47:54 BST 2016=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
