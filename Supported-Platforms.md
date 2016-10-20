@@ -18,7 +18,7 @@ Currently, Gaffer is only tested on a limited number of environments.
 
 In the future, we hope to be able to support more environments.
 
-## Currently Supported
+### Currently Supported
 
 | OS                                     | JDK          |
 -----------------------------------------|---------------
