@@ -1,0 +1,1 @@
+The TinkerPop implementation has been moved into the [gaffer-tools](https://github.com/gchq/gaffer-tools/tree/master/tinkerpop) repo.
