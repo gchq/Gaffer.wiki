@@ -919,7 +919,20 @@ The schema is very similar to the previous examples except that the edges are no
 Operation chains are simply a list of operations in which the operations are executed sequentially, using the output from the first operation as the input to the next operation.
 This allows us to simplifying the addition of elements from the data file. It can now be done as follows:
 
+```java
+        final DataGenerator6 dataGenerator = new DataGenerator6();
+        final List<String> data = DataUtils.loadData(getData());
 
+        final OperationChain addOpChain = new OperationChain.Builder()
+                .first(new GenerateElements.Builder<String>()
+                        .generator(dataGenerator)
+                        .objects(data)
+                        .build())
+                .then(new AddElements())
+                .build();
+
+        graph.execute(addOpChain, user);
+```
 
 This chain consists of 2 operations.
 The first, GenerateElements, which takes the data and a data generator and generates the Gaffer edges.
