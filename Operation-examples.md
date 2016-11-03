@@ -843,10 +843,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -859,10 +856,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -993,10 +987,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -1135,10 +1126,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -1151,10 +1139,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -1283,10 +1268,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -1427,10 +1409,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -1588,10 +1567,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -1604,10 +1580,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -1755,10 +1728,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -1955,10 +1925,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -2159,10 +2126,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -2175,10 +2139,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -2319,10 +2280,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 1
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -2470,5 +2428,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
+
+
 
 

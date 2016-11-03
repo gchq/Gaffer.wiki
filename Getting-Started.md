@@ -24,6 +24,7 @@ _This page has been generated from code. To make any changes please update the g
   5. [Example 5 - Visibilities](#example-5---visibilities)
   6. [Example 6 - Operation Chains](#example-6---operation-chains)
   7. [Example 7 - Subgraphs](#example-7---subgraphs)
+  8. [Example 8 - Aggregation](#example-8---aggregation)
 
 
 ## A *Very* Short Introduction to Gaffer
@@ -110,10 +111,9 @@ We can do the following to take our integer pairs from csv and create Edges from
 ```java
         final List<Element> elements = new ArrayList<>();
         final DataGenerator1 dataGenerator = new DataGenerator1();
-        for (String s : DataUtils.loadData(getData())) {
+        for (final String s : DataUtils.loadData(getData())) {
             elements.add(dataGenerator.getElement(s));
         }
-
 ```
 
 First we take a line from the file as a String and split on `","` to get two Strings, one for each of the integers.
@@ -148,7 +148,6 @@ The next thing we do is create a Gaffer [Graph](http://gchq.github.io/Gaffer/gaf
                 .addSchemas(getSchemas())
                 .storeProperties(getStoreProperties())
                 .build();
-
 ```
 
 To do this we reference 4 files:
@@ -290,7 +289,6 @@ Start by creating a user:
 
 ```java
         final User user = new User("user01");
-
 ```
 
 Then using that user we can add the elements:
@@ -301,7 +299,6 @@ Then using that user we can add the elements:
                 .elements(elements)
                 .build();
         graph.execute(addElements, user);
-
 ```
 
 To do anything with the Elements in a Gaffer Graph we use an [Operation](http://gchq.github.io/Gaffer/gaffer/operation/Operation.html). In this case our Operation is [AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
@@ -314,7 +311,6 @@ Finally, we run a query to return all Edges in our Graph that contain the vertex
                 .addSeed(new EntitySeed("1"))
                 .build();
         final CloseableIterable<Edge> results = graph.execute(query, user);
-
 ```
 
 #### Summary
@@ -470,7 +466,6 @@ Our second query is to return all "red" Edges. We still use the [GetRelatedEdges
                 .view(view)
                 .build();
         final CloseableIterable<Edge> redResults = graph.execute(getRelatedRedEdges, user);
-
 ```
 
 and only get the "red" Edges containing Vertex "1" with their counts aggregated:
@@ -535,7 +530,6 @@ We do this using a [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefini
                 .view(view)
                 .build();
         final CloseableIterable<Edge> filteredResults = graph.execute(getRelatedEdgesWithCountMoreThan3, user);
-
 ```
 
 In the dataTypes file we specify validation conditions. You’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
@@ -650,7 +644,6 @@ To do this we create an [ElementTransformer](http://gchq.github.io/Gaffer/gaffer
                 .project("mean")
                 .execute(new MeanTransform())
                 .build();
-
 ```
 
 This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
@@ -671,7 +664,6 @@ We add the new `”mean”` property to the result Edge set using a `View` and t
                 .view(view)
                 .build();
         final CloseableIterable<Edge> transientResults = graph.execute(getRelatedEdgesWithMean, user);
-
 ```
 
 If you run the query you’ll get:
@@ -853,6 +845,18 @@ This is because the user we ran the query with was not allowed to see "public" o
 We can create a user that can see `public` Edges (and therefore not `private` edges) and update the query to use this user.
 
 
+```java
+        final User publicUser = new User.Builder()
+                .userId("publicUser")
+                .dataAuth("public")
+                .build();
+
+        final GetRelatedEdges<EntitySeed> getPublicRelatedEdges = new GetRelatedEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .build();
+
+        final CloseableIterable<Edge> publicResults = graph.execute(getPublicRelatedEdges, publicUser);
+```
 
 If we rerun the query with a public user, we just get back the `public` Edges:
 
@@ -876,7 +880,6 @@ We can also create a user that can see `private` Edges (and therefore `public` o
                 .build();
 
         final CloseableIterable<Edge> privateResults = graph.execute(getPrivateRelatedEdges, privateUser);
-
 ```
 
 If we rerun the query with the private user, we get back all of the Edges:
@@ -919,6 +922,7 @@ The schema is very similar to the previous examples except that the edges are no
 Operation chains are simply a list of operations in which the operations are executed sequentially, using the output from the first operation as the input to the next operation.
 This allows us to simplifying the addition of elements from the data file. It can now be done as follows:
 
+
 ```java
         final DataGenerator6 dataGenerator = new DataGenerator6();
         final List<String> data = DataUtils.loadData(getData());
@@ -959,7 +963,6 @@ Another example of using an operation chain is when we are traversing the graph.
                         .build();
 
         final CloseableIterable<String> results = graph.execute(opChain, user);
-
 ```
 
 This operation chain takes starts with a seed (vertex) traverses down all outgoing edges using the [GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html) operation and then returns all the following connected edges using the [GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html) operation. Before returning the results the edges are converted back into the original csv data format using the [GenerateObjects](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html) operation.
@@ -1037,7 +1040,6 @@ In order to chain the get related edges operations together we also have to extr
                 new AlwaysValid<EntitySeed>(),
                 true,
                 IdentifierType.DESTINATION);
-
 ```
 
 For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
@@ -1066,7 +1068,6 @@ The full chain looks like:
                 .build();
 
         final Iterable<Edge> subGraph = (Iterable<Edge>) graph.execute(opChain, user);
-
 ```
 
 For each 'hop' we could use a different View, to specify the edges we wish to hop down and different filters to apply.
@@ -1078,3 +1079,253 @@ Edge{source=1, destination=2, directed=true, group='data', properties={count=<ja
 Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
 
 ```
+
+
+
+### Example 8 - Aggregation
+
+The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
+
+This example demonstrates the aggregation functionality in Gaffer. Aggregation is applied at ingest and query time.
+
+1. Ingest aggregation permanently aggregates similar elements together. Elements will be aggregated if:
+    1. An entity has the same group, vertex, visibility and any specified groupBy property values are identical.
+    2. An edge has the same group, source, destination, directed and any specified groupBy property values are identical.
+2. Query aggregation allows additional summarisation depending on a user's visibility permissions and any overridden groupBy properties provided at query time.
+
+The data file for this example has simple pairs of integers, as before and each pair has a timestamp and a visibility (public or private):
+
+```csv
+1,2,01/01/2016 00:00:00,public
+1,2,01/01/2016 00:00:00,private
+1,2,01/01/2016 01:00:00,public
+1,2,01/01/2016 02:00:00,public
+1,2,01/01/2016 03:00:00,public
+1,2,02/01/2016 00:00:00,public
+1,2,02/01/2016 01:00:00,public
+1,2,02/01/2016 02:00:00,public
+1,2,03/01/2016 00:00:00,private
+1,2,04/01/2016 00:00:00,private
+1,3,01/01/2016 00:00:00,public
+1,3,01/01/2016 01:00:00,public
+1,3,02/01/2016 00:00:00,public
+1,3,03/01/2016 00:00:00,public
+1,3,04/01/2016 00:00:00,public
+```
+
+The schema is similar to what we have seen before, but we have added a start date and a end date property. These properties have been added to the groupBy field. Properties in the groupBy will be used to determine whether elements should be aggregated together at ingest.
+
+##### Data schema
+```json
+{
+  "edges": {
+    "data": {
+      "source": "vertex",
+      "destination": "vertex",
+      "directed": "true",
+      "properties": {
+        "startDate": "date.earliest",
+        "endDate": "date.latest",
+        "count": "count.long",
+        "visibility": "visibility"
+      },
+      "groupBy": [
+        "startDate",
+        "endDate"
+      ]
+    }
+  },
+  "visibilityProperty": "visibility"
+}
+```
+
+##### Data types
+```json
+{
+  "types": {
+    "vertex": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.Exists"
+          }
+        }
+      ]
+    },
+    "date.earliest": {
+      "class": "java.util.Date",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.Exists"
+          }
+        }
+      ]
+    },
+    "date.latest": {
+      "class": "java.util.Date",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.Exists"
+          }
+        }
+      ]
+    },
+    "count.long": {
+      "class": "java.lang.Long",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.Exists"
+          }
+        }
+      ]
+    },
+    "true": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.IsTrue"
+          }
+        }
+      ]
+    },
+    "visibility": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "gaffer.function.simple.filter.Exists"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+##### Store types
+```json
+{
+  "types": {
+    "count.long": {
+      "aggregateFunction": {
+        "class": "gaffer.function.simple.aggregate.Sum"
+      }
+    },
+    "date.earliest": {
+      "aggregateFunction": {
+        "class": "gaffer.function.simple.aggregate.ComparableMin"
+      }
+    },
+    "date.latest": {
+      "aggregateFunction": {
+        "class": "gaffer.function.simple.aggregate.ComparableMax"
+      }
+    },
+    "visibility": {
+      "serialiserClass": "gaffer.example.gettingstarted.serialiser.VisibilitySerialiser",
+      "aggregateFunction": {
+        "class": "gaffer.example.gettingstarted.function.aggregate.VisibilityAggregator"
+      }
+    }
+  }
+}
+```
+
+Once we have loaded the data into Gaffer, we can fetch all the edges using a user that can see both public and private data.
+
+```java
+        final GetAllEdges allEdgesOperation = new GetAllEdges();
+
+        final Iterable<Edge> edges = graph.execute(allEdgesOperation, user);
+```
+
+All edges:
+
+```
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>private, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>5, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sun Jan 03 00:00:00 GMT 2016, count=<java.lang.Long>3, startDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016}} 
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>private, endDate=<java.util.Date>Mon Jan 04 00:00:00 GMT 2016, count=<java.lang.Long>1, startDate=<java.util.Date>Sun Jan 03 00:00:00 GMT 2016}} 
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>private, endDate=<java.util.Date>Tue Jan 05 00:00:00 GMT 2016, count=<java.lang.Long>1, startDate=<java.util.Date>Mon Jan 04 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>2, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sun Jan 03 00:00:00 GMT 2016, count=<java.lang.Long>1, startDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Mon Jan 04 00:00:00 GMT 2016, count=<java.lang.Long>1, startDate=<java.util.Date>Sun Jan 03 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Tue Jan 05 00:00:00 GMT 2016, count=<java.lang.Long>1, startDate=<java.util.Date>Mon Jan 04 00:00:00 GMT 2016}} 
+
+```
+
+You will see in the results, the timestamp has been converted into start and end dates - the midnight before and after the timestamp. This effectively creates a time bucket with day granularity. So all edges with a timestamp on the same day have been aggregated together (ingest aggregation). These aggregated edges have had all their properties aggregated together using the aggregate functions specified in the schema. At query time, the query time aggregation merged together similar edges with the same visibility, so 'public' and 'private' edges have become 'private' edges.
+
+
+Next we will further demonstrate query time aggregation and get all the 'data' edges with the same source to the same destination to be aggregated together, regardless of the start and end dates. This is achieved by overriding the groupBy field with empty array so no properties are grouped on. Here is the operation:
+
+```java
+        final GetAllEdges edgesSummarisedOperation = new GetAllEdges.Builder()
+                .view(new View.Builder()
+                        .edge("data", new ViewElementDefinition.Builder()
+                                .groupBy() // set the group by properties to 'none'
+                                .build())
+                        .build())
+                .build();
+
+        final Iterable<Edge> edgesSummarised = graph.execute(edgesSummarisedOperation, user);
+```
+
+The summarised edges are as follows:
+
+```
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>private, endDate=<java.util.Date>Tue Jan 05 00:00:00 GMT 2016, count=<java.lang.Long>10, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Tue Jan 05 00:00:00 GMT 2016, count=<java.lang.Long>5, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+
+```
+
+We now have 2 'data' edges, 1 to 2 and 1 to 3. These edges are summaries of all the 'data' edges from 1 to 2 or 1 to 3. You can see the count property has been aggregated.
+
+
+If we apply some pre aggregation filtering, we can return a time window summary of the edges. The new operation looks like:
+
+```java
+        final GetAllEdges edgesSummarisedInTimeWindowOperation = new GetAllEdges.Builder()
+                .view(new View.Builder()
+                        .edge("data", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                                .select("startDate")
+                                                .execute(new IsMoreThan(JAN_01_16, true))
+                                                .select("endDate")
+                                                .execute(new IsLessThan(JAN_02_16, true))
+                                                .build()
+                                )
+                                .groupBy() // set the group by properties to 'none'
+                                .build())
+                        .build())
+                .build();
+
+        final Iterable<Edge> edgesSummarisedInTimeWindow = graph.execute(edgesSummarisedInTimeWindowOperation, user);
+```
+
+The time window summaries are:
+
+```
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>private, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>5, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>2, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+
+```
+
+Again we have 2 edges, but this time the edges only contain data from within the time window of Jan 01 2016 to Jan 02 2016 (inclusive), demonstrating all edges within that window have been summarised together.
+
+Finally we can repeat the previous time window query, with a user who can only see public data (not private). In this case the summarised edges don't contain any private data.
+The public time window summaries are:
+
+```
+Edge{source=1, destination=2, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>4, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>2, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
+
+```
+
+
+
+

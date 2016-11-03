@@ -139,10 +139,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -448,10 +445,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -617,10 +611,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -633,10 +624,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -955,10 +943,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     },
@@ -971,10 +956,7 @@ As JSON:
             "orEqualTo" : false,
             "value" : 2
           },
-          "selection" : [ {
-            "key" : "count",
-            "isId" : false
-          } ]
+          "selection" : [ "count" ]
         } ]
       }
     }
@@ -1151,4 +1133,7 @@ Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
 Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 -----------------------------------------------
+
+
+
 
