@@ -73,6 +73,7 @@ In particular please ensure you have adhered to the following:
 * Make use of generic typing.
 * Make use of appropriate object oriented design patterns.
 * Use Loggers instead of System.out.print and throwable.printStackTrace.
+* Ensure that the toString(), equals() and hashCode() methods are implemented where appropriate.
 
 #### Javadoc
 Ensure your java code has sufficient javadocs explaining what the section of code does and the intended use of it. Javadocs should be used in addition to clean readable code, it is not an excuse to write lazy code.
