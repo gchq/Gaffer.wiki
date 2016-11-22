@@ -12,8 +12,6 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-*THIS USER GUIDE IS CURRENTLY BEING UPDATED*
-
 1. [Introduction](#introduction)
 2. [Use cases](#use-cases)
 3. [Accumulo Set Up](#accumulo-set-up)
@@ -43,7 +41,7 @@ Gaffer contains a store implemented using Apache Accumulo. This offers the follo
 Use cases
 -----------------------------------------------
 
-Gaffer's `AccumuloStore` is particularly well-suited to graphs where the properties on vertices and edges are formed by aggregating interactions over time windows. For example, suppose that we want to produce daily summaries of the interactions between vertices, e.g. on January 1st 2016, 25 interactions between A and B were observed, on January 2nd, 10 interactions between A and B were observed. Gaffer allows this data to be continually updated (e.g. if a new interaction between A and B is observed on January 2nd then an edge for January 2nd between A and B with a count of 1 can be inserted and this will automatically be merged with the existing edge and the count updated). This ability to update the properties without having to perform a query, then an update then a put, is important for scaling to large volumes.
+Gaffer's `AccumuloStore` is particularly well-suited to graphs where the properties on vertices and edges are formed by aggregating interactions over time windows. For example, suppose that we want to produce daily summaries of the interactions between vertices, e.g. on January 1st 2016, 25 interactions between A and B were observed, on January 2nd, 10 interactions between A and B were observed. Gaffer allows this data to be continually updated (e.g. if a new interaction between A and B is observed on January 2nd then an edge for January 2nd between A and B with a count of 1 can be inserted and this will automatically be merged with the existing edge and the count updated). This ability to update the properties without having to perform a query, then an update, then a put, is important for scaling to large volumes.
 
 Accumulo set up
 -----------------------------------------------
@@ -52,11 +50,11 @@ Gaffer has been extensively tested with Accumulo version 1.7.2. It should work w
 
 For the purposes of unit testing and very small-scale ephemeral examples, Gaffer offers a [MockAccumuloStore](accumulo-store/src/main/java/gaffer/accumulostore/MockAccumuloStore.java). This uses Accumulo's `MockInstance` to create an in-memory Accumulo store that runs within the same JVM as the client code. All data in this store will disappear when the JVM is shut down.
 
-Gaffer can also be used with a `MiniAccumuloCluster`. This is an Accumulo cluster that runs in one JVM. To set up a `MiniAccumuloCluster` with Gaffer support, see the project in the Gaffer tools repository.
+Gaffer can also be used with a `MiniAccumuloCluster`. This is an Accumulo cluster that runs in one JVM. To set up a `MiniAccumuloCluster` with Gaffer support, see the [mini-accumulo-cluster](https://github.com/gchq/gaffer-tools/tree/master/mini-accumulo-cluster) project in the Gaffer tools repository.
 
-All real applications and tests of Gaffer's `AccumuloStore` will use an Accumulo cluster running on a real Hadoop cluster consisting of multiple servers. Instructions on setting up an Accumulo cluster can be found in [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual).
+All real applications of Gaffer's `AccumuloStore` will use an Accumulo cluster running on a real Hadoop cluster consisting of multiple servers. Instructions on setting up an Accumulo cluster can be found in [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual).
 
-To use Gaffer's Accumulo store, it is necessary to add several jar files to the class path of all of Accumulo's tablet servers. These jar files contain Gaffer code that runs inside Accumulo's tablet servers to provide functionality such as aggregation and querying at ingest and query time. To create these jars you will need git and maven installed. First clone Gaffer using:
+To use Gaffer's Accumulo store, it is necessary to add several jar files to the class path of all of Accumulo's tablet servers. These jar files contain Gaffer code that runs inside Accumulo's tablet servers to provide functionality such as aggregation and filtering at ingest and query time. To create these jars you will need git and maven installed. First clone Gaffer using:
 
 ```sh
 git clone https://github.com/gchq/Gaffer
@@ -71,16 +69,17 @@ mvn -Pquick clean package
 This will compile Gaffer into jar files. It is recommended that the following jar files are installed on Accumulo's tablet servers:
 
 ```sh
-accumulo-store/target/accumulo-store-iterators-[GAFFER-VERSION].jar
-gaffer-core/common-util/target/common-util-[GAFFER-VERSION].jar
+store-implementation/accumulo-store/target/accumulo-store-[GAFFER-VERSION]-iterators.jar
+core/common-util/target/common-util-[GAFFER-VERSION].jar
 
 # Optional
-function-library/target/function-library-[GAFFER-VERSION]-functions.jar
-serialisation-library/target/serialisation-library-[GAFFER-VERSION]-serialisers.jar
+library/function-library/target/function-library-[GAFFER-VERSION]-functions.jar
+library/serialisation-library/target/serialisation-library-0.4.7-SNAPSHOT-serialisers.jar
 ```
-In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed along side these jars.
 
 These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Alternatively, these files can be put into the `lib` directory and Accumulo can be restarted.
+
+In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed.
 
 At this stage you have installed Gaffer into your Accumulo cluster. It is now ready for loading data.
 
@@ -134,7 +133,7 @@ There are two ways of inserting data into a Gaffer `AccumuloStore`: continuous l
 
 **Setting appropriate split points**
 
-The `SampleDataForSplitPoints` operation can be used to produce a file of split points that can then be used to set the split points on the table. It runs a MapReduce job that samples a percentage of the data, which is set to a single reducer. That reducer simply writes the sorted data to file. This file is then read and sampled to produce split points that split the data into approximately equal-sized partitions.
+The `SampleDataForSplitPoints` operation can be used to produce a file of split points that can then be used to set the split points on the table. It runs a MapReduce job that samples a percentage of the data, which is sent to a single reducer. That reducer simply writes the sorted data to file. This file is then read and sampled to produce split points that split the data into approximately equally sized partitions.
 
 To run this operation, use:
 
@@ -180,14 +179,16 @@ AddElements addElements = new AddElements.Builder()
 graph.execute(addElements, new User());
 ```
 
+Note that here `elements` could be a never-ending stream of `Element`s and the above command will continuously ingest the data until it is cancelled or the stream stops.
+
 **Bulk import**
 
 To ingest data via bulk import, a MapReduce job is used to convert your data into files of Accumulo key-value pairs that are pre-sorted to match the distribution of data in Accumulo. Once these files are created, Accumulo moves them from their current location in HDFS to the correct directory within Accumulo's data directory. The data in them is then available for query immediately.
 
-Gaffer provides code to make this as simple as possible. The `addElementsFromHdfs` operation is used to bulk import data.
+Gaffer provides code to make this as simple as possible. The `AddElementsFromHdfs` operation is used to bulk import data.
 
 
-Create the `addElementsFromHdfs`operation using:
+Create the `AddElementsFromHdfs`operation using:
 
 ```java
 AddElementsFromHdfs addElementsFromHdfs = new AddElementsFromHdfs.Builder()
@@ -215,7 +216,10 @@ graph.execute(addElementsFromHdfs, new User());
 
 However, note that the Java jar file that contains this code must be executed using the `hadoop` command to ensure that the Hadoop configuration is available.
 
-TODO - note the options that allow the number of reducers to be set to a minimum or a maximum.
+By default the number of reducers used in the MapReduce job that converts data into the correct form is the same as the number of tablets. There are at least two scenarios where this is not ideal. First, if a large amount of data is being added into a table with a small number of tablets, then the number of reducers will be too small (i.e. each reducer will have a very large amount of work to do). Second, if a small amount of data is being added into a table with a large number of tablets, then the number of reducers will be too great, and there will be a large amount of unnecessary task creation. There are two options on the `AddElementsFromHdfs` operation that can be used to set the minimum and maximum number of reducers that are used in the MapReduce job:
+
+- `AccumuloStoreConstants.OPERATION_BULK_IMPORT_MIN_REDUCERS` specifies the minimum number of reducers to use.
+- `AccumuloStoreConstants.OPERATION_BULK_IMPORT_MAX_REDUCERS` specifies the maximum number of reducers to use.
 
 Queries
 -----------------------------------------------
@@ -225,11 +229,11 @@ The Accumulo store supports all the standard queries. See [Getting Started](Gett
 Visibility
 -----------------------------------------------
 
-Gaffer can take advantage of Accumulo's built-in fine-grained security to ensure that users only see data that they have authorisation to. This is done by specifying a "visibilityProperty" in the schema. This is a string that tells Accumulo which key in the `Properties` on each `Element` should be used for the visibility. The value of this property will be placed in the column visibility in each Accumulo key. This means that a user has to have authorisations corresponding to that visibility in order to see the data.
+Gaffer can take advantage of Accumulo's built-in fine-grained security to ensure that users only see data that they have authorisation to. This is done by specifying a "visibilityProperty" in the schema. This is a string that tells Accumulo which key in the `Properties` on each `Element` should be used for the visibility. The value of this property will be placed in the column visibility in each Accumulo key. This means that a user must have authorisations corresponding to that visibility in order to see the data.
 
-If no "visibilityProperty" is specified then the column visibility is empty which means that everyone can see it.
+If no "visibilityProperty" is specified then the column visibility is empty which means that anyone who has read access to the table can view it.
 
-TODO - mention query-time aggregation over visibility.
+See [the aggregation example](Getting-Started#example-8---aggregation) in the [Getting Started](Getting-Started) guide for an example of how properties can be aggregated over different visibilities at query time.
 
 Timestamp
 -----------------------------------------------
@@ -270,9 +274,9 @@ In Gaffer's `AccumuloStore` a key-package contains all the logic for:
 - Creating the iterator settings necessary to perform the persistent aggregation that happens at compaction time, and the filtering and aggregation that happens during queries;
 - Creating the `KeyFunctor` used to configure the Bloom filters in Accumulo.
 
-A key-package is an implementation of the `AccumuloKeyPackage` interface. Gaffer provides two implementations: `ByteEntityKeyPackage` and `ClassicKeyPackage`. These names are essentially meaningless. The "classic" in `ClassicKeyPackage` refers to the fact that it is almost exactly the same as the implementation in the first version of Gaffer (known as "Gaffer1").
+A key-package is an implementation of the `AccumuloKeyPackage` interface. Gaffer provides two implementations: `ByteEntityKeyPackage` and `ClassicKeyPackage`. These names are essentially meaningless. The "classic" in `ClassicKeyPackage` refers to the fact that it is similar to the implementation in the first version of Gaffer (known as "Gaffer1").
 
-Both key-packages should provide good performance for most use-cases. There will be slight differences in performance between the two for different queries. The `ByteEntityKeyPackage` will be slightly faster if the query specifies that only out-going or in-coming edges are required. The `ClassicKeyPackage` will be faster when querying for all edges involving a pair of vertices.
+Both key-packages should provide good performance for most use-cases. There will be slight differences in performance between the two for different types of query. The `ByteEntityKeyPackage` will be slightly faster if the query specifies that only out-going or in-coming edges are required. The `ClassicKeyPackage` will be faster when querying for all edges involving a pair of vertices. See the [Key-packages](Implementation-details#Key-packages) part of the [Implementation details](Implementation-details) section of this guide for more information about these key-packages.
 
 Advanced properties
 -----------------------------------------------
@@ -280,7 +284,7 @@ Advanced properties
 The following properties can also be specified in the properties file. If they are not specified, then sensible defaults are used.
 
 - `gaffer.store.accumulo.keypackage.class`: The full name of the class to be used as the key-package. By default `ByteEntityKeyPackage` will be used.
-- `accumulo.batchScannerThreads`: The number of threads to use when `BatchScanner`s are created to query Accumulo. The default of this is 10.
+- `accumulo.batchScannerThreads`: The number of threads to use when `BatchScanner`s are created to query Accumulo. The default value is 10.
 - `accumulo.entriesForBatchScanner`: The maximum number of ranges that should be given to an Accumulo `BatchScanner` at any one time. The default value is  50000.
 - `accumulo.clientSideBloomFilterSize`: The size in bits of the Bloom filter used in the client during operations such as `GetElementsBetweenSets`. The default value is 838860800, i.e. 100MB.
 - `accumulo.falsePositiveRate`: The desired rate of false positives for Bloom filters that are passed to an iterator in operations such as `GetElementsBetweenSets`. The default value is 0.0002.
@@ -297,9 +301,9 @@ Trouble shooting
 
 **Data hasn't appeared after I performed a bulk import**
 
-Accumulo's UI often shows that there are 0 entries in a table after a bulk import. This is generally because Accumulo does not know how many entries have been added until it has performed a major compaction. Open the Accumulo shell, change to the table you specified in your Accumulo properties file, and type `compact`. You should see compactions starting for that table in Accumulo's UI, and the number of entries should then start to increase.
+Accumulo's UI often shows that there are zero entries in a table after a bulk import. This is generally because Accumulo does not know how many entries have been added until it has performed a major compaction. Open the Accumulo shell, change to the table you specified in your Accumulo properties file, and type `compact`. You should see compactions starting for that table in Accumulo's UI, and the number of entries should then start to increase.
 
-If this not solved the problem, look at the logs of your bulk import MapReduce job and check that the number of entries output by both the Mapper and the Reducer was positive.
+If this has not solved the problem, look at the logs of your bulk import MapReduce job and check that the number of entries output by both the Mapper and the Reducer was positive.
 
 Next check that the elements you generate pass your validation checks.
 
@@ -314,23 +318,34 @@ Implementation details
 
 This section contains brief details on the implementation of the `AccumuloStore`. The core of the functionality is implemented in the key-packages, the iterators and the retrievers. Each of these is described in some detail below. It is assumed that the reader has some familiarity with the design of Accumulo (see [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual)). The important features for Gaffer are:
 
-- Accumulo stores data in key-value pairs, where a key has multiple parts, namely a row ID, a column family, a column qualifier, a column visibility, and a timestamp. Each of these is simply a byte array, with the exception of the timestamp which is a long. The value is simply a byte array.
+- Accumulo stores data in key-value pairs. A key has multiple parts, namely a row ID, a column family, a column qualifier, a column visibility, and a timestamp. Each of these is simply a byte array, with the exception of the timestamp which is a long. A value is simply a byte array.
 - Data in Accumulo is stored ordered by key. Keys are stored sorted by increasing row ID, then column family, then column qualifier, then column visibility, then by decreasing timestamp.
-- Accumulo allows locality groups to be set which group together column families. This means that scans that only need to read certain groups can skip groups they do not need to read.
+- Accumulo allows locality groups to be set which group together column families. This means that scans that only need to read certain column families can skip families they do not need to read.
 - Accumulo allows data to be tagged with a visibility which restricts which users can view it.
-- Accumulo allows the user to configure iterators that run either at scan time, or compaction time. Gaffer adds iterators to scans to filter data. It uses compaction time iterators to persistently aggregate the properties of elements together.
+- Accumulo allows the user to configure iterators that run at scan time, at compaction time or both. Gaffer adds iterators to scans to filter data. It uses compaction time iterators to persistently aggregate the properties of elements together, and to continually validate data.
+- Accumulo provides an `InputFormat` that allows data to be retrieved via MapReduce jobs.
 
 **Key-packages**
 
-Both key-packages convert each `Entity` into a single Accumulo key-value and each `Edge` into two key-values. The row ID (also known as the row-key) of the key-value formed from the `Entity` is the vertex serialised to a byte array. This allows the `Entity`s associated to a vertex to be quickly retrieved. It is necessary to store each `Edge` as two key-values so that it can found from both the source vertex and the destination vertex: one key-value has a row ID consisting of the source vertex serialised to a byte array, followed by a delimiter, followed by the destination vertex serialised to a byte array; the other key-value has the opposite, with the destination vertex followed by the source vertex. A flag is also stored to indicate which of these two versions the key is so that the original `Edge` can be recreated.
+As noted in the [Key-packages](Key-packages) section above, key-packages are responsible for converting `Element`s to and from key-value pairs, for creating ranges of keys containing all data relevant to a particular query, and for configuring the iterators. Gaffer provides two key-packages: `ByteEntityKeyPackage` and `ClassicKeyPackage`. Advanced users are able to create their own key-packages if they wish --- see [Options for future key-packages](Options for future key-packages) for some ideas.
+
+Before these key-packages are described, we review the main design goals:
+
+- To be able to retrieve all `Edge`s for a vertex by seeking to a single point in the table and scanning forwards.
+- To be able to retrieve all `Entity`s for a vertex by seeking to a single point in the table, and reading only relevant key-value pairs, i.e. not reading any of the `Edge`s associated to the vertex.
+- A vertex should be uniquely identified by its serialised value. It should not be necessary to consult an external source to find the value that identifies a vertex. In particular unlike most graph databases we do not use longs to identify vertices.
+- To ensure that there are no "fat" rows, i.e. that there are not very large numbers of key-value pairs with the same row-key.
+- To allow efficient aggregation of properties.
+
+Both key-packages convert an `Entity` into a single Accumulo key-value pair and an `Edge` into two key-value pairs. The row ID (also known as the row-key) of the key-value formed from the `Entity` is the vertex serialised to a byte array, followed by a flag to indicate that this is an `Entity`. This allows the `Entity`s associated to a vertex to be quickly retrieved. It is necessary to store each `Edge` as two key-values so that it can found from both the source vertex and the destination vertex: one key-value has a row ID consisting of the source vertex serialised to a byte array, followed by a delimiter, followed by the destination vertex serialised to a byte array; the other key-value has the opposite, with the destination vertex followed by the source vertex. A flag is also stored to indicate which of these two versions the key is so that the original `Edge` can be recreated.
 
 An important feature of the row IDs created by both key-packages is that it is possible to create ranges of keys that either only contain the `Entity`s or only contain the `Edge`s or contain both. This means that if, for example, a user states that they only want to retrieve the `Entity`s for a particular vertex then only relevant key-value pairs need to be read. In the case of a high-degree vertex, this means that queries for just the `Entity`s will still be very quick.
 
-The two key-packages differ in subtle details of how the row ID is created.
+The two key-packages differ in subtle details of how the row ID is created. In the following descriptions the notation `(serialised_vertex)` refers to the vertex serialised to a byte array with any occurrences of the zero byte removed. This is necessary so that the zero byte delimiter can be used to separate different parts of the row-key. The zero bytes are removed in such a way that the original byte array can be recreated, and so that ordering is preserved.
 
 ***`ClassicKeyPackage` details***
 
-The Classic key-package constructs the following Accumulo key-value pair for an `Entity`:
+The `ClassicKeyPackage` constructs the following Accumulo key-value pair for an `Entity`:
 
 <table>
 <tr>
@@ -381,7 +396,9 @@ The following Accumulo key-value pairs are created for an `Edge`:
 </tr>
 </table>
 
-If the `Edge` is undirected then x and y are both 1 for both key-values. If the `Edge` is directed then x is 2 and y is 3.
+If the `Edge` is undirected then `x` and `y` are both 1 for both key-values. If the `Edge` is directed then `x` is 2 and `y` is 3.
+
+This is very similar to the design of the key-value pairs in version 1 of Gaffer, with the exception that version 1 did not store a delimiter or flag at the end of the row-key for an `Entity`. This necessitated a scan of the row-key counting the number of delimiters to determine whether it was an `Entity` or `Edge`. If it is an `Entity` the vertex could be created directly from the row-key. For the `ClassicKeyPackage`, this scan is not needed but an array copy of the row-key minus the delimiter and flag is needed. In practice, the difference in performance between the two is likely to be negligible.
 
 ***`ByteEntityKeyPackage` details***
 
@@ -437,19 +454,62 @@ The following Accumulo key-value pairs are created for an `Edge`:
 </tr>
 </table>
 
-If the `Edge` is undirected then both x and y are 4. If the `Edge` is directed then x is 2 and y is 3.
+If the `Edge` is undirected then both `x` and `y` are 4. If the `Edge` is directed then `x` is 2 and `y` is 3.
 
 The flag is repeated twice to allow filters that need to know whether the key corresponds to a `Entity` or an `Edge` to avoid having to fully deserialise the row ID. For a query such as find all out-going edges from this vertex, the flag that is directly after the source vertex can be used to restrict the range of row IDs queried for.
 
 Note that in a range query filtering to restrict the results to say only out-going edges happens in an iterator.
 
+***Options for future key-packages***
+
+Numerous variations on the above key-packages could be implemented. These would generally improve the performance for some types of query, at the expense of decreasing the performance for other types of query. Some examples are:
+
+- The row-keys could be sharded. The current design is optimised for retrieving all `Edge`s for a given vertex, when there are relatively few such `Edge`s. If there are a million edges for a vertex then all of these have to be read by a small number of tablet servers (typically one, unless the range spans multiple tablets). This limits the query performance. An alternative approach is to introduce a shard key at the start of the row-key to cause different edges for the same vertex to be spread uniformly across the table. This would increase the parallelism for queries which would lead to better performance when large numbers of edges need to be retrieved for a vertex. The trade-off is that all queries would need to query all shards which would reduce the performance when a vertex has only a small number of edges.
+- If there are a very large number of `Edge`s with the same source, destination and group-by properties then this could cause unbalanced tablets. A sharding scheme similar to the above would deal with this.
+- Remove the flag at the end of the row-key that indicates whether it corresponds to an `Entity` or an `Edge`. This is used to quickly determine whether it is an `Entity` or an `Edge`. This is actually superfluous information as the group is stored in the column family and that indicates whether the key-value is an `Entity` or an `Edge`. Storing the flag there creates the need for an array copy when an `Entity` is created from the key-value. Instead of storing the group string in the column family, two bytes could be stored. The first would indicate whether this is an `Entity` or an `Edge`, and if an `Edge` whether it needs reversing or not; the second would indicate what group it is.
+- Store each group in a separate table. This should slightly improve the performance of queries that only require a subset of the groups, especially if the query scans lots of data (as Accumulo's locality groups are set in the above key-packages the performance improvement will probably be minor). It would worsen the query performance when multiple groups are being retrieved.
+- If the vertices serialise to a fixed length, or if a maximum length is known, then the row-keys could be of fixed length. This would eliminate the need for the use of delimiters which forces the escaping of the zero byte inside the serialised value. This would potentially provide a small increase in ingest and query speed.
+
 **Iterators**
 
-TODO
+Gaffer makes substantial use of Accumulo's iterator functionality to perform permanent aggregation and validation of data at compaction time, and filtering and aggregation at query time. See the [Iterators](http://accumulo.apache.org/1.8/accumulo_user_manual.html#_iterators) section of Accumulo's User Guide for more information on iterators.
 
-**Retrievers**
+The following subsections describes the iterators that are used in Gaffer. They are listed in decreasing order of priority, i.e. the first iterator runs first. The text in brackets after the name of the iterator gives the scopes that the iterator is applied in. Some iterators that are only used for very specific operations are not listed here.
 
-TODO
+***`AggregatorIterator` (compaction, scan)***
+
+This iterator aggregates together all properties that are not group-by properties for `Element`s that are otherwise identical. As the non-group-by properties are stored in the `Value` this means that all `Value`s for identical keys are merged together.
+
+***`ValidatorFilter` (compaction, scan)***
+
+The `ValidatorFilter` iterator validates every `Element` using the validation logic defined in the schema. When this is run during a compaction it causes invalid data to be deleted. This is typically used to delete data that is older than a certain date.
+
+***`ClassicEdgeDirectedUndirectedFilterIterator` (scan)***
+
+NB. This is only used in the `ClassicKeyPackage`.
+
+This is used to filter out edges that are not required because the user has specified filters relating to edge direction (outgoing or incoming) and edge "directedness" (directed or undirected) in their query. Note that it is possible to ask for various combinations of these, e.g.:
+
+- Directed edges only: if the seed is A then directed edges A->B and B->A would be returned, but an undirected edge A-B wouldn't be.
+- Directed outgoing edges only: if the seed is A then a directed edge A->B would be returned, but a directed edge B->A wouldn't be, nor would an undirected edge A-B.
+- Directed incoming edges only: if the seed is A then a directed edge B->A would be returned, but a directed edge A->B wouldn't be, nor would an undirected edge A-B.
+- Undirected edges only: if the seed is A then an undirected edge A-B would be returned, but directed edges A->B and B->A wouldn't be.
+- Undirected outgoing edges only: if the seed is A then an undirected edge A-B would be returned, but directed edges A->B and B->A wouldn't be.
+- Undirected incoming edges only: if the seed is A then an undirected edge A-B would be returned, but directed edges A->B and B->A wouldn't be.
+
+In the latter two examples, note that an undirected edge A-B is defined to be both outgoing from, and incoming to, both A and B.
+
+***`ElementPreAggregationFilter` (scan)***
+
+This iterator filters out `Element`s that are not valid according to the `View`. This filtering happens before the aggregation.
+
+***`CoreKeyGroupByAggregatorIterator` (scan)***
+
+This iterator aggregates together all properties according to the group-by in the view.
+
+***`ElementPostAggregationFilter` (scan)***
+
+This iterator filters out `Element`s that are not valid according to the `View`. This filtering happens after the aggregation.
 
 **Locality groups**
 
