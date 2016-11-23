@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/gchq/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
@@ -56,12 +56,12 @@ Then from inside the Gaffer folder run the maven 'quick' build. There are quite 
 mvn clean install -Pquick
 ```
 
-We've written some [Examples](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
+We've written some [Examples](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic) to show you how to get started.
 
 
 ### Example 1 - Load some data and run a simple query
 
-The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
+The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
 We'll walk through it in some detail.
 
@@ -152,10 +152,10 @@ The next thing we do is create a Gaffer [Graph](http://gchq.github.io/Gaffer/gaf
 
 To do this we reference 4 files:
 
-- [dataSchema.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataSchema.json)
-- [dataTypes.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/dataTypes.json)
-- [storeTypes.json](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/schema/storeTypes.json)
-- [mockaccumulostore.properties](https://github.com/gchq/Gaffer/blob/master/example/src/main/resources/example/gettingstarted/1/mockaccumulostore.properties)
+- [dataSchema.json](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/resources/example/gettingstarted/1/schema/dataSchema.json)
+- [dataTypes.json](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/resources/example/gettingstarted/1/schema/dataTypes.json)
+- [storeTypes.json](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/resources/example/gettingstarted/1/schema/storeTypes.json)
+- [mockaccumulostore.properties](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/resources/example/gettingstarted/1/mockaccumulostore.properties)
 
 You'll notice that the `DataSchema`, `DataTypes` and `StoreTypes` are added to the Graph using the same method, `addSchema`. They can all be combined into a single file or broken into multiple parts, each added to the Graph using the `addSchema` method. However in these examples we'll keep the logical separation into `DataSchema`, `DataTypes` and `StoreTypes` because this helps to illustrate the different roles that the schemas fulfil.
 
@@ -249,7 +249,7 @@ The next file used to instantiate our Graph is StoreTypes. For this example it i
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 It describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
 
-In our StoreTypes file we supply an [AggregateFunction](https://github.com/gchq/Gaffer/blob/master/gaffer-core/function/src/main/java/gaffer/function/AggregateFunction.java) for the count.int type. Gaffer allows Edges of the same Group to be aggregated at query time.
+In our StoreTypes file we supply an [AggregateFunction](https://github.com/gchq/Gaffer/blob/master/core/function/src/main/java/gaffer/function/AggregateFunction.java) for the count.int type. Gaffer allows Edges of the same Group to be aggregated at query time.
 
 If you run this example you'll see that the last thing that's printed to the console is:
 
@@ -341,7 +341,7 @@ Edge{source=1, destination=4, directed=false, group='data', properties={count=<j
 
 ### Example 2 - Querying for specific Groups
 
-The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
+The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
 This time we'll see at what happens when we have more than one Group.
 
@@ -485,7 +485,7 @@ We'll explore the [View](http://gchq.github.io/Gaffer/gaffer/data/elementdefinit
 
 ### Example 3 - Filtering
 
-The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
+The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
 In this example we’ll query for some Edges and filter the results based on the aggregated value of a property.
 
@@ -586,7 +586,7 @@ Edge{source=1, destination=2, directed=false, group='data', properties={count=<j
 
 ### Example 4 - Transforms
 
-The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
+The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
 In this example we’ll look at how to query for a some Edges and then add a new property to the Edges in the result set.
 
@@ -646,7 +646,7 @@ To do this we create an [ElementTransformer](http://gchq.github.io/Gaffer/gaffer
                 .build();
 ```
 
-This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
+This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
 
 We add the new `”mean”` property to the result Edge set using a `View` and then execute the operation.
 
@@ -680,7 +680,7 @@ Comparing with the previous query we’ve now got a new `”mean”` property on
 
 ### Example 5 - Visibilities
 
-The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
+The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
 In this example we'll add a visibility to our Edges so that we can control access to them.
 
@@ -819,7 +819,7 @@ and we've defined a new `"visibility.string"` type in our DataTypes, which is a 
 }
 ```
 
-We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
+We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
 ```json
 {
   "types": {
@@ -897,7 +897,7 @@ Notice that the Edges have been aggregated. The `public` and `private` edges hav
 
 ### Example 6 - Operation Chains
 
-The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
+The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
 In the previous examples we have had several steps to get data into Gaffer.
 In this example we will show you a way of using an operation chain to both generate the elements from the data file and add them directly to the graph.
@@ -1024,7 +1024,7 @@ For more examples of different types of operations see [Operation Examples](http
 
 ### Example 7 - Subgraphs
 
-The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
+The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
 This example extends the previous operation chain example and demonstrates how a subgraph could be create using a single operation chain.
 
@@ -1084,7 +1084,7 @@ Edge{source=1, destination=3, directed=true, group='data', properties={count=<ja
 
 ### Example 8 - Aggregation
 
-The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
+The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
 
 This example demonstrates the aggregation functionality in Gaffer. Aggregation is applied at ingest and query time.
 
@@ -1325,7 +1325,3 @@ Edge{source=1, destination=2, directed=true, group='data', properties={visibilit
 Edge{source=1, destination=3, directed=true, group='data', properties={visibility=<java.lang.String>public, endDate=<java.util.Date>Sat Jan 02 00:00:00 GMT 2016, count=<java.lang.Long>2, startDate=<java.util.Date>Fri Jan 01 00:00:00 GMT 2016}} 
 
 ```
-
-
-
-

@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AddElements](#addelements-example)
@@ -145,12 +145,12 @@ As JSON:
 {
   "operations" : [ {
     "class" : "gaffer.operation.impl.get.GetAllElements",
+    "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
     "includeIncomingOutGoing" : "OUTGOING",
     "seedMatching" : "EQUAL",
-    "populateProperties" : true,
-    "deduplicate" : false
+    "populateProperties" : true
   }, {
     "class" : "gaffer.operation.impl.CountGroups"
   } ]
@@ -192,12 +192,12 @@ As JSON:
 {
   "operations" : [ {
     "class" : "gaffer.operation.impl.get.GetAllElements",
+    "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
     "includeIncomingOutGoing" : "OUTGOING",
     "seedMatching" : "EQUAL",
-    "populateProperties" : true,
-    "deduplicate" : false
+    "populateProperties" : true
   }, {
     "class" : "gaffer.operation.impl.CountGroups",
     "limit" : 5
@@ -246,12 +246,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 1,
@@ -309,12 +309,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : true,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : true,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 1,
@@ -375,12 +375,12 @@ As JSON:
 {
   "operations" : [ {
     "class" : "gaffer.operation.impl.get.GetRelatedEdges",
+    "deduplicate" : false,
     "includeEntities" : false,
     "includeEdges" : "ALL",
     "includeIncomingOutGoing" : "BOTH",
     "seedMatching" : "RELATED",
     "populateProperties" : true,
-    "deduplicate" : false,
     "seeds" : [ {
       "class" : "gaffer.operation.data.EntitySeed",
       "vertex" : 1,
@@ -391,7 +391,8 @@ As JSON:
       "class" : "gaffer.operation.data.EntitySeed"
     } ]
   }, {
-    "class" : "gaffer.operation.impl.Deduplicate"
+    "class" : "gaffer.operation.impl.Deduplicate",
+    "deduplicate" : false
   } ]
 }
 ```
@@ -708,12 +709,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -764,12 +765,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -861,12 +862,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -918,12 +919,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -993,12 +994,12 @@ As JSON:
     },
     "entities" : { }
   },
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -1046,12 +1047,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -1144,12 +1145,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -1199,12 +1200,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -1273,12 +1274,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false
+  "populateProperties" : true
 }
 ```
 
@@ -1329,12 +1330,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -1415,12 +1416,12 @@ As JSON:
     },
     "entities" : { }
   },
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -1483,12 +1484,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -1585,12 +1586,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -1651,12 +1652,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 1,
@@ -1733,12 +1734,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 1,
@@ -1796,12 +1797,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -1852,12 +1853,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -1931,12 +1932,12 @@ As JSON:
     },
     "entities" : { }
   },
+  "deduplicate" : false,
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -1990,12 +1991,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EntitySeed",
     "vertex" : 2,
@@ -2046,12 +2047,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -2144,12 +2145,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -2206,12 +2207,12 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -2285,12 +2286,12 @@ As JSON:
       }
     }
   },
+  "deduplicate" : false,
   "includeEntities" : true,
   "includeEdges" : "NONE",
   "includeIncomingOutGoing" : "BOTH",
   "seedMatching" : "RELATED",
   "populateProperties" : true,
-  "deduplicate" : false,
   "seeds" : [ {
     "class" : "gaffer.operation.data.EdgeSeed",
     "source" : 1,
@@ -2346,13 +2347,13 @@ As JSON:
 
 ```json
 {
+  "deduplicate" : false,
+  "resultLimit" : 3,
   "includeEntities" : true,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "OUTGOING",
   "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "deduplicate" : false,
-  "resultLimit" : 3
+  "populateProperties" : true
 }
 ```
 
@@ -2401,19 +2402,14 @@ As JSON:
 {
   "operations" : [ {
     "class" : "gaffer.operation.impl.get.GetAllElements",
+    "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
     "includeIncomingOutGoing" : "OUTGOING",
     "seedMatching" : "EQUAL",
-    "populateProperties" : true,
-    "deduplicate" : false
+    "populateProperties" : true
   }, {
     "class" : "gaffer.operation.impl.Limit",
-    "includeEntities" : true,
-    "includeEdges" : "ALL",
-    "includeIncomingOutGoing" : "BOTH",
-    "seedMatching" : "RELATED",
-    "populateProperties" : true,
     "deduplicate" : false,
     "resultLimit" : 3
   } ]
@@ -2428,7 +2424,5 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
-
-
 
 
