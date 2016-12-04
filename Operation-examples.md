@@ -81,7 +81,7 @@ As JSON:
     },
     "group" : "entity",
     "vertex" : 6,
-    "class" : "gaffer.data.element.Entity"
+    "class" : "uk.gov.gchq.gaffer.data.element.Entity"
   }, {
     "properties" : {
       "count" : 1
@@ -90,7 +90,7 @@ As JSON:
     "source" : 5,
     "destination" : 6,
     "directed" : true,
-    "class" : "gaffer.data.element.Edge"
+    "class" : "uk.gov.gchq.gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -98,7 +98,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.add.AddElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.add.AddElements"
 ```
 
 Updated graph:
@@ -144,7 +144,7 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
@@ -152,7 +152,7 @@ As JSON:
     "seedMatching" : "EQUAL",
     "populateProperties" : true
   }, {
-    "class" : "gaffer.operation.impl.CountGroups"
+    "class" : "uk.gov.gchq.gaffer.operation.impl.CountGroups"
   } ]
 }
 ```
@@ -191,7 +191,7 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
@@ -199,7 +199,7 @@ As JSON:
     "seedMatching" : "EQUAL",
     "populateProperties" : true
   }, {
-    "class" : "gaffer.operation.impl.CountGroups",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.CountGroups",
     "limit" : 5
   } ]
 }
@@ -253,13 +253,13 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -267,7 +267,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -316,13 +316,13 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -330,7 +330,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -374,7 +374,7 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetRelatedEdges",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges",
     "deduplicate" : false,
     "includeEntities" : false,
     "includeEdges" : "ALL",
@@ -382,16 +382,16 @@ As JSON:
     "seedMatching" : "RELATED",
     "populateProperties" : true,
     "seeds" : [ {
-      "class" : "gaffer.operation.data.EntitySeed",
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
       "vertex" : 1,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }, {
-      "class" : "gaffer.operation.data.EntitySeed",
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
       "vertex" : 2,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     } ]
   }, {
-    "class" : "gaffer.operation.impl.Deduplicate",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.Deduplicate",
     "deduplicate" : false
   } ]
 }
@@ -442,7 +442,7 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.generator.DataGenerator",
+    "class" : "uk.gov.gchq.gaffer.example.operation.generator.DataGenerator",
     "skipInvalid" : false
   },
   "objects" : [ "1,1", "1,2,1" ]
@@ -452,7 +452,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.generate.GenerateElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements"
 ```
 
 Results:
@@ -492,15 +492,15 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.GenerateElementsExample$DomainObjectGenerator",
+    "class" : "uk.gov.gchq.gaffer.example.operation.GenerateElementsExample$DomainObjectGenerator",
     "skipInvalid" : false
   },
   "objects" : [ {
-    "class" : "gaffer.example.operation.GenerateElementsExample$DomainObject1",
+    "class" : "uk.gov.gchq.gaffer.example.operation.GenerateElementsExample$DomainObject1",
     "a" : 1,
     "c" : 1
   }, {
-    "class" : "gaffer.example.operation.GenerateElementsExample$DomainObject2",
+    "class" : "uk.gov.gchq.gaffer.example.operation.GenerateElementsExample$DomainObject2",
     "a" : 1,
     "b" : 2,
     "c" : 1
@@ -511,7 +511,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.generate.GenerateElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements"
 ```
 
 Results:
@@ -566,7 +566,7 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.generator.DataGenerator",
+    "class" : "uk.gov.gchq.gaffer.example.operation.generator.DataGenerator",
     "skipInvalid" : false
   },
   "elements" : [ {
@@ -575,7 +575,7 @@ As JSON:
     },
     "group" : "entity",
     "vertex" : 6,
-    "class" : "gaffer.data.element.Entity"
+    "class" : "uk.gov.gchq.gaffer.data.element.Entity"
   }, {
     "properties" : {
       "count" : 1
@@ -584,7 +584,7 @@ As JSON:
     "source" : 5,
     "destination" : 6,
     "directed" : true,
-    "class" : "gaffer.data.element.Edge"
+    "class" : "uk.gov.gchq.gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -592,7 +592,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.generate.GenerateObjects"
+"class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects"
 ```
 
 Results:
@@ -640,7 +640,7 @@ As JSON:
 ```json
 {
   "elementGenerator" : {
-    "class" : "gaffer.example.operation.GenerateObjectsExample$DomainObjectGenerator",
+    "class" : "uk.gov.gchq.gaffer.example.operation.GenerateObjectsExample$DomainObjectGenerator",
     "skipInvalid" : false
   },
   "elements" : [ {
@@ -649,7 +649,7 @@ As JSON:
     },
     "group" : "entity",
     "vertex" : 6,
-    "class" : "gaffer.data.element.Entity"
+    "class" : "uk.gov.gchq.gaffer.data.element.Entity"
   }, {
     "properties" : {
       "count" : 1
@@ -658,7 +658,7 @@ As JSON:
     "source" : 5,
     "destination" : 6,
     "directed" : true,
-    "class" : "gaffer.data.element.Edge"
+    "class" : "uk.gov.gchq.gaffer.data.element.Edge"
   } ]
 }
 ```
@@ -666,7 +666,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.generate.GenerateObjects"
+"class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects"
 ```
 
 Results:
@@ -716,9 +716,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -726,7 +726,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
 
 Results:
@@ -772,9 +772,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -782,7 +782,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
 
 Results:
@@ -840,7 +840,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -853,7 +853,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -869,9 +869,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -879,7 +879,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAdjacentEntitySeeds"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
 
 Results:
@@ -931,7 +931,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEdges"
 ```
 
 Results:
@@ -984,7 +984,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1006,7 +1006,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEdges"
 ```
 
 Results:
@@ -1059,7 +1059,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
 ```
 
 Results:
@@ -1123,7 +1123,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1136,7 +1136,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1157,7 +1157,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
 ```
 
 Results:
@@ -1212,7 +1212,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEntities"
 ```
 
 Results:
@@ -1265,7 +1265,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1286,7 +1286,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEntities"
 ```
 
 Results:
@@ -1337,17 +1337,17 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   }, {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 2,
     "destination" : 3,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1355,7 +1355,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetEdgesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdgesBySeed"
 ```
 
 Results:
@@ -1406,7 +1406,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1423,17 +1423,17 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   }, {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 2,
     "destination" : 3,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1441,7 +1441,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetEdgesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdgesBySeed"
 ```
 
 Results:
@@ -1491,15 +1491,15 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 2,
     "destination" : 3,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1507,7 +1507,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetElementsBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElementsBySeed"
 ```
 
 Results:
@@ -1564,7 +1564,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -1577,7 +1577,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -1593,15 +1593,15 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 2,
     "destination" : 3,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -1609,7 +1609,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetElementsBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElementsBySeed"
 ```
 
 Results:
@@ -1659,13 +1659,13 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1673,7 +1673,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetEntitiesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntitiesBySeed"
 ```
 
 Results:
@@ -1725,7 +1725,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -1741,13 +1741,13 @@ As JSON:
   "seedMatching" : "EQUAL",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1755,7 +1755,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetEntitiesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntitiesBySeed"
 ```
 
 Results:
@@ -1804,9 +1804,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1814,7 +1814,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -1860,9 +1860,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1870,7 +1870,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -1922,7 +1922,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -1939,9 +1939,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -1949,7 +1949,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
 ```
 
 Results:
@@ -1998,9 +1998,9 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -2008,7 +2008,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
 ```
 
 Results:
@@ -2054,11 +2054,11 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2066,7 +2066,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
 ```
 
 Results:
@@ -2123,7 +2123,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2136,7 +2136,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2152,11 +2152,11 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2164,7 +2164,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
 ```
 
 Results:
@@ -2214,11 +2214,11 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2226,7 +2226,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEntities"
 ```
 
 Results:
@@ -2277,7 +2277,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2293,11 +2293,11 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EdgeSeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
     "source" : 1,
     "destination" : 2,
     "directed" : true,
-    "class" : "gaffer.operation.data.EdgeSeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
   } ]
 }
 ```
@@ -2305,7 +2305,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetRelatedEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEntities"
 ```
 
 Results:
@@ -2360,7 +2360,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.operation.impl.get.GetAllElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
 ```
 
 Results:
@@ -2401,7 +2401,7 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "gaffer.operation.impl.get.GetAllElements",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "deduplicate" : false,
     "includeEntities" : true,
     "includeEdges" : "ALL",
@@ -2409,7 +2409,7 @@ As JSON:
     "seedMatching" : "EQUAL",
     "populateProperties" : true
   }, {
-    "class" : "gaffer.operation.impl.Limit",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.Limit",
     "deduplicate" : false,
     "resultLimit" : 3
   } ]
