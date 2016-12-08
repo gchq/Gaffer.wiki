@@ -39,7 +39,7 @@ If a code change requires users of Gaffer to make changes in order for them to a
 * Create a new branch off develop using pattern: gh-[issue number]-[issue-title]
 * Commit your changes prefixing your commit title with: gh-[issue-number] - [commit title]
 * Check your changes
-* Create a pull request to merge your branch into develop (and assign label pr:required to your issue)
+* Create a pull request to merge your branch into develop (and assign label in-review to your issue)
 * The pull request will be reviewed and following any changes and approval your branch will be merged into develop
 * Delete the branch
 * Close the issue - add a comment saying it has been merged into develop
