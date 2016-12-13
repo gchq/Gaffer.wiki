@@ -74,7 +74,7 @@ core/common-util/target/common-util-[GAFFER-VERSION].jar
 
 # Optional
 library/function-library/target/function-library-[GAFFER-VERSION]-functions.jar
-library/serialisation-library/target/serialisation-library-0.4.7-SNAPSHOT-serialisers.jar
+library/serialisation-library/target/serialisation-library-[GAFFER-VERSION]-serialisers.jar
 ```
 
 These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Alternatively, these files can be put into the `lib` directory and Accumulo can be restarted.
