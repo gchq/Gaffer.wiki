@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AgeOff](#ageoff-example)
@@ -40,7 +40,7 @@ _This page has been generated from code. To make any changes please update the f
 
 AgeOff example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.AgeOff](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/AgeOff.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.AgeOff](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AgeOff.html).
 
 #### Age off in milliseconds
 
@@ -54,7 +54,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.AgeOff",
+  "class" : "uk.gov.gchq.gaffer.function.filter.AgeOff",
   "ageOffTime" : 100000
 }
 ```
@@ -69,10 +69,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1479900540165</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1479900440165</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1479900640165</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1479900540165</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1483531522844</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1483531422844</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1483531622844</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1483531522844</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -82,7 +82,7 @@ Example inputs:
 
 And example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.And](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/And.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.And](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/And.html).
 
 #### Is less than 3 and is more than 0
 
@@ -104,17 +104,17 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.And",
+  "class" : "uk.gov.gchq.gaffer.function.filter.And",
   "functions" : [ {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsLessThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
       "orEqualTo" : false,
       "value" : 3
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
       "orEqualTo" : false,
       "value" : 0
     },
@@ -162,17 +162,17 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.And",
+  "class" : "uk.gov.gchq.gaffer.function.filter.And",
   "functions" : [ {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsLessThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
       "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
       "orEqualTo" : false,
       "value" : 2
     },
@@ -205,7 +205,7 @@ Example inputs:
 
 AreEqual example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.AreEqual](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/AreEqual.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.AreEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AreEqual.html).
 
 #### Are equal
 
@@ -219,7 +219,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.AreEqual"
+  "class" : "uk.gov.gchq.gaffer.function.filter.AreEqual"
 }
 ```
 
@@ -245,7 +245,7 @@ Example inputs:
 
 Exists example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Exists](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Exists.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Exists.html).
 
 #### Exists
 
@@ -259,7 +259,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Exists"
+  "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
 }
 ```
 
@@ -285,7 +285,7 @@ Example inputs:
 
 HyperLogLogPlusIsLessThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/HyperLogLogPlusIsLessThan.html).
+See javadoc - [uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/function/filter/HyperLogLogPlusIsLessThan.html).
 
 #### Hyper log log plus is less than 2
 
@@ -299,7 +299,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan",
   "orEqualTo" : false,
   "value" : 2
 }
@@ -314,9 +314,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3c19aaa5</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3349e9bb</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@409bf450</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7a2a9a23</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@767427e0</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5f3f29ae</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -333,7 +333,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan",
   "orEqualTo" : true,
   "value" : 2
 }
@@ -348,9 +348,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3c19aaa5</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3349e9bb</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@409bf450</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7a2a9a23</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@767427e0</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5f3f29ae</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -360,7 +360,7 @@ Example inputs:
 
 IsA example
 -----------------------------------------------
-See javadoc - [gaffer.function.IsA](http://gchq.github.io/Gaffer/gaffer/function/IsA.html).
+See javadoc - [uk.gov.gchq.gaffer.function.IsA](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/IsA.html).
 
 #### Is a string
 
@@ -374,7 +374,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.IsA",
+  "class" : "uk.gov.gchq.gaffer.function.IsA",
   "type" : "java.lang.String"
 }
 ```
@@ -407,7 +407,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.IsA",
+  "class" : "uk.gov.gchq.gaffer.function.IsA",
   "type" : "java.lang.Number"
 }
 ```
@@ -433,7 +433,7 @@ Example inputs:
 
 IsEqual example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsEqual](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsEqual.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsEqual.html).
 
 #### Is equal to 5
 
@@ -447,7 +447,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsEqual",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
   "value" : 5
 }
 ```
@@ -481,7 +481,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsEqual",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
   "value" : "5"
 }
 ```
@@ -515,7 +515,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsEqual",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
   "value" : {
     "java.lang.Long" : 5
   }
@@ -544,7 +544,7 @@ Example inputs:
 
 IsFalse example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsFalse](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsFalse.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsFalse](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsFalse.html).
 
 #### Is false
 
@@ -558,7 +558,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsFalse"
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsFalse"
 }
 ```
 
@@ -584,7 +584,7 @@ Example inputs:
 
 IsIn example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsIn](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsIn.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsIn](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsIn.html).
 
 #### Is in set
 
@@ -598,7 +598,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsIn",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsIn",
   "values" : [ 5, {
     "java.lang.Long" : 5
   }, "5", {
@@ -633,7 +633,7 @@ Example inputs:
 
 IsLessThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsLessThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsLessThan.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsLessThan.html).
 
 #### Is less than 5
 
@@ -647,7 +647,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsLessThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
   "orEqualTo" : false,
   "value" : 5
 }
@@ -685,7 +685,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsLessThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
   "orEqualTo" : true,
   "value" : 5
 }
@@ -723,7 +723,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsLessThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
   "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
@@ -763,7 +763,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsLessThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
   "orEqualTo" : false,
   "value" : "B"
 }
@@ -791,7 +791,7 @@ Example inputs:
 
 IsMoreThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsMoreThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsMoreThan.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsMoreThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsMoreThan.html).
 
 #### Is more than 5
 
@@ -805,7 +805,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
   "orEqualTo" : false,
   "value" : 5
 }
@@ -839,7 +839,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
   "orEqualTo" : true,
   "value" : 5
 }
@@ -873,7 +873,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
   "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
@@ -913,7 +913,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
   "orEqualTo" : false,
   "value" : "B"
 }
@@ -941,7 +941,7 @@ Example inputs:
 
 IsShorterThan example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsShorterThan](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsShorterThan.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsShorterThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsShorterThan.html).
 
 #### Is shorter than 4
 
@@ -955,7 +955,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsShorterThan",
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsShorterThan",
   "maxLength" : 4,
   "orEqualTo" : false
 }
@@ -972,8 +972,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@a1153bc</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@1aafa419</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@54404ea0</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@403c1637</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -989,7 +989,7 @@ Example inputs:
 
 IsTrue example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsTrue](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsTrue.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsTrue](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsTrue.html).
 
 #### Is true
 
@@ -1003,7 +1003,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsTrue"
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsTrue"
 }
 ```
 
@@ -1029,7 +1029,7 @@ Example inputs:
 
 IsXLessThanY example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsXLessThanY](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsXLessThanY.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXLessThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsXLessThanY.html).
 
 #### Is x less than y
 
@@ -1043,7 +1043,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsXLessThanY"
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsXLessThanY"
 }
 ```
 
@@ -1076,7 +1076,7 @@ Example inputs:
 
 IsXMoreThanY example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.IsXMoreThanY](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/IsXMoreThanY.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXMoreThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsXMoreThanY.html).
 
 #### Is x more than y
 
@@ -1090,7 +1090,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.IsXMoreThanY"
+  "class" : "uk.gov.gchq.gaffer.function.filter.IsXMoreThanY"
 }
 ```
 
@@ -1123,7 +1123,7 @@ Example inputs:
 
 MapContains example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.MapContains](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/MapContains.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.MapContains](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/MapContains.html).
 
 #### Map contains
 
@@ -1137,7 +1137,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.MapContains",
+  "class" : "uk.gov.gchq.gaffer.function.filter.MapContains",
   "key" : "a"
 }
 ```
@@ -1163,7 +1163,7 @@ Example inputs:
 
 MapFilter example
 -----------------------------------------------
-See javadoc - [gaffer.function.MapFilter](http://gchq.github.io/Gaffer/gaffer/function/MapFilter.html).
+See javadoc - [uk.gov.gchq.gaffer.function.MapFilter](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/MapFilter.html).
 
 #### Freq map is more than 2
 
@@ -1177,9 +1177,9 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.MapFilter",
+  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
   "function" : {
-    "class" : "gaffer.function.simple.filter.IsMoreThan",
+    "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
     "orEqualTo" : false,
     "value" : {
       "java.lang.Long" : 2
@@ -1198,11 +1198,11 @@ java.util.Map
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1219,9 +1219,9 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.MapFilter",
+  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
   "function" : {
-    "class" : "gaffer.function.simple.filter.IsMoreThan",
+    "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
     "orEqualTo" : true,
     "value" : {
       "java.lang.Long" : 2
@@ -1240,11 +1240,11 @@ java.util.Map
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>gaffer.types.simple.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1261,9 +1261,9 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.MapFilter",
+  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
   "function" : {
-    "class" : "gaffer.function.simple.filter.Exists"
+    "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
   },
   "key" : {
     "java.util.Date" : 0
@@ -1281,7 +1281,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Wed Nov 23 11:29:00 GMT 2016=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Jan 04 12:05:23 GMT 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1291,7 +1291,7 @@ Example inputs:
 
 MultiRegex example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.MultiRegex](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/MultiRegex.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.MultiRegex](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/MultiRegex.html).
 
 #### Multi regex with pattern
 
@@ -1305,7 +1305,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.MultiRegex",
+  "class" : "uk.gov.gchq.gaffer.function.filter.MultiRegex",
   "value" : [ {
     "java.util.regex.Pattern" : "[a-d]"
   }, {
@@ -1339,7 +1339,7 @@ Example inputs:
 
 Not example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Not](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Not.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.Not](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Not.html).
 
 #### Does not exist
 
@@ -1353,9 +1353,9 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Not",
+  "class" : "uk.gov.gchq.gaffer.function.filter.Not",
   "function" : {
-    "class" : "gaffer.function.simple.filter.Exists"
+    "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
   }
 }
 ```
@@ -1389,9 +1389,9 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Not",
+  "class" : "uk.gov.gchq.gaffer.function.filter.Not",
   "function" : {
-    "class" : "gaffer.function.simple.filter.AreEqual"
+    "class" : "uk.gov.gchq.gaffer.function.filter.AreEqual"
   }
 }
 ```
@@ -1419,7 +1419,7 @@ Example inputs:
 
 Or example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Or](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Or.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.Or](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Or.html).
 
 #### Is less than 2 or is more than 2
 
@@ -1441,17 +1441,17 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Or",
+  "class" : "uk.gov.gchq.gaffer.function.filter.Or",
   "functions" : [ {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsLessThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
       "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
       "orEqualTo" : false,
       "value" : 2
     },
@@ -1498,17 +1498,17 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Or",
+  "class" : "uk.gov.gchq.gaffer.function.filter.Or",
   "functions" : [ {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsLessThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
       "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
     "function" : {
-      "class" : "gaffer.function.simple.filter.IsMoreThan",
+      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
       "orEqualTo" : false,
       "value" : 2
     },
@@ -1541,7 +1541,7 @@ Example inputs:
 
 Regex example
 -----------------------------------------------
-See javadoc - [gaffer.function.simple.filter.Regex](http://gchq.github.io/Gaffer/gaffer/function/simple/filter/Regex.html).
+See javadoc - [uk.gov.gchq.gaffer.function.filter.Regex](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Regex.html).
 
 #### Regex with pattern
 
@@ -1555,7 +1555,7 @@ As JSON:
 
 ```json
 {
-  "class" : "gaffer.function.simple.filter.Regex",
+  "class" : "uk.gov.gchq.gaffer.function.filter.Regex",
   "value" : {
     "java.util.regex.Pattern" : "[a-d0-4]"
   }
@@ -1581,3 +1581,7 @@ Example inputs:
 </table>
 
 -----------------------------------------------
+
+
+
+

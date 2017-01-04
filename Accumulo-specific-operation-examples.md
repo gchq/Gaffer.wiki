@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the Acccumulo operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the Acccumulo operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [GetEdgesBetweenSets](#getedgesbetweensets-example)
@@ -26,7 +26,7 @@ _This page has been generated from code. To make any changes please update the A
 
 GetEdgesBetweenSets example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetEdgesBetweenSets](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetEdgesBetweenSets.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetEdgesBetweenSets.html).
 
 #### Get elements within set of vertices 1 and 2 and 4
 
@@ -62,19 +62,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 2,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   }, {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 4,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   } ]
 }
@@ -83,7 +83,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
 ```
 
 Results:
@@ -135,7 +135,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -152,19 +152,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 2,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   }, {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 4,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   } ]
 }
@@ -173,7 +173,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
 ```
 
 Results:
@@ -188,7 +188,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetEdgesInRanges example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetEdgesInRanges](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetEdgesInRanges.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetEdgesInRanges.html).
 
 #### Get all edges in the range from edge 1_2 to edge 1_4
 
@@ -222,21 +222,21 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 1,
         "destination" : 2,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 1,
         "destination" : 4,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     }
   } ]
@@ -246,7 +246,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
 ```
 
 Results:
@@ -289,21 +289,21 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 1,
         "destination" : 2,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 4,
         "destination" : 5,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     }
   } ]
@@ -313,7 +313,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
 ```
 
 Results:
@@ -335,7 +335,7 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 GetEdgesWithinSet example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetEdgesWithinSet](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetEdgesWithinSet.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetEdgesWithinSet.html).
 
 #### Get edges within set of vertices 1 and 2 and 3
 
@@ -371,17 +371,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 3,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -389,7 +389,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
 ```
 
 Results:
@@ -441,7 +441,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -458,17 +458,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 3,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -476,7 +476,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
 ```
 
 Results:
@@ -491,7 +491,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetElementsBetweenSets example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetElementsBetweenSets](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetElementsBetweenSets.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsBetweenSets.html).
 
 #### Get elements within set of vertices 1 and 2 and 4
 
@@ -527,19 +527,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 2,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   }, {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 4,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   } ]
 }
@@ -548,7 +548,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
 ```
 
 Results:
@@ -607,7 +607,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -620,7 +620,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -636,19 +636,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 2,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   }, {
-    "gaffer.operation.data.EntitySeed" : {
+    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
       "vertex" : 4,
-      "class" : "gaffer.operation.data.EntitySeed"
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
     }
   } ]
 }
@@ -657,7 +657,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
 ```
 
 Results:
@@ -673,7 +673,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetElementsInRanges example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetElementsInRanges](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetElementsInRanges.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsInRanges.html).
 
 #### Get all elements in the range from entity 1 to entity 4
 
@@ -707,17 +707,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 1,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 4,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     }
   } ]
@@ -727,7 +727,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
 ```
 
 Results:
@@ -783,19 +783,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 4,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 4,
         "destination" : 5,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     }
   } ]
@@ -805,7 +805,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
 ```
 
 Results:
@@ -824,7 +824,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetElementsWithinSet example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetElementsWithinSet](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetElementsWithinSet.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsWithinSet.html).
 
 #### Get elements within set of vertices 1 and 2 and 3
 
@@ -860,17 +860,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 3,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -878,7 +878,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsWithinSet"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
 ```
 
 Results:
@@ -939,7 +939,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -952,7 +952,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -968,17 +968,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 1,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 2,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "class" : "gaffer.operation.data.EntitySeed",
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
     "vertex" : 3,
-    "class" : "gaffer.operation.data.EntitySeed"
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
@@ -986,7 +986,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetElementsWithinSet"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
 ```
 
 Results:
@@ -1002,7 +1002,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GetEntitiesInRanges example
 -----------------------------------------------
-See javadoc - [gaffer.accumulostore.operation.impl.GetEntitiesInRanges](http://gchq.github.io/Gaffer/gaffer/accumulostore/operation/impl/GetEntitiesInRanges.html).
+See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetEntitiesInRanges.html).
 
 #### Get all entities in the range from entity 1 to entity 4
 
@@ -1036,17 +1036,17 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 1,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 4,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     }
   } ]
@@ -1056,7 +1056,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
 ```
 
 Results:
@@ -1101,19 +1101,19 @@ As JSON:
   "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
-    "class" : "gaffer.accumulostore.utils.Pair",
+    "class" : "uk.gov.gchq.gaffer.accumulostore.utils.Pair",
     "first" : {
-      "gaffer.operation.data.EntitySeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
         "vertex" : 4,
-        "class" : "gaffer.operation.data.EntitySeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
       }
     },
     "second" : {
-      "gaffer.operation.data.EdgeSeed" : {
+      "uk.gov.gchq.gaffer.operation.data.EdgeSeed" : {
         "source" : 4,
         "destination" : 5,
         "directed" : true,
-        "class" : "gaffer.operation.data.EdgeSeed"
+        "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     }
   } ]
@@ -1123,7 +1123,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
+"class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
 ```
 
 Results:
@@ -1133,4 +1133,7 @@ Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
 Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 -----------------------------------------------
+
+
+
 

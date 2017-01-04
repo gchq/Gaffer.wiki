@@ -12,7 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AddElements](#addelements-example)
@@ -24,20 +24,17 @@ _This page has been generated from code. To make any changes please update the o
 7. [GetAllEdges](#getalledges-example)
 8. [GetAllElements](#getallelements-example)
 9. [GetAllEntities](#getallentities-example)
-10. [GetEdgesBySeed](#getedgesbyseed-example)
-11. [GetElementsBySeed](#getelementsbyseed-example)
-12. [GetEntitiesBySeed](#getentitiesbyseed-example)
-13. [GetRelatedEdges](#getrelatededges-example)
-14. [GetRelatedElements](#getrelatedelements-example)
-15. [GetRelatedEntities](#getrelatedentities-example)
-16. [Limit](#limit-example)
+10. [GetEdges](#getedges-example)
+11. [GetElements](#getelements-example)
+12. [GetEntities](#getentities-example)
+13. [Limit](#limit-example)
 
 
 In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/gchq/Gaffer/wiki/Accumulo-specific-operation-examples).
 
 AddElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.add.AddElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/add/AddElements.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.add.AddElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/add/AddElements.html).
 
 #### Add elements
 
@@ -115,7 +112,7 @@ Updated graph:
 
 CountGroups example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.CountGroups](http://gchq.github.io/Gaffer/gaffer/operation/impl/CountGroups.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.CountGroups](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/CountGroups.html).
 
 #### Count all element groups
 
@@ -217,7 +214,7 @@ GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
 
 Deduplicate example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.Deduplicate](http://gchq.github.io/Gaffer/gaffer/operation/impl/Deduplicate.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.Deduplicate](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/Deduplicate.html).
 
 Note - deduplication is done using an in memory HashSet, so it is not advised for a large number of results.
 #### Without deduplicating edges
@@ -236,7 +233,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEdges<ElementSeed> operation = new GetRelatedEdges.Builder<>()
+        final GetEdges<ElementSeed> operation = new GetEdges.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .build();
@@ -267,7 +264,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -298,7 +295,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEdges<ElementSeed> build = new GetRelatedEdges.Builder<>()
+        final GetEdges<ElementSeed> build = new GetEdges.Builder<>()
                 .addSeed(new EntitySeed(1))
                 .addSeed(new EntitySeed(2))
                 .deduplicate(true)
@@ -330,7 +327,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -361,7 +358,7 @@ As Java:
 
 ```java
         final OperationChain<CloseableIterable<Edge>> opChain = new OperationChain.Builder()
-                .first(new GetRelatedEdges.Builder<>()
+                .first(new GetEdges.Builder<>()
                         .addSeed(new EntitySeed(1))
                         .addSeed(new EntitySeed(2))
                         .build())
@@ -374,7 +371,7 @@ As JSON:
 ```json
 {
   "operations" : [ {
-    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges",
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges",
     "deduplicate" : false,
     "includeEntities" : false,
     "includeEdges" : "ALL",
@@ -413,7 +410,7 @@ Edge{source=1, destination=4, directed=true, group='edge', properties={count=<ja
 
 GenerateElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.generate.GenerateElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateElements.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/generate/GenerateElements.html).
 
 #### Generate elements from strings
 
@@ -527,7 +524,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 
 GenerateObjects example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.generate.GenerateObjects](http://gchq.github.io/Gaffer/gaffer/operation/impl/generate/GenerateObjects.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/generate/GenerateObjects.html).
 
 #### Generate strings from elements
 
@@ -682,7 +679,7 @@ DomainObject2{a=5, b=6, c=1}
 
 GetAdjacentEntitySeeds example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html).
 
 #### Get adjacent entity seeds from vertex 2
 
@@ -840,7 +837,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -853,7 +850,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -894,7 +891,7 @@ EntitySeed{vertex=3}
 
 GetAllEdges example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllEdges.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetAllEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAllEdges.html).
 
 #### Get all edges
 
@@ -984,7 +981,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1022,7 +1019,7 @@ Edge{source=3, destination=4, directed=true, group='edge', properties={count=<ja
 
 GetAllElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllElements.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetAllElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAllElements.html).
 
 #### Get all elements
 
@@ -1123,7 +1120,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1136,7 +1133,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1175,7 +1172,7 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 GetAllEntities example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetAllEntities](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetAllEntities.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetAllEntities](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAllEntities.html).
 
 #### Get all entities
 
@@ -1265,7 +1262,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1300,9 +1297,9 @@ Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
 
 
 
-GetEdgesBySeed example
+GetEdges example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetEdgesBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetEdgesBySeed.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEdges.html).
 
 #### Get edges by edge seeds 1 to 2 and 2 to 3
 
@@ -1320,7 +1317,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetEdgesBySeed operation = new GetEdgesBySeed.Builder()
+        final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .build();
@@ -1334,7 +1331,7 @@ As JSON:
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
+  "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
@@ -1355,7 +1352,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdgesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -1382,7 +1379,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetEdgesBySeed operation = new GetEdgesBySeed.Builder()
+        final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .addSeed(new EdgeSeed(2, 3, true))
                 .view(new View.Builder()
@@ -1406,7 +1403,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 2
           },
@@ -1420,7 +1417,7 @@ As JSON:
   "includeEntities" : false,
   "includeEdges" : "ALL",
   "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
+  "seedMatching" : "RELATED",
   "populateProperties" : true,
   "seeds" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
@@ -1441,7 +1438,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdgesBySeed"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -1450,327 +1447,6 @@ Results:
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 ```
 -----------------------------------------------
-
-
-
-
-GetElementsBySeed example
------------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetElementsBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetElementsBySeed.html).
-
-#### Get entities and edges by entity seed 2 and edge seed 2 to 3
-
-Using this simple directed graph:
-
-```
-    --> 4 <--
-  /     ^     \
- /      |      \
-1  -->  2  -->  3
-         \
-           -->  5
-```
-
-As Java:
-
-```java
-        final GetElementsBySeed<ElementSeed, Element> operation = new GetElementsBySeed.Builder<>()
-                .addSeed(new EntitySeed(2))
-                .addSeed(new EdgeSeed(2, 3, true))
-                .build();
-```
-
-As JSON:
-
-```json
-{
-  "deduplicate" : false,
-  "includeEntities" : true,
-  "includeEdges" : "ALL",
-  "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "seeds" : [ {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 2,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  }, {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
-    "source" : 2,
-    "destination" : 3,
-    "directed" : true,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
-  } ]
-}
-```
-
-When used in a chain add the class as a property:
-
-```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElementsBySeed"
-```
-
-Results:
-
-```
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-```
------------------------------------------------
-
-#### Get entities and edges by entity seed 2 and edge seed 2 to 3 with count greater than 1
-
-Using this simple directed graph:
-
-```
-    --> 4 <--
-  /     ^     \
- /      |      \
-1  -->  2  -->  3
-         \
-           -->  5
-```
-
-As Java:
-
-```java
-        final GetElementsBySeed<ElementSeed, Element> operation = new GetElementsBySeed.Builder<>()
-                .addSeed(new EntitySeed(2))
-                .addSeed(new EdgeSeed(2, 3, true))
-                .view(new View.Builder()
-                        .entity("entity", new ViewElementDefinition.Builder()
-                                .preAggregationFilter(new ElementFilter.Builder()
-                                        .select("count")
-                                        .execute(new IsMoreThan(1))
-                                        .build())
-                                .build())
-                        .edge("edge", new ViewElementDefinition.Builder()
-                                .preAggregationFilter(new ElementFilter.Builder()
-                                        .select("count")
-                                        .execute(new IsMoreThan(1))
-                                        .build())
-                                .build())
-                        .build())
-                .build();
-```
-
-As JSON:
-
-```json
-{
-  "view" : {
-    "edges" : {
-      "edge" : {
-        "transientProperties" : { },
-        "preAggregationFilterFunctions" : [ {
-          "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
-            "orEqualTo" : false,
-            "value" : 1
-          },
-          "selection" : [ "count" ]
-        } ]
-      }
-    },
-    "entities" : {
-      "entity" : {
-        "transientProperties" : { },
-        "preAggregationFilterFunctions" : [ {
-          "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
-            "orEqualTo" : false,
-            "value" : 1
-          },
-          "selection" : [ "count" ]
-        } ]
-      }
-    }
-  },
-  "deduplicate" : false,
-  "includeEntities" : true,
-  "includeEdges" : "ALL",
-  "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "seeds" : [ {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 2,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  }, {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
-    "source" : 2,
-    "destination" : 3,
-    "directed" : true,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
-  } ]
-}
-```
-
-When used in a chain add the class as a property:
-
-```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElementsBySeed"
-```
-
-Results:
-
-```
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-```
------------------------------------------------
-
-
-
-
-GetEntitiesBySeed example
------------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetEntitiesBySeed](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetEntitiesBySeed.html).
-
-#### Get entities by entity seed 1 and 2
-
-Using this simple directed graph:
-
-```
-    --> 4 <--
-  /     ^     \
- /      |      \
-1  -->  2  -->  3
-         \
-           -->  5
-```
-
-As Java:
-
-```java
-        final GetEntitiesBySeed operation = new GetEntitiesBySeed.Builder()
-                .addSeed(new EntitySeed(1))
-                .addSeed(new EntitySeed(2))
-                .build();
-```
-
-As JSON:
-
-```json
-{
-  "deduplicate" : false,
-  "includeEntities" : true,
-  "includeEdges" : "NONE",
-  "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "seeds" : [ {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 1,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  }, {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 2,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  } ]
-}
-```
-
-When used in a chain add the class as a property:
-
-```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntitiesBySeed"
-```
-
-Results:
-
-```
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-```
------------------------------------------------
-
-#### Get entities by entity seed 1 and 2 with count greater than 1
-
-Using this simple directed graph:
-
-```
-    --> 4 <--
-  /     ^     \
- /      |      \
-1  -->  2  -->  3
-         \
-           -->  5
-```
-
-As Java:
-
-```java
-        final GetEntitiesBySeed operation = new GetEntitiesBySeed.Builder()
-                .addSeed(new EntitySeed(1))
-                .addSeed(new EntitySeed(2))
-                .view(new View.Builder()
-                        .entity("entity", new ViewElementDefinition.Builder()
-                                .preAggregationFilter(new ElementFilter.Builder()
-                                        .select("count")
-                                        .execute(new IsMoreThan(1))
-                                        .build())
-                                .build())
-                        .build())
-                .build();
-```
-
-As JSON:
-
-```json
-{
-  "view" : {
-    "edges" : { },
-    "entities" : {
-      "entity" : {
-        "transientProperties" : { },
-        "preAggregationFilterFunctions" : [ {
-          "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
-            "orEqualTo" : false,
-            "value" : 1
-          },
-          "selection" : [ "count" ]
-        } ]
-      }
-    }
-  },
-  "deduplicate" : false,
-  "includeEntities" : true,
-  "includeEdges" : "NONE",
-  "includeIncomingOutGoing" : "BOTH",
-  "seedMatching" : "EQUAL",
-  "populateProperties" : true,
-  "seeds" : [ {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 1,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  }, {
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
-    "vertex" : 2,
-    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-  } ]
-}
-```
-
-When used in a chain add the class as a property:
-
-```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntitiesBySeed"
-```
-
-Results:
-
-```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-```
------------------------------------------------
-
-
-
-
-GetRelatedEdges example
------------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedEdges](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEdges.html).
 
 #### Get all edges that are connected to vertex 2
 
@@ -1788,7 +1464,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
+        final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
                 .build();
 ```
@@ -1814,7 +1490,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -1843,7 +1519,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
+        final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .build();
@@ -1870,7 +1546,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -1898,7 +1574,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEdges<EntitySeed> operation = new GetRelatedEdges.Builder<EntitySeed>()
+        final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
                 .addSeed(new EntitySeed(2))
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .view(new View.Builder()
@@ -1922,7 +1598,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -1949,7 +1625,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEdges"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
 
 Results:
@@ -1962,9 +1638,179 @@ Edge{source=2, destination=3, directed=true, group='edge', properties={count=<ja
 
 
 
-GetRelatedElements example
+GetElements example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedElements](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedElements.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetElements.html).
+
+#### Get entities and edges by entity seed 2 and edge seed 2 to 3
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+        final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
+                .addSeed(new EntitySeed(2))
+                .addSeed(new EdgeSeed(2, 3, true))
+                .build();
+```
+
+As JSON:
+
+```json
+{
+  "deduplicate" : false,
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "seeds" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
+```
+
+Results:
+
+```
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+```
+-----------------------------------------------
+
+#### Get entities and edges by entity seed 2 and edge seed 2 to 3 with count greater than 1
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+        final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
+                .addSeed(new EntitySeed(2))
+                .addSeed(new EdgeSeed(2, 3, true))
+                .view(new View.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("count")
+                                        .execute(new IsMoreThan(1))
+                                        .build())
+                                .build())
+                        .edge("edge", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("count")
+                                        .execute(new IsMoreThan(1))
+                                        .build())
+                                .build())
+                        .build())
+                .build();
+```
+
+As JSON:
+
+```json
+{
+  "view" : {
+    "edges" : {
+      "edge" : {
+        "transientProperties" : { },
+        "preAggregationFilterFunctions" : [ {
+          "function" : {
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo" : false,
+            "value" : 1
+          },
+          "selection" : [ "count" ]
+        } ]
+      }
+    },
+    "entities" : {
+      "entity" : {
+        "transientProperties" : { },
+        "preAggregationFilterFunctions" : [ {
+          "function" : {
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo" : false,
+            "value" : 1
+          },
+          "selection" : [ "count" ]
+        } ]
+      }
+    }
+  },
+  "deduplicate" : false,
+  "includeEntities" : true,
+  "includeEdges" : "ALL",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "seeds" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed",
+    "source" : 2,
+    "destination" : 3,
+    "directed" : true,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
+```
+
+Results:
+
+```
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+```
+-----------------------------------------------
 
 #### Get entities and edges that are related to vertex 2
 
@@ -1982,7 +1828,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedElements<EntitySeed, Element> operation = new GetRelatedElements.Builder<EntitySeed, Element>()
+        final GetElements<EntitySeed, Element> operation = new GetElements.Builder<EntitySeed, Element>()
                 .addSeed(new EntitySeed(2))
                 .build();
 ```
@@ -2008,7 +1854,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
 ```
 
 Results:
@@ -2038,7 +1884,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedElements<EdgeSeed, Element> operation = new GetRelatedElements.Builder<EdgeSeed, Element>()
+        final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSeed, Element>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .build();
 ```
@@ -2066,7 +1912,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
 ```
 
 Results:
@@ -2094,7 +1940,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedElements<EdgeSeed, Element> operation = new GetRelatedElements.Builder<EdgeSeed, Element>()
+        final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSeed, Element>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
@@ -2123,7 +1969,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2136,7 +1982,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2164,7 +2010,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedElements"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
 ```
 
 Results:
@@ -2178,9 +2024,148 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 
 
-GetRelatedEntities example
+GetEntities example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.get.GetRelatedEntities](http://gchq.github.io/Gaffer/gaffer/operation/impl/get/GetRelatedEntities.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.get.GetEntities](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEntities.html).
+
+#### Get entities by entity seed 1 and 2
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+        final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
+                .addSeed(new EntitySeed(1))
+                .addSeed(new EntitySeed(2))
+                .build();
+```
+
+As JSON:
+
+```json
+{
+  "deduplicate" : false,
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "seeds" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
+```
+
+Results:
+
+```
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+```
+-----------------------------------------------
+
+#### Get entities by entity seed 1 and 2 with count greater than 1
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+```java
+        final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
+                .addSeed(new EntitySeed(1))
+                .addSeed(new EntitySeed(2))
+                .view(new View.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("count")
+                                        .execute(new IsMoreThan(1))
+                                        .build())
+                                .build())
+                        .build())
+                .build();
+```
+
+As JSON:
+
+```json
+{
+  "view" : {
+    "edges" : { },
+    "entities" : {
+      "entity" : {
+        "transientProperties" : { },
+        "preAggregationFilterFunctions" : [ {
+          "function" : {
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo" : false,
+            "value" : 1
+          },
+          "selection" : [ "count" ]
+        } ]
+      }
+    }
+  },
+  "deduplicate" : false,
+  "includeEntities" : true,
+  "includeEdges" : "NONE",
+  "includeIncomingOutGoing" : "BOTH",
+  "seedMatching" : "RELATED",
+  "populateProperties" : true,
+  "seeds" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 1,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+```json
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
+```
+
+Results:
+
+```
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+```
+-----------------------------------------------
 
 #### Get all entities that are connected to edge 1 to 2
 
@@ -2198,7 +2183,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEntities<EdgeSeed> operation = new GetRelatedEntities.Builder<EdgeSeed>()
+        final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .build();
 ```
@@ -2226,7 +2211,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
 ```
 
 Results:
@@ -2253,7 +2238,7 @@ Using this simple directed graph:
 As Java:
 
 ```java
-        final GetRelatedEntities<EdgeSeed> operation = new GetRelatedEntities.Builder<EdgeSeed>()
+        final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
                 .addSeed(new EdgeSeed(1, 2, true))
                 .view(new View.Builder()
                         .entity("entity", new ViewElementDefinition.Builder()
@@ -2277,7 +2262,7 @@ As JSON:
         "transientProperties" : { },
         "preAggregationFilterFunctions" : [ {
           "function" : {
-            "class" : "uk.gov.gchq.gaffer.function.simple.filter.IsMoreThan",
+            "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
             "orEqualTo" : false,
             "value" : 1
           },
@@ -2305,7 +2290,7 @@ As JSON:
 When used in a chain add the class as a property:
 
 ```json
-"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetRelatedEntities"
+"class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
 ```
 
 Results:
@@ -2320,7 +2305,7 @@ Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
 
 Limit example
 -----------------------------------------------
-See javadoc - [gaffer.operation.impl.Limit](http://gchq.github.io/Gaffer/gaffer/operation/impl/Limit.html).
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.Limit](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/Limit.html).
 
 #### Limit elements to 3
 
@@ -2424,5 +2409,7 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
+
+
 
 
