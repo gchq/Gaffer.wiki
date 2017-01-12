@@ -54,30 +54,10 @@ Gaffer can also be used with a `MiniAccumuloCluster`. This is an Accumulo cluste
 
 All real applications of Gaffer's `AccumuloStore` will use an Accumulo cluster running on a real Hadoop cluster consisting of multiple servers. Instructions on setting up an Accumulo cluster can be found in [Accumulo's User Manual](http://accumulo.apache.org/1.7/accumulo_user_manual).
 
-To use Gaffer's Accumulo store, it is necessary to add several jar files to the class path of all of Accumulo's tablet servers. These jar files contain Gaffer code that runs inside Accumulo's tablet servers to provide functionality such as aggregation and filtering at ingest and query time. To create these jars you will need git and maven installed. First clone Gaffer using:
+To use Gaffer's Accumulo store, it is necessary to add a jar file to the class path of all of Accumulo's tablet servers. This jar contains Gaffer code that runs inside Accumulo's tablet servers to provide functionality such as aggregation and filtering at ingest and query time. 
 
-```sh
-git clone https://github.com/gchq/Gaffer
-```
-
-Then run:
-
-```sh
-mvn -Pquick clean package
-```
-
-This will compile Gaffer into jar files. It is recommended that the following jar files are installed on Accumulo's tablet servers:
-
-```sh
-store-implementation/accumulo-store/target/accumulo-store-[GAFFER-VERSION]-iterators.jar
-core/common-util/target/common-util-[GAFFER-VERSION].jar
-
-# Optional
-library/function-library/target/function-library-[GAFFER-VERSION]-functions.jar
-library/serialisation-library/target/serialisation-library-[GAFFER-VERSION]-serialisers.jar
-```
-
-These jars need putting into the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load these jar files without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Alternatively, these files can be put into the `lib` directory and Accumulo can be restarted.
+The accumulo-store-iterators.jar required can be downloaded from [maven central](https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22uk.gov.gchq.gaffer%22%20AND%20a%3A%22accumulo-store%22). 
+This jar file will then need to be installed on Accumulo's tablet servers by putting it in the `lib/ext` folder within the Accumulo distribution on each tablet server. Accumulo should load this jar file without needing to be restarted, but if you see error messages due to classes not being found, try restarting Accumulo. Alternatively, these files can be put into the `lib` directory and Accumulo can be restarted.
 
 In addition, if you are using custom serialisers, properties or functions then a jar of these should be created and installed.
 
