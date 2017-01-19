@@ -1,5 +1,4 @@
-org.reflections.Reflections INFO  - Reflections took 3440 ms to scan 12 urls, producing 10290 keys and 61994 values 
-gettingstarted.walkthrough.WalkthroughRunner INFO  - Copyright 2016 Crown Copyright
+Copyright 2016 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -16,20 +15,20 @@ limitations under the License.
 _This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 2. [Examples](#examples)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   3. [Example 3 - Filtering](#example-3---filtering)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   4. [Example 4 - Transforms](#example-4---transforms)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   5. [Example 5 - Visibilities](#example-5---visibilities)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   6. [Example 6 - Operation Chains](#example-6---operation-chains)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   7. [Example 7 - Subgraphs](#example-7---subgraphs)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   8. [Example 8 - Aggregation](#example-8---aggregation)
-gettingstarted.walkthrough.WalkthroughRunner INFO  -   9. [Example 9 - Cardinalities](#example-9---cardinalities)
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
+1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
+2. [Examples](#examples)
+  1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
+  2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
+  3. [Example 3 - Filtering](#example-3---filtering)
+  4. [Example 4 - Transforms](#example-4---transforms)
+  5. [Example 5 - Visibilities](#example-5---visibilities)
+  6. [Example 6 - Operation Chains](#example-6---operation-chains)
+  7. [Example 7 - Subgraphs](#example-7---subgraphs)
+  8. [Example 8 - Aggregation](#example-8---aggregation)
+  9. [Example 9 - Cardinalities](#example-9---cardinalities)
 
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ## A *Very* Short Introduction to Gaffer
+
+## A *Very* Short Introduction to Gaffer
 
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
@@ -80,23 +79,7 @@ The examples can then be run from the JAR, for instance
 ```bash
 java -cp example/example-graph/target/example-jar-with-dependencies.jar uk.gov.gchq.gaffer.example.gettingstarted.analytic.LoadAndQuery1
 ```
-org.reflections.Reflections INFO  - Reflections took 76 ms to scan 1 urls, producing 38102 keys and 42183 values 
-conf.Configuration.deprecation INFO  - fs.default.name is deprecated. Instead, use fs.defaultFS
-hadoop.util.NativeCodeLoader WARN  - Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-conf.Configuration.deprecation INFO  - fs.default.name is deprecated. Instead, use fs.defaultFS
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 1 - Load some data and run a simple query
+### Example 1 - Load some data and run a simple query
 
 The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
@@ -373,17 +356,10 @@ Edge{source=1, destination=3, directed=false, group='data', properties={count=<j
 Edge{source=1, destination=4, directed=false, group='data', properties={count=<java.lang.Integer>1}} 
 
 ```
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 71 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 2 - Querying for specific Groups
+
+### Example 2 - Querying for specific Groups
 
 The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
@@ -524,17 +500,10 @@ Edge{source=1, destination=4, directed=false, group='red', properties={count=<ja
 Compare these results with the ones from the previous query.
 
 We'll explore the [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/elementdefinition/view/View.html) in more detail over the next few examples.
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 54 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 3 - Filtering
+
+### Example 3 - Filtering
 
 The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
@@ -632,17 +601,10 @@ If we run the query, we now get only those vertex `”1”` Edges where the `”
 Edge{source=1, destination=2, directed=false, group='data', properties={count=<java.lang.Integer>5}} 
 
 ```
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 93 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 4 - Transforms
+
+### Example 4 - Transforms
 
 The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
@@ -733,17 +695,10 @@ Edge{source=1, destination=3, directed=false, group='data', properties={mean=<ja
 ```
 
 Comparing with the previous query we’ve now got a new `”mean”` property on the results.
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 5 - Visibilities
+
+### Example 5 - Visibilities
 
 The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
@@ -957,17 +912,10 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 ```
 
 Notice that the Edges have been aggregated. The `public` and `private` edges have been merged into a single Edge with `private` visibility.
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 6 - Operation Chains
+
+### Example 6 - Operation Chains
 
 The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
@@ -1091,17 +1039,10 @@ You can see the data has been converted straight back into csv.
 Operation chains work with any combination of operations where sequential operations have compatible output/input formats.
 
 For more examples of different types of operations see [Operation Examples](https://github.com/gchq/Gaffer/wiki/operation-examples).
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 55 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 7 - Subgraphs
+
+### Example 7 - Subgraphs
 
 The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
@@ -1158,17 +1099,10 @@ Edge{source=1, destination=2, directed=true, group='data', properties={count=<ja
 Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
 
 ```
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 52 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 8 - Aggregation
+
+### Example 8 - Aggregation
 
 The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
 
@@ -1412,17 +1346,10 @@ Edge{source=1, destination=3, directed=true, group='data', properties={visibilit
 
 ```
 
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
-accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
-accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
-accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
-accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
-accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
-gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 9 - Cardinalities
+
+### Example 9 - Cardinalities
 
 The code for this example is [LoadAndQuery9](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery9.java)
 
@@ -1628,6 +1555,3 @@ As you can see the query just simply asks for an entities at vertex '1' and filt
 Vertex 1 [red]: 3
 
 ```
-gettingstarted.walkthrough.WalkthroughRunner INFO  - 
-
-
