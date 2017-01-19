@@ -1,4 +1,5 @@
-Copyright 2016 Crown Copyright
+org.reflections.Reflections INFO  - Reflections took 3440 ms to scan 12 urls, producing 10290 keys and 61994 values 
+gettingstarted.walkthrough.WalkthroughRunner INFO  - Copyright 2016 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -15,19 +16,20 @@ limitations under the License.
 _This page has been generated from code. To make any changes please update the getting started example walkthroughs in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
-1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
-2. [Examples](#examples)
-  1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
-  2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
-  3. [Example 3 - Filtering](#example-3---filtering)
-  4. [Example 4 - Transforms](#example-4---transforms)
-  5. [Example 5 - Visibilities](#example-5---visibilities)
-  6. [Example 6 - Operation Chains](#example-6---operation-chains)
-  7. [Example 7 - Subgraphs](#example-7---subgraphs)
-  8. [Example 8 - Aggregation](#example-8---aggregation)
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 2. [Examples](#examples)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   3. [Example 3 - Filtering](#example-3---filtering)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   4. [Example 4 - Transforms](#example-4---transforms)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   5. [Example 5 - Visibilities](#example-5---visibilities)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   6. [Example 6 - Operation Chains](#example-6---operation-chains)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   7. [Example 7 - Subgraphs](#example-7---subgraphs)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   8. [Example 8 - Aggregation](#example-8---aggregation)
+gettingstarted.walkthrough.WalkthroughRunner INFO  -   9. [Example 9 - Cardinalities](#example-9---cardinalities)
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
-
-## A *Very* Short Introduction to Gaffer
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ## A *Very* Short Introduction to Gaffer
 
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run graph queries and analytics on it.
 
@@ -78,7 +80,23 @@ The examples can then be run from the JAR, for instance
 ```bash
 java -cp example/example-graph/target/example-jar-with-dependencies.jar uk.gov.gchq.gaffer.example.gettingstarted.analytic.LoadAndQuery1
 ```
-### Example 1 - Load some data and run a simple query
+org.reflections.Reflections INFO  - Reflections took 76 ms to scan 1 urls, producing 38102 keys and 42183 values 
+conf.Configuration.deprecation INFO  - fs.default.name is deprecated. Instead, use fs.defaultFS
+hadoop.util.NativeCodeLoader WARN  - Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+conf.Configuration.deprecation INFO  - fs.default.name is deprecated. Instead, use fs.defaultFS
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 1 - Load some data and run a simple query
 
 The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
@@ -128,11 +146,11 @@ We can do the following to take our integer pairs from csv and create Edges from
 
 
 ```java
-        final List<Element> elements = new ArrayList<>();
-        final DataGenerator1 dataGenerator = new DataGenerator1();
-        for (final String s : DataUtils.loadData(getData())) {
-            elements.add(dataGenerator.getElement(s));
-        }
+final List<Element> elements = new ArrayList<>();
+final DataGenerator1 dataGenerator = new DataGenerator1();
+for (final String s : DataUtils.loadData(getData())) {
+    elements.add(dataGenerator.getElement(s));
+}
 ```
 
 First we take a line from the file as a String and split on `","` to get two Strings, one for each of the integers.
@@ -163,10 +181,10 @@ The next thing we do is create a Gaffer [Graph](http://gchq.github.io/Gaffer/uk/
 
 
 ```java
-        final Graph graph = new Graph.Builder()
-                .addSchemas(getSchemas())
-                .storeProperties(getStoreProperties())
-                .build();
+final Graph graph = new Graph.Builder()
+        .addSchemas(getSchemas())
+        .storeProperties(getStoreProperties())
+        .build();
 ```
 
 To do this we reference 4 files:
@@ -307,17 +325,17 @@ Start by creating a user:
 
 
 ```java
-        final User user = new User("user01");
+final User user = new User("user01");
 ```
 
 Then using that user we can add the elements:
 
 
 ```java
-        final AddElements addElements = new AddElements.Builder()
-                .elements(elements)
-                .build();
-        graph.execute(addElements, user);
+final AddElements addElements = new AddElements.Builder()
+        .elements(elements)
+        .build();
+graph.execute(addElements, user);
 ```
 
 To do anything with the Elements in a Gaffer Graph we use an [Operation](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/Operation.html). In this case our Operation is [AddElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/add/AddElements.html).
@@ -326,10 +344,10 @@ Finally, we run a query to return all Edges in our Graph that contain the vertex
 
 
 ```java
-        final GetEdges<EntitySeed> query = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .build();
-        final CloseableIterable<Edge> results = graph.execute(query, user);
+final GetEdges<EntitySeed> query = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .build();
+final CloseableIterable<Edge> results = graph.execute(query, user);
 ```
 
 #### Summary
@@ -355,10 +373,17 @@ Edge{source=1, destination=3, directed=false, group='data', properties={count=<j
 Edge{source=1, destination=4, directed=false, group='data', properties={count=<java.lang.Integer>1}} 
 
 ```
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 2 - Querying for specific Groups
+org.reflections.Reflections INFO  - Reflections took 71 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 2 - Querying for specific Groups
 
 The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
@@ -477,14 +502,14 @@ Our second query is to return all "red" Edges. We still use the [GetEdges](http:
 
 
 ```java
-        final View view = new View.Builder()
-                .edge("red")
-                .build();
-        final GetEdges<EntitySeed> getRelatedRedEdges = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .view(view)
-                .build();
-        final CloseableIterable<Edge> redResults = graph.execute(getRelatedRedEdges, user);
+final View view = new View.Builder()
+        .edge("red")
+        .build();
+final GetEdges<EntitySeed> getRelatedRedEdges = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .view(view)
+        .build();
+final CloseableIterable<Edge> redResults = graph.execute(getRelatedRedEdges, user);
 ```
 
 and only get the "red" Edges containing Vertex "1" with their counts aggregated:
@@ -499,10 +524,17 @@ Edge{source=1, destination=4, directed=false, group='red', properties={count=<ja
 Compare these results with the ones from the previous query.
 
 We'll explore the [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/elementdefinition/view/View.html) in more detail over the next few examples.
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 3 - Filtering
+org.reflections.Reflections INFO  - Reflections took 54 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 3 - Filtering
 
 The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
@@ -536,19 +568,19 @@ We do this using a [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/e
 
 
 ```java
-        final View view = new View.Builder()
-                .edge("data", new ViewElementDefinition.Builder()
-                        .preAggregationFilter(new ElementFilter.Builder()
-                                .select("count")
-                                .execute(new IsMoreThan(3))
-                                .build())
+final View view = new View.Builder()
+        .edge("data", new ViewElementDefinition.Builder()
+                .preAggregationFilter(new ElementFilter.Builder()
+                        .select("count")
+                        .execute(new IsMoreThan(3))
                         .build())
-                .build();
-        final GetEdges<EntitySeed> getRelatedEdgesWithCountMoreThan3 = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .view(view)
-                .build();
-        final CloseableIterable<Edge> filteredResults = graph.execute(getRelatedEdgesWithCountMoreThan3, user);
+                .build())
+        .build();
+final GetEdges<EntitySeed> getRelatedEdgesWithCountMoreThan3 = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .view(view)
+        .build();
+final CloseableIterable<Edge> filteredResults = graph.execute(getRelatedEdgesWithCountMoreThan3, user);
 ```
 
 In the dataTypes file we specify validation conditions. You’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
@@ -600,10 +632,17 @@ If we run the query, we now get only those vertex `”1”` Edges where the `”
 Edge{source=1, destination=2, directed=false, group='data', properties={count=<java.lang.Integer>5}} 
 
 ```
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 4 - Transforms
+org.reflections.Reflections INFO  - Reflections took 93 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 4 - Transforms
 
 The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
@@ -658,11 +697,11 @@ To do this we create an [ElementTransformer](http://gchq.github.io/Gaffer/uk/gov
 
 
 ```java
-        final ElementTransformer mean = new ElementTransformer.Builder()
-                .select("thing", "count")
-                .project("mean")
-                .execute(new MeanTransform())
-                .build();
+final ElementTransformer mean = new ElementTransformer.Builder()
+        .select("thing", "count")
+        .project("mean")
+        .execute(new MeanTransform())
+        .build();
 ```
 
 This `select`s the `”count”` and `”thing”` properties and maps, or `projects`, them into the `”mean”` property. The [Function](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/Function.html) that does the mapping is a [TransformFunction](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/TransformFunction.html); in this case a [MeanTransform](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/function/transform/MeanTransform.java).
@@ -671,18 +710,18 @@ We add the new `”mean”` property to the result Edge set using a `View` and t
 
 
 ```java
-        final View view = new View.Builder()
-                .edge("data", new ViewElementDefinition.Builder()
-                        .transientProperty("mean", Float.class)
-                        .transformer(mean)
-                        .build())
-                .build();
+final View view = new View.Builder()
+        .edge("data", new ViewElementDefinition.Builder()
+                .transientProperty("mean", Float.class)
+                .transformer(mean)
+                .build())
+        .build();
 
-        final GetEdges<EntitySeed> getRelatedEdgesWithMean = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .view(view)
-                .build();
-        final CloseableIterable<Edge> transientResults = graph.execute(getRelatedEdgesWithMean, user);
+final GetEdges<EntitySeed> getRelatedEdgesWithMean = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .view(view)
+        .build();
+final CloseableIterable<Edge> transientResults = graph.execute(getRelatedEdgesWithMean, user);
 ```
 
 If you run the query you’ll get:
@@ -694,10 +733,17 @@ Edge{source=1, destination=3, directed=false, group='data', properties={mean=<ja
 ```
 
 Comparing with the previous query we’ve now got a new `”mean”` property on the results.
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 5 - Visibilities
+org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 5 - Visibilities
 
 The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
@@ -865,16 +911,16 @@ We can create a user that can see `public` Edges (and therefore not `private` ed
 
 
 ```java
-        final User publicUser = new User.Builder()
-                .userId("publicUser")
-                .dataAuth("public")
-                .build();
+final User publicUser = new User.Builder()
+        .userId("publicUser")
+        .dataAuth("public")
+        .build();
 
-        final GetEdges<EntitySeed> getPublicRelatedEdges = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .build();
+final GetEdges<EntitySeed> getPublicRelatedEdges = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .build();
 
-        final CloseableIterable<Edge> publicResults = graph.execute(getPublicRelatedEdges, publicUser);
+final CloseableIterable<Edge> publicResults = graph.execute(getPublicRelatedEdges, publicUser);
 ```
 
 If we rerun the query with a public user, we just get back the `public` Edges:
@@ -889,16 +935,16 @@ We can also create a user that can see `private` Edges (and therefore `public` o
 
 
 ```java
-        final User privateUser = new User.Builder()
-                .userId("privateUser")
-                .dataAuth("private")
-                .build();
+final User privateUser = new User.Builder()
+        .userId("privateUser")
+        .dataAuth("private")
+        .build();
 
-        final GetEdges<EntitySeed> getPrivateRelatedEdges = new GetEdges.Builder<EntitySeed>()
-                .addSeed(new EntitySeed("1"))
-                .build();
+final GetEdges<EntitySeed> getPrivateRelatedEdges = new GetEdges.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("1"))
+        .build();
 
-        final CloseableIterable<Edge> privateResults = graph.execute(getPrivateRelatedEdges, privateUser);
+final CloseableIterable<Edge> privateResults = graph.execute(getPrivateRelatedEdges, privateUser);
 ```
 
 If we rerun the query with the private user, we get back all of the Edges:
@@ -911,10 +957,17 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 ```
 
 Notice that the Edges have been aggregated. The `public` and `private` edges have been merged into a single Edge with `private` visibility.
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 6 - Operation Chains
+org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 6 - Operation Chains
 
 The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
@@ -943,18 +996,18 @@ This allows us to simplifying the addition of elements from the data file. It ca
 
 
 ```java
-        final DataGenerator6 dataGenerator = new DataGenerator6();
-        final List<String> data = DataUtils.loadData(getData());
+final DataGenerator6 dataGenerator = new DataGenerator6();
+final List<String> data = DataUtils.loadData(getData());
 
-        final OperationChain addOpChain = new OperationChain.Builder()
-                .first(new GenerateElements.Builder<String>()
-                        .generator(dataGenerator)
-                        .objects(data)
-                        .build())
-                .then(new AddElements())
-                .build();
+final OperationChain addOpChain = new OperationChain.Builder()
+        .first(new GenerateElements.Builder<String>()
+                .generator(dataGenerator)
+                .objects(data)
+                .build())
+        .then(new AddElements())
+        .build();
 
-        graph.execute(addOpChain, user);
+graph.execute(addOpChain, user);
 ```
 
 This chain consists of 2 operations.
@@ -967,21 +1020,21 @@ Another example of using an operation chain is when we are traversing the graph.
 
 
 ```java
-        final OperationChain<CloseableIterable<String>> opChain =
-                new OperationChain.Builder()
-                        .first(new GetAdjacentEntitySeeds.Builder()
-                                .addSeed(new EntitySeed("1"))
-                                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                                .build())
-                        .then(new GetEdges.Builder<EntitySeed>()
-                                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                                .build())
-                        .then(new GenerateObjects.Builder<Edge, String>()
-                                .generator(dataGenerator)
-                                .build())
-                        .build();
+final OperationChain<CloseableIterable<String>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAdjacentEntitySeeds.Builder()
+                        .addSeed(new EntitySeed("1"))
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .build())
+                .then(new GetEdges.Builder<EntitySeed>()
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .build())
+                .then(new GenerateObjects.Builder<Edge, String>()
+                        .generator(dataGenerator)
+                        .build())
+                .build();
 
-        final CloseableIterable<String> results = graph.execute(opChain, user);
+final CloseableIterable<String> results = graph.execute(opChain, user);
 ```
 
 This operation chain takes starts with a seed (vertex) traverses down all outgoing edges using the [GetAdjacentEntitySeeds](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAdjacentEntitySeeds.html) operation and then returns all the following connected edges using the [GetEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEdges.html) operation. Before returning the results the edges are converted back into the original csv data format using the [GenerateObjects](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/generate/GenerateObjects.html) operation.
@@ -1038,10 +1091,17 @@ You can see the data has been converted straight back into csv.
 Operation chains work with any combination of operations where sequential operations have compatible output/input formats.
 
 For more examples of different types of operations see [Operation Examples](https://github.com/gchq/Gaffer/wiki/operation-examples).
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 7 - Subgraphs
+org.reflections.Reflections INFO  - Reflections took 55 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 7 - Subgraphs
 
 The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
@@ -1054,11 +1114,11 @@ In order to chain the get related edges operations together we also have to extr
 
 
 ```java
-        final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
-                new IsEdgeValidator(),
-                new AlwaysValid<EntitySeed>(),
-                true,
-                IdentifierType.DESTINATION);
+final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
+        new IsEdgeValidator(),
+        new AlwaysValid<EntitySeed>(),
+        true,
+        IdentifierType.DESTINATION);
 ```
 
 For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
@@ -1069,24 +1129,24 @@ The full chain looks like:
 
 
 ```java
-        final OperationChain opChain = new OperationChain.Builder()
-                .first(new InitialiseSetExport())
-                .then(new GetEdges.Builder<EntitySeed>()
-                        .seeds(seeds)
-                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                        .view(view)
-                        .build())
-                .then(new UpdateExport())
-                .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
-                .then(new GetEdges.Builder<EntitySeed>()
-                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                        .view(view)
-                        .build())
-                .then(new UpdateExport())
-                .then(new FetchExport())
-                .build();
+final OperationChain opChain = new OperationChain.Builder()
+        .first(new InitialiseSetExport())
+        .then(new GetEdges.Builder<EntitySeed>()
+                .seeds(seeds)
+                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                .view(view)
+                .build())
+        .then(new UpdateExport())
+        .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
+        .then(new GetEdges.Builder<EntitySeed>()
+                .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                .view(view)
+                .build())
+        .then(new UpdateExport())
+        .then(new FetchExport())
+        .build();
 
-        final Iterable<Edge> subGraph = (Iterable<Edge>) graph.execute(opChain, user);
+final Iterable<Edge> subGraph = (Iterable<Edge>) graph.execute(opChain, user);
 ```
 
 For each 'hop' we could use a different View, to specify the edges we wish to hop down and different filters to apply.
@@ -1098,10 +1158,17 @@ Edge{source=1, destination=2, directed=true, group='data', properties={count=<ja
 Edge{source=1, destination=3, directed=true, group='data', properties={count=<java.lang.Integer>2}} 
 
 ```
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
-
-### Example 8 - Aggregation
+org.reflections.Reflections INFO  - Reflections took 52 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 8 - Aggregation
 
 The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
 
@@ -1258,9 +1325,9 @@ The schema is similar to what we have seen before, but we have added a start dat
 Once we have loaded the data into Gaffer, we can fetch all the edges using a user that can see both public and private data.
 
 ```java
-        final GetAllEdges allEdgesOperation = new GetAllEdges();
+final GetAllEdges allEdgesOperation = new GetAllEdges();
 
-        final Iterable<Edge> edges = graph.execute(allEdgesOperation, user);
+final Iterable<Edge> edges = graph.execute(allEdgesOperation, user);
 ```
 
 All edges:
@@ -1283,15 +1350,15 @@ You will see in the results, the timestamp has been converted into start and end
 Next we will further demonstrate query time aggregation and get all the 'data' edges with the same source to the same destination to be aggregated together, regardless of the start and end dates. This is achieved by overriding the groupBy field with empty array so no properties are grouped on. Here is the operation:
 
 ```java
-        final GetAllEdges edgesSummarisedOperation = new GetAllEdges.Builder()
-                .view(new View.Builder()
-                        .edge("data", new ViewElementDefinition.Builder()
-                                .groupBy() // set the group by properties to 'none'
-                                .build())
+final GetAllEdges edgesSummarisedOperation = new GetAllEdges.Builder()
+        .view(new View.Builder()
+                .edge("data", new ViewElementDefinition.Builder()
+                        .groupBy() // set the group by properties to 'none'
                         .build())
-                .build();
+                .build())
+        .build();
 
-        final Iterable<Edge> edgesSummarised = graph.execute(edgesSummarisedOperation, user);
+final Iterable<Edge> edgesSummarised = graph.execute(edgesSummarisedOperation, user);
 ```
 
 The summarised edges are as follows:
@@ -1308,22 +1375,22 @@ We now have 2 'data' edges, 1 to 2 and 1 to 3. These edges are summaries of all 
 If we apply some pre aggregation filtering, we can return a time window summary of the edges. The new operation looks like:
 
 ```java
-        final GetAllEdges edgesSummarisedInTimeWindowOperation = new GetAllEdges.Builder()
-                .view(new View.Builder()
-                        .edge("data", new ViewElementDefinition.Builder()
-                                .preAggregationFilter(new ElementFilter.Builder()
-                                                .select("startDate")
-                                                .execute(new IsMoreThan(JAN_01_16, true))
-                                                .select("endDate")
-                                                .execute(new IsLessThan(JAN_02_16, true))
-                                                .build()
-                                )
-                                .groupBy() // set the group by properties to 'none'
-                                .build())
+final GetAllEdges edgesSummarisedInTimeWindowOperation = new GetAllEdges.Builder()
+        .view(new View.Builder()
+                .edge("data", new ViewElementDefinition.Builder()
+                        .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("startDate")
+                                        .execute(new IsMoreThan(JAN_01_16, true))
+                                        .select("endDate")
+                                        .execute(new IsLessThan(JAN_02_16, true))
+                                        .build()
+                        )
+                        .groupBy() // set the group by properties to 'none'
                         .build())
-                .build();
+                .build())
+        .build();
 
-        final Iterable<Edge> edgesSummarisedInTimeWindow = graph.execute(edgesSummarisedInTimeWindowOperation, user);
+final Iterable<Edge> edgesSummarisedInTimeWindow = graph.execute(edgesSummarisedInTimeWindowOperation, user);
 ```
 
 The time window summaries are:
@@ -1345,6 +1412,222 @@ Edge{source=1, destination=3, directed=true, group='data', properties={visibilit
 
 ```
 
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
+
+org.reflections.Reflections INFO  - Reflections took 51 ms to scan 1 urls, producing 38102 keys and 42183 values 
+accumulostore.utils.TableUtils INFO  - Creating table table1 as user accumulo.user
+accumulostore.utils.TableUtils INFO  - Enabling Bloom filter on table table1
+accumulostore.utils.TableUtils INFO  - Removing versioning iterator from table table1
+accumulostore.utils.TableUtils INFO  - Adding Aggregator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Adding Validator iterator to table table1 for all scopes
+accumulostore.utils.TableUtils INFO  - Setting locality groups on table table1
+gettingstarted.walkthrough.WalkthroughRunner INFO  - ### Example 9 - Cardinalities
+
+The code for this example is [LoadAndQuery9](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery9.java)
+
+This example demonstrates how storing a HyperLogLogPlus object on each vertex in a graph allows us to quickly estimate its degree (i.e. the number of edges it is involved in). The estimate can be obtained without scanning through all the edges involving a node and so is very quick, even if the degree is very large.
+
+To add properties to vertices we need to add an Entity to our schema. Entities are associated with a vertex and contain a set of properties about that vertex.
+
+##### Data schema
+This is our new data schema. You can we we have added a Cardinality Entity. This will be added to every vertex in the Graph. This Entity has a 'Cardinality' property that will hold the cardinality value.
+```json
+{
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "count": "count.int"
+      }
+    },
+    "blue": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "count": "count.int"
+      }
+    }
+  },
+  "entities": {
+    "Cardinality": {
+      "vertex": "vertex.string",
+      "properties": {
+        "edgeGroup": "set",
+        "hllp": "hllp",
+        "count": "count.int"
+      },
+      "groupBy": [
+        "edgeGroup"
+      ]
+    }
+  }
+}
+```
+
+The data schema now also has 2 different edges, a red edge and a blue edge. To allow users to differentiate between the cardinality of each edge we have added an edgeGroup property to the Cardinality Entity. This property is included in the groupBy so that it prevents Cardinalities for the different edge colours being merged together.
+
+##### Data types
+We have added a new data type - hllp. This is a HyperLogLogPlus object.
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "count.int": {
+      "class": "java.lang.Integer",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo": true,
+            "value": 0
+          }
+        }
+      ]
+    },
+    "set": {
+      "class": "java.util.TreeSet"
+    },
+    "hllp": {
+      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the HyperLogLogPlus object. Gaffer will automatically aggregate the cardinalities, using the provided aggregator, so they will keep up to date as new elements are added to the graph.
+```json
+{
+  "types": {
+    "count.int": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.Sum"
+      }
+    },
+    "set": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.SetAggregator"
+      }
+    },
+    "hllp": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.function.aggregate.HyperLogLogPlusAggregator"
+      },
+      "serialiserClass": "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+    }
+  }
+}
+```
+
+
+Here are all the edges loaded into the graph:
+
+```
+Edge{source=1, destination=2, directed=false, group='blue', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>2}} 
+Edge{source=1, destination=4, directed=false, group='red', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=5, directed=false, group='blue', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=false, group='red', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=6, directed=false, group='blue', properties={count=<java.lang.Integer>1}} 
+
+```
+
+
+We can fetch all cardinalities for all the vertices using the following operation:
+
+```java
+final GetAllEntities getAllCardinalities =
+        new GetAllEntities.Builder()
+                .view(new View.Builder()
+                        .entity("Cardinality")
+                        .build())
+                .build();
+```
+
+If we look at the cardinality value of the HyperLogLogPlus property the values are:
+
+```
+Vertex 1 [red]: 3
+Vertex 1 [blue]: 2
+Vertex 2 [red]: 2
+Vertex 2 [blue]: 2
+Vertex 3 [red]: 2
+Vertex 4 [red]: 1
+Vertex 5 [blue]: 1
+Vertex 6 [blue]: 1
+
+```
+
+You can see we get a different cardinality value for the different colour edges at each vertex. If we want to merge these cardinalities together we can add 'groupBy=[]' to the operation view to override the groupBy defined in the schema.
+
+```java
+final GetAllEntities getAllSummarisedCardinalities =
+        new GetAllEntities.Builder()
+                .view(new View.Builder()
+                        .entity("Cardinality", new ViewElementDefinition.Builder()
+                                .groupBy()
+                                .build())
+                        .build())
+                .build();
+```
+Now you can see the cardinality values have been merged together at each vertex:
+
+```
+Vertex 1 [blue, red]: 4
+Vertex 2 [blue, red]: 3
+Vertex 3 [red]: 2
+Vertex 4 [red]: 1
+Vertex 5 [blue]: 1
+Vertex 6 [blue]: 1
+
+```
+
+For large Graphs it is not recommended to use the 'Get All' methods as this could result in a full scan of the data and may return a lot of results. This next snippet shows you how you can query for a single cardinality value.
+
+```java
+final GetEntities<EntitySeed> getCardinalities =
+        new GetEntities.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .view(new View.Builder()
+                        .entity("Cardinality", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("edgeGroup")
+                                        .execute(new IsEqual(CollectionUtil.treeSet("red")))
+                                        .build())
+                                .build())
+                        .build())
+                .build();
+```
+As you can see the query just simply asks for an entities at vertex '1' and filters for only 'Cardinality' entities that have an edgeGroup property equal to 'red'. The result is:
+```
+Vertex 1 [red]: 3
+
+```
+gettingstarted.walkthrough.WalkthroughRunner INFO  - 
 
 
