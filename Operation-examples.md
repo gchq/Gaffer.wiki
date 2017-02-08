@@ -1,4 +1,4 @@
-Copyright 2016 Crown Copyright
+Copyright 2016-2017 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -28,6 +28,7 @@ _This page has been generated from code. To make any changes please update the o
 11. [GetElements](#getelements-example)
 12. [GetEntities](#getentities-example)
 13. [Limit](#limit-example)
+14. [NamedOperation](#namedoperation-example)
 
 
 In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/gchq/Gaffer/wiki/Accumulo-specific-operation-examples).
@@ -51,6 +52,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 new AddElements.Builder()
                 .elements(new Entity.Builder()
@@ -67,6 +69,7 @@ new AddElements.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -93,6 +96,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.add.AddElements"
@@ -129,6 +133,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
         .first(new GetAllElements<>())
@@ -137,6 +142,7 @@ final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -176,6 +182,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
         .first(new GetAllElements<>())
@@ -184,6 +191,7 @@ final OperationChain<GroupCounts> opChain = new OperationChain.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -232,6 +240,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<ElementSeed> operation = new GetEdges.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -240,6 +249,7 @@ final GetEdges<ElementSeed> operation = new GetEdges.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -260,6 +270,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
@@ -292,6 +303,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<ElementSeed> build = new GetEdges.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -301,6 +313,7 @@ final GetEdges<ElementSeed> build = new GetEdges.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -321,6 +334,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
@@ -352,6 +366,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final OperationChain<CloseableIterable<Edge>> opChain = new OperationChain.Builder()
         .first(new GetEdges.Builder<>()
@@ -363,6 +378,7 @@ final OperationChain<CloseableIterable<Edge>> opChain = new OperationChain.Build
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -421,6 +437,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GenerateElements<String> operation = new GenerateElements.Builder<String>()
         .objects(Arrays.asList("1,1", "1,2,1"))
@@ -429,6 +446,7 @@ final GenerateElements<String> operation = new GenerateElements.Builder<String>(
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -441,6 +459,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements"
@@ -469,6 +488,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GenerateElements<Object> operation = new GenerateElements.Builder<>()
         .objects(Arrays.asList(
@@ -479,6 +499,7 @@ final GenerateElements<Object> operation = new GenerateElements.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -500,6 +521,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements"
@@ -535,6 +557,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GenerateObjects<Element, String> operation = new GenerateObjects.Builder<Element, String>()
         .elements(Arrays.asList(
@@ -553,6 +576,7 @@ final GenerateObjects<Element, String> operation = new GenerateObjects.Builder<E
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -582,6 +606,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects"
 ```
@@ -609,6 +634,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GenerateObjects<Element, Object> operation = new GenerateObjects.Builder<>()
         .elements(Arrays.asList(
@@ -627,6 +653,7 @@ final GenerateObjects<Element, Object> operation = new GenerateObjects.Builder<>
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -655,6 +682,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects"
@@ -690,6 +718,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
         .addSeed(new EntitySeed(2))
@@ -697,6 +726,7 @@ final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -714,6 +744,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
@@ -744,6 +775,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
         .addSeed(new EntitySeed(2))
@@ -752,6 +784,7 @@ final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -769,6 +802,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
@@ -798,6 +832,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
         .addSeed(new EntitySeed(2))
@@ -820,6 +855,7 @@ final GetAdjacentEntitySeeds operation = new GetAdjacentEntitySeeds.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -866,6 +902,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds"
 ```
@@ -899,11 +936,13 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllEdges operation = new GetAllEdges();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -917,6 +956,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEdges"
@@ -949,6 +989,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllEdges operation = new GetAllEdges.Builder()
         .view(new View.Builder()
@@ -963,6 +1004,7 @@ final GetAllEdges operation = new GetAllEdges.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -992,6 +1034,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEdges"
@@ -1027,11 +1070,13 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllElements<Element> operation = new GetAllElements<>();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1045,6 +1090,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
@@ -1082,6 +1128,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllElements<Element> operation = new GetAllElements.Builder<>()
         .view(new View.Builder()
@@ -1102,6 +1149,7 @@ final GetAllElements<Element> operation = new GetAllElements.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1143,6 +1191,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
@@ -1180,11 +1229,13 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllEntities operation = new GetAllEntities();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1198,6 +1249,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEntities"
@@ -1229,6 +1281,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllEntities operation = new GetAllEntities.Builder()
         .view(new View.Builder()
@@ -1243,6 +1296,7 @@ final GetAllEntities operation = new GetAllEntities.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1272,6 +1326,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllEntities"
@@ -1307,6 +1362,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -1315,6 +1371,7 @@ final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1339,6 +1396,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
@@ -1367,6 +1425,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -1383,6 +1442,7 @@ final GetEdges<EdgeSeed> operation = new GetEdges.Builder<EdgeSeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1424,6 +1484,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
@@ -1450,6 +1511,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
         .addSeed(new EntitySeed(2))
@@ -1457,6 +1519,7 @@ final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1474,6 +1537,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
@@ -1504,6 +1568,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
         .addSeed(new EntitySeed(2))
@@ -1512,6 +1577,7 @@ final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1529,6 +1595,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
@@ -1558,6 +1625,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
         .addSeed(new EntitySeed(2))
@@ -1574,6 +1642,7 @@ final GetEdges<EntitySeed> operation = new GetEdges.Builder<EntitySeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1608,6 +1677,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEdges"
 ```
@@ -1641,6 +1711,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
         .addSeed(new EntitySeed(2))
@@ -1649,6 +1720,7 @@ final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1671,6 +1743,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
@@ -1705,6 +1778,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
         .addSeed(new EntitySeed(2))
@@ -1727,6 +1801,7 @@ final GetElements<ElementSeed, Element> operation = new GetElements.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1778,6 +1853,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
 ```
@@ -1807,6 +1883,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElements<EntitySeed, Element> operation = new GetElements.Builder<EntitySeed, Element>()
         .addSeed(new EntitySeed(2))
@@ -1814,6 +1891,7 @@ final GetElements<EntitySeed, Element> operation = new GetElements.Builder<Entit
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1831,6 +1909,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
@@ -1862,6 +1941,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSeed, Element>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -1869,6 +1949,7 @@ final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSee
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1888,6 +1969,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
@@ -1917,6 +1999,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSeed, Element>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -1938,6 +2021,7 @@ final GetElements<EdgeSeed, Element> operation = new GetElements.Builder<EdgeSee
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1985,6 +2069,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements"
@@ -2020,6 +2105,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
         .addSeed(new EntitySeed(1))
@@ -2028,6 +2114,7 @@ final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2048,6 +2135,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
@@ -2076,6 +2164,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
         .addSeed(new EntitySeed(1))
@@ -2092,6 +2181,7 @@ final GetEntities<EntitySeed> operation = new GetEntities.Builder<EntitySeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2129,6 +2219,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
 ```
@@ -2155,6 +2246,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -2162,6 +2254,7 @@ final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2181,6 +2274,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
@@ -2209,6 +2303,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
         .addSeed(new EdgeSeed(1, 2, true))
@@ -2224,6 +2319,7 @@ final GetEntities<EdgeSeed> operation = new GetEntities.Builder<EdgeSeed>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2259,6 +2355,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetEntities"
@@ -2293,6 +2390,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetAllElements<Element> operation = new GetAllElements.Builder<>()
         .limitResults(3)
@@ -2300,6 +2398,7 @@ final GetAllElements<Element> operation = new GetAllElements.Builder<>()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2314,6 +2413,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
@@ -2343,6 +2443,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final OperationChain<CloseableIterable<Element>> opChain = new OperationChain.Builder()
         .first(new GetAllElements<>())
@@ -2353,6 +2454,7 @@ final OperationChain<CloseableIterable<Element>> opChain = new OperationChain.Bu
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -2380,3 +2482,197 @@ Edge{source=1, destination=2, directed=true, group='edge', properties={count=<ja
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 -----------------------------------------------
+
+
+
+
+NamedOperation example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.named.operation.NamedOperation](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/named/operation/NamedOperation.html).
+
+#### Add named operation
+
+As Java:
+
+
+```java
+final AddNamedOperation operation = new AddNamedOperation.Builder()
+        .operationChain(new OperationChain.Builder()
+                .first(new GetAdjacentEntitySeeds.Builder()
+                        .inOutType(GetOperation.IncludeIncomingOutgoingType.OUTGOING)
+                        .build())
+                .then(new GetAdjacentEntitySeeds.Builder()
+                        .inOutType(GetOperation.IncludeIncomingOutgoingType.OUTGOING)
+                        .deduplicate(true)
+                        .build())
+                .build())
+        .description("2 hop query")
+        .name("2-hop")
+        .readAccessRoles("read-user")
+        .writeAccessRoles("write-user")
+        .overwrite()
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operationChain" : {
+    "operations" : [ {
+      "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds",
+      "deduplicate" : false,
+      "includeEntities" : true,
+      "includeEdges" : "ALL",
+      "includeIncomingOutGoing" : "OUTGOING",
+      "seedMatching" : "RELATED",
+      "populateProperties" : true
+    }, {
+      "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentEntitySeeds",
+      "deduplicate" : true,
+      "includeEntities" : true,
+      "includeEdges" : "ALL",
+      "includeIncomingOutGoing" : "OUTGOING",
+      "seedMatching" : "RELATED",
+      "populateProperties" : true
+    } ]
+  },
+  "operationName" : "2-hop",
+  "description" : "2 hop query",
+  "readAccessRoles" : [ "read-user" ],
+  "writeAccessRoles" : [ "write-user" ],
+  "overwriteFlag" : true
+}
+```
+
+When used in a chain add the class as a property:
+
+
+```json
+"class" : "uk.gov.gchq.gaffer.named.operation.AddNamedOperation"
+```
+
+-----------------------------------------------
+
+#### Get all named operations
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final GetAllNamedOperations operation = new GetAllNamedOperations();
+```
+
+As JSON:
+
+
+```json
+{ }
+```
+
+When used in a chain add the class as a property:
+
+
+```json
+"class" : "uk.gov.gchq.gaffer.named.operation.GetAllNamedOperations"
+```
+
+Results:
+
+```
+uk.gov.gchq.gaffer.named.operation.NamedOperation@296746c9[operationName=2-hop,description=2 hop query]
+```
+-----------------------------------------------
+
+#### Run named operation
+
+Using this simple directed graph:
+
+```
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final NamedOperation operation = new NamedOperation.Builder()
+        .name("2-hop")
+        .seeds(Collections.singletonList(new EntitySeed(2)))
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operationName" : "2-hop",
+  "seeds" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed",
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  } ]
+}
+```
+
+When used in a chain add the class as a property:
+
+
+```json
+"class" : "uk.gov.gchq.gaffer.named.operation.NamedOperation"
+```
+
+Results:
+
+```
+EntitySeed{vertex=4}
+```
+-----------------------------------------------
+
+#### Delete named operation
+
+As Java:
+
+
+```java
+final DeleteNamedOperation operation = new DeleteNamedOperation.Builder()
+        .name("2-hop")
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operationName" : "2-hop"
+}
+```
+
+When used in a chain add the class as a property:
+
+
+```json
+"class" : "uk.gov.gchq.gaffer.named.operation.DeleteNamedOperation"
+```
+
+-----------------------------------------------
+

@@ -1,4 +1,4 @@
-Copyright 2016 Crown Copyright
+Copyright 2016-2017 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -17,15 +17,20 @@ _This page has been generated from code. To make any changes please update the g
 
 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
 2. [Examples](#examples)
-  1. [Example 1 - Load some data and run a simple query](#example-1---load-some-data-and-run-a-simple-query)
-  2. [Example 2 - Querying for specific Groups](#example-2---querying-for-specific-groups)
-  3. [Example 3 - Filtering](#example-3---filtering)
-  4. [Example 4 - Transforms](#example-4---transforms)
-  5. [Example 5 - Visibilities](#example-5---visibilities)
-  6. [Example 6 - Operation Chains](#example-6---operation-chains)
-  7. [Example 7 - Subgraphs](#example-7---subgraphs)
-  8. [Example 8 - Aggregation](#example-8---aggregation)
-  9. [Example 9 - Cardinalities](#example-9---cardinalities)
+  1. [Example - Load some data and run a simple query](#example---load-some-data-and-run-a-simple-query)
+  2. [Example - Querying for specific Groups](#example---querying-for-specific-groups)
+  3. [Example - Filtering](#example---filtering)
+  4. [Example - Transforms](#example---transforms)
+  5. [Example - Visibilities](#example---visibilities)
+  6. [Example - Operation Chains](#example---operation-chains)
+  7. [Example - Subgraphs](#example---subgraphs)
+  8. [Example - Aggregation](#example---aggregation)
+  9. [Example - Cardinalities](#example---cardinalities)
+  10. [Example - Using LongsSketch to estimate the frequency of longs seen on an Element](#example---using-longssketch-to-estimate-the-frequency-of-longs-seen-on-an-element)
+  11. [Example - Using DoublesUnion to estimate the quantiles of doubles seen on an Element](#example---using-doublesunion-to-estimate-the-quantiles-of-doubles-seen-on-an-element)
+  12. [Example - Using ReservoirItemsUnion to store a random sample of strings seen on an Element](#example---using-reservoiritemsunion-to-store-a-random-sample-of-strings-seen-on-an-element)
+  13. [Example - Using Union to estimate the size of the graph](#example---using-union-to-estimate-the-size-of-the-graph)
+  14. [Example - Schemas](#example---schemas)
 
 
 ## A *Very* Short Introduction to Gaffer
@@ -79,13 +84,14 @@ The examples can then be run from the JAR, for instance
 ```bash
 java -cp example/example-graph/target/example-jar-with-dependencies.jar uk.gov.gchq.gaffer.example.gettingstarted.analytic.LoadAndQuery1
 ```
-### Example 1 - Load some data and run a simple query
+### Example - Load some data and run a simple query
 
 The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
 We'll walk through it in some detail.
 
 First, let’s do the most basic thing; take some data from a file, load it into a [MockAccumuloStore](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/MockAccumuloStore.html) and then run a very simple query to return some graph edges that contain specific vertices. We'll also look at specific examples of the [ElementGenerator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/generator/ElementGenerator.html) and [Schema](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/schema/Schema.html) we introduced in the previous section.
+
 
 ```csv
 1,2
@@ -96,6 +102,7 @@ First, let’s do the most basic thing; take some data from a file, load it into
 1,4
 2,3
 ```
+
 
 #### Generating Graph Elements
 
@@ -185,6 +192,7 @@ The DataSchema is a json document that describes the Elements in the Graph.
 
 The first section describes the Edges we just created in the DataGenerator:
 
+
 ```json
 {
   "edges": {
@@ -200,6 +208,7 @@ The first section describes the Edges we just created in the DataGenerator:
 }
 ```
 
+
 We have one Edge Group, `"data"`. The Group simply labels a particular type of Edge defined by its vertex types, directed flag and set of properties.
 
 The `“data”` Edges have source and destination vertices of type `"vertex.string"` and a single property called `"count"` of type `"count.int"`. These types are defined in the DataType file.
@@ -207,6 +216,7 @@ The `“data”` Edges have source and destination vertices of type `"vertex.str
 ##### The DataTypes
 
 The DataTypes is a json document that describes the types of objects used by Elements
+
 
 ```json
 {
@@ -247,6 +257,7 @@ The DataTypes is a json document that describes the types of objects used by Ele
 }
 ```
 
+
 First we'll look at `"vertex.string"`. This basically says that any object of type `"vertex.string"` is a Java String. The [Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Exists.html) says that the object must exist (i.e is not null). The validator ensures that when we load data into the Graph any `"data"` Edge where the source and destination vertices are not a non-null String will be rejected.
 
 The property `"count"` on the `"data"` Edges is of type `"count.int"`. This says that any object of type `"count.int"` is a Java Integer. This time the validator mandates that the count object's value must be greater than or equal to 0. If we have a `"data"` Edge with a count that's not an Integer or is an Integer but has a value less than 0 it won't be loaded into the Graph.
@@ -254,6 +265,7 @@ The property `"count"` on the `"data"` Edges is of type `"count.int"`. This says
 ##### The StoreTypes
 
 The next file used to instantiate our Graph is StoreTypes. For this example it is quite simple:
+
 ```json
 {
   "types": {
@@ -265,6 +277,7 @@ The next file used to instantiate our Graph is StoreTypes. For this example it i
   }
 }
 ```
+
 
 The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
 It describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
@@ -286,6 +299,7 @@ We've used the [Sum](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/ag
 
 ##### The StoreProperties
 
+
 ```properties
 
 gaffer.store.class=uk.gov.gchq.gaffer.accumulostore.SingleUseMockAccumuloStore
@@ -297,6 +311,7 @@ accumulo.user=user01
 accumulo.password=password
 
 ```
+
 
 Finally we have the StoreProperties. As we said previously, this contains information specific to the actual instance of the Store you are using. This is covered in more detail in the [Accumulo Store User Guide](https://github.com/gchq/Gaffer/wiki/Accumulo-Store-User-Guide).
 
@@ -359,13 +374,14 @@ Edge{source=1, destination=4, directed=false, group='data', properties={count=<j
 
 
 
-### Example 2 - Querying for specific Groups
+### Example - Querying for specific Groups
 
 The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
 This time we'll see at what happens when we have more than one Group.
 
 The data file for this example has simple pairs of integers, as before, but now each pair has a colour as well. It's worth noting that in the data file the same pairs sometimes appear more than once but with different colour labels:
+
 
 ```csv
 1,2,red
@@ -378,6 +394,7 @@ The data file for this example has simple pairs of integers, as before, but now 
 1,4,red
 2,3,green
 ```
+
 
 #### Graph Elements
 
@@ -422,6 +439,7 @@ Edge{source=2, destination=3, directed=false, group='green', properties={count=<
 
 Because we now have multiple Groups, the DataSchema, is different to the previous example. We've still got the same types defined in the DataTypes and StoreTypes files, but we've now got more Edges:
 
+
 ```json
 {
   "edges": {
@@ -453,6 +471,7 @@ Because we now have multiple Groups, the DataSchema, is different to the previou
 }
 ```
 
+
 The StoreProperties haven't changed because we are using exactly the same Store as before, we're just putting different data into it.
 
 #### Loading and Querying the Data
@@ -462,6 +481,7 @@ We create a Graph and load the data using the [AddElements](http://gchq.github.i
 This time we'll run 2 queries using [GetEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEdges.html).
 
 The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "1". The result is:
+
 ```
 Edge{source=1, destination=2, directed=false, group='green', properties={count=<java.lang.Integer>2}} 
 Edge{source=1, destination=2, directed=false, group='red', properties={count=<java.lang.Integer>2}} 
@@ -503,7 +523,7 @@ We'll explore the [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/el
 
 
 
-### Example 3 - Filtering
+### Example - Filtering
 
 The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
@@ -554,6 +574,7 @@ final CloseableIterable<Edge> filteredResults = graph.execute(getRelatedEdgesWit
 
 In the dataTypes file we specify validation conditions. You’ll see that we’ve specified there that the `”count”` property’s value must be >= 0:
 
+
 ```json
 {
   "types": {
@@ -593,6 +614,7 @@ In the dataTypes file we specify validation conditions. You’ll see that we’v
 }
 ```
 
+
 Our ViewElementDefinition allows us to override this by using a [FilterFunction](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/FilterFunction.html) function.
 
 If we run the query, we now get only those vertex `”1”` Edges where the `”count”` > 3:
@@ -604,13 +626,14 @@ Edge{source=1, destination=2, directed=false, group='data', properties={count=<j
 
 
 
-### Example 4 - Transforms
+### Example - Transforms
 
 The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
 In this example we’ll look at how to query for a some Edges and then add a new property to the Edges in the result set.
 
 The consists of pairs of integers as usual, but this time we have an extra value associated with each pair:
+
 
 ```csv
 1,2,6
@@ -625,6 +648,7 @@ The consists of pairs of integers as usual, but this time we have an extra value
 1,3,77
 1,3,51
 ```
+
 
 From this we’ll create edges with a `”count”` property as usual and an additional property, we’ll call it `”thing”` derived from the third value in the data file:
 
@@ -698,13 +722,14 @@ Comparing with the previous query we’ve now got a new `”mean”` property on
 
 
 
-### Example 5 - Visibilities
+### Example - Visibilities
 
 The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
 In this example we'll add a visibility to our Edges so that we can control access to them.
 
 Each row in our data file is a pair of integers with a colour label and a visibility. The visibility is either `"public"` or `"private"`. Anyone should be able to see Edges labelled `"public"` but only those with the correct credentials should be able to see `"private"` Edges. Of course, those allowed to access `"private"` Edges can also see `"public"` Edges.
+
 ```csv
 1,2,red,public
 1,2,red,public
@@ -714,6 +739,7 @@ Each row in our data file is a pair of integers with a colour label and a visibi
 1,4,red,public
 1,4,red,public
 ```
+
 
 First we'll have a step through of the code and see what happens when we run it. Then we'll go into a bit more detail about how it all works.
 
@@ -754,6 +780,7 @@ Edge{source=1, destination=4, directed=false, group='red', properties={visibilit
 ```
 
 Because we've added an extra property we need to add it to the DataSchema - all the edges get a new `"visibility"` property. We have also told Gaffer that whenever it sees a property called 'visibility' this is a special property and should be used for restricting a user's visibility of the data.:
+
 ```json
 {
   "edges": {
@@ -789,7 +816,9 @@ Because we've added an extra property we need to add it to the DataSchema - all 
 }
 ```
 
+
 and we've defined a new `"visibility.string"` type in our DataTypes, which is a Java String and must be non-null to be loaded into the Graph.:
+
 ```json
 {
   "types": {
@@ -839,7 +868,9 @@ and we've defined a new `"visibility.string"` type in our DataTypes, which is a 
 }
 ```
 
+
 We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/function/aggregate/VisibilityAggregator.java) function.
+
 ```json
 {
   "types": {
@@ -857,6 +888,7 @@ We've also updated the StoreTypes and specified that the visibility property is 
   }
 }
 ```
+
 
 
 After creating a Graph and adding our Edges to it we run a simple query to get back all edges containing vertex `"1"`... and we get nothing back.
@@ -915,7 +947,7 @@ Notice that the Edges have been aggregated. The `public` and `private` edges hav
 
 
 
-### Example 6 - Operation Chains
+### Example - Operation Chains
 
 The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
@@ -923,6 +955,7 @@ In the previous examples we have had several steps to get data into Gaffer.
 In this example we will show you a way of using an operation chain to both generate the elements from the data file and add them directly to the graph.
 
 The schema is very similar to the previous examples except that the edges are now directed and the data now also contains is:
+
 
 ```csv
 1,2
@@ -938,6 +971,7 @@ The schema is very similar to the previous examples except that the edges are no
 4,1
 4,2
 ```
+
 
 Operation chains are simply a list of operations in which the operations are executed sequentially, using the output from the first operation as the input to the next operation.
 This allows us to simplifying the addition of elements from the data file. It can now be done as follows:
@@ -1042,7 +1076,7 @@ For more examples of different types of operations see [Operation Examples](http
 
 
 
-### Example 7 - Subgraphs
+### Example - Subgraphs
 
 The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
@@ -1102,7 +1136,7 @@ Edge{source=1, destination=3, directed=true, group='data', properties={count=<ja
 
 
 
-### Example 8 - Aggregation
+### Example - Aggregation
 
 The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
 
@@ -1114,6 +1148,7 @@ This example demonstrates the aggregation functionality in Gaffer. Aggregation i
 2. Query aggregation allows additional summarisation depending on a user's visibility permissions and any overridden groupBy properties provided at query time.
 
 The data file for this example has simple pairs of integers, as before and each pair has a timestamp and a visibility (public or private):
+
 
 ```csv
 1,2,01/01/2016 00:00:00,public
@@ -1133,9 +1168,11 @@ The data file for this example has simple pairs of integers, as before and each 
 1,3,04/01/2016 00:00:00,public
 ```
 
+
 The schema is similar to what we have seen before, but we have added a start date and a end date property. These properties have been added to the groupBy field. Properties in the groupBy will be used to determine whether elements should be aggregated together at ingest.
 
 ##### Data schema
+
 ```json
 {
   "edges": {
@@ -1159,7 +1196,9 @@ The schema is similar to what we have seen before, but we have added a start dat
 }
 ```
 
+
 ##### Data types
+
 ```json
 {
   "types": {
@@ -1227,7 +1266,9 @@ The schema is similar to what we have seen before, but we have added a start dat
 }
 ```
 
+
 ##### Store types
+
 ```json
 {
   "types": {
@@ -1255,6 +1296,7 @@ The schema is similar to what we have seen before, but we have added a start dat
   }
 }
 ```
+
 
 Once we have loaded the data into Gaffer, we can fetch all the edges using a user that can see both public and private data.
 
@@ -1349,7 +1391,7 @@ Edge{source=1, destination=3, directed=true, group='data', properties={visibilit
 
 
 
-### Example 9 - Cardinalities
+### Example - Cardinalities
 
 The code for this example is [LoadAndQuery9](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery9.java)
 
@@ -1359,6 +1401,7 @@ To add properties to vertices we need to add an Entity to our schema. Entities a
 
 ##### Data schema
 This is our new data schema. You can we we have added a Cardinality Entity. This will be added to every vertex in the Graph. This Entity has a 'Cardinality' property that will hold the cardinality value.
+
 ```json
 {
   "edges": {
@@ -1395,10 +1438,12 @@ This is our new data schema. You can we we have added a Cardinality Entity. This
 }
 ```
 
+
 The data schema now also has 2 different edges, a red edge and a blue edge. To allow users to differentiate between the cardinality of each edge we have added an edgeGroup property to the Cardinality Entity. This property is included in the groupBy so that it prevents Cardinalities for the different edge colours being merged together.
 
 ##### Data types
 We have added a new data type - hllp. This is a HyperLogLogPlus object.
+
 ```json
 {
   "types": {
@@ -1445,8 +1490,10 @@ We have added a new data type - hllp. This is a HyperLogLogPlus object.
 ```
 
 
+
 ##### Store types
 Here we have added in the serialiser and aggregator for the HyperLogLogPlus object. Gaffer will automatically aggregate the cardinalities, using the provided aggregator, so they will keep up to date as new elements are added to the graph.
+
 ```json
 {
   "types": {
@@ -1469,6 +1516,7 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
   }
 }
 ```
+
 
 
 Here are all the edges loaded into the graph:
@@ -1551,7 +1599,919 @@ final GetEntities<EntitySeed> getCardinalities =
                 .build();
 ```
 As you can see the query just simply asks for an entities at vertex '1' and filters for only 'Cardinality' entities that have an edgeGroup property equal to 'red'. The result is:
+
 ```
 Vertex 1 [red]: 3
+
+```
+
+
+
+### Example - Using LongsSketch to estimate the frequency of longs seen on an Element
+
+The code for this example is [LoadAndQuery10](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery10.java)
+
+This example demonstrates how the LongsSketch sketch from the Data Sketches library can be used to maintain estimates of the frequencies of longs stored on on vertices and edges. For example suppose every time an edge is observed there is a long value associated with it which specifies the size of the interaction. Storing all the different longs on the edge could be expensive in storage. Instead we can use a LongsSketch which will give us approximate counts of the number of times a particular long was observed.
+
+##### Data schema
+This is our new data schema. The edge has a property called 'longsSketch'. This will store the LongsSketch object.
+
+```json
+{
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "longsSketch": "longs.sketch"
+      }
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'longs.sketch'. This is a com.yahoo.sketches.frequencies.LongsSketch object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "longs.sketch": {
+      "class": "com.yahoo.sketches.frequencies.LongsSketch"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the LongsSketch object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
+```json
+{
+  "types": {
+    "longs.sketch": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.function.aggregate.LongsSketchAggregator"
+      },
+      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser"
+    }
+  }
+}
+```
+
+
+Only one edge is in the graph. This was added 1000 times, and each time it had the 'longs.sketch' property containing a randomly generated long between 0 and 9 (inclusive). The sketch does not retain all the distinct occurrences of these long values, but allows one to estimate the number of occurrences of the different values. Here is the Edge:
+
+```
+Edge{source=A, destination=B, directed=false, group='red', properties={longsSketch=<com.yahoo.sketches.frequencies.LongsSketch>FrequentLongsSketch:
+  Stream Length    : 1000
+  Max Error Offset : 0
+ReversePurgeLongHashMap:
+         Index:     States              Values Keys
+             0:          1                 112 0
+             3:          1                  96 6
+             5:          1                 103 5
+             6:          2                  92 4
+             7:          1                  98 8
+             8:          4                  98 9
+             9:          3                  91 2
+            12:          1                 106 1
+            13:          1                  99 7
+            14:          1                 105 3
+}} 
+
+```
+
+This is not very illuminating as this just shows the default `toString()` method on the sketch. To get value from it we need to call methods on the LongsSketch object. Let's get estimates of the frequencies of the values 1 and 9.
+
+We can fetch all cardinalities for all the vertices using the following code:
+
+```java
+final GetEdges<EdgeSeed> query = new GetEdges.Builder<EdgeSeed>()
+        .addSeed(new EdgeSeed("A", "B", false))
+        .build();
+final Iterable<Edge> edges = graph.execute(query, user);
+final Edge edge = edges.iterator().next();
+final LongsSketch longsSketch = (LongsSketch) edge.getProperty("longsSketch");
+final String estimates = "Edge A-B: 1L seen approximately " + longsSketch.getEstimate(1L)
+    + " times, 9L seen approximately " + longsSketch.getEstimate(9L) + " times.";
+```
+
+The results are as follows. As 1000 edges were generated with a long randomly sampled from 0 to 9 then the occurrence of each is approximately 100.
+
+```
+Edge A-B: 1L seen approximately 106 times, 9L seen approximately 98 times.
+
+```
+
+
+
+### Example - Using DoublesUnion to estimate the quantiles of doubles seen on an Element
+
+The code for this example is [LoadAndQuery11](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery11.java)
+
+This example demonstrates how the DoublesUnion sketch from the Data Sketches library can be used to maintain estimates of the quantiles of a distribution of doubles. Suppose that every time an edge is observed, there is a double value associated with it, for example a value between 0 and 1 giving the score of the edge. Instead of storing a property that contains all the doubles observed, we can store a DoublesUnion which will allow us to estimate the median double, the 99th percentile, etc.
+
+##### Data schema
+This is our new data schema. The edge has a property called 'doublesUnion'. This will store the DoublesUnion object.
+
+```json
+{
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "doublesUnion": "doubles.union"
+      }
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'doubles.union'. This is a com.yahoo.sketches.quantiles.DoublesUnion object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "doubles.union": {
+      "class": "com.yahoo.sketches.quantiles.DoublesUnion"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the DoublesUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
+```json
+{
+  "types": {
+    "doubles.union": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.function.aggregate.DoublesUnionAggregator"
+      },
+      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser"
+    }
+  }
+}
+```
+
+
+Only one edge is in the graph. This was added 1000 times, and each time it had the 'doublesUnion' property containing a randomly generated double from the normal distribution with mean 0 and standard distribution 1. The sketch does not retain all the distinct occurrences of these double values, but allows one to estimate the quantiles of the distribution of these values. Here is the Edge:
+
+```
+Edge{source=A, destination=B, directed=false, group='red', properties={doublesUnion=<com.yahoo.sketches.quantiles.HeapDoublesUnion>
+### HeapDoublesSketch SUMMARY: 
+   K                            : 128
+   N                            : 1,000
+   Levels (Total, Valid)        : 2, 2
+   Level Bit Pattern            : 11
+   BaseBufferCount              : 232
+   Retained Items               : 488
+   Storage Bytes                : 3,936
+   Normalized Rank Error        : 1.725%
+   Min Value                    : -3.148
+   Max Value                    : 3.112
+### END SKETCH SUMMARY
+}} 
+
+```
+
+This is not very illuminating as this just shows the default `toString()` method on the sketch. To get value from it we need to call methods on the DoublesUnion object. We can get an estimate for the 25th, 50th and 75th percentiles on edge A-B using the following code:
+
+```java
+final GetEdges<EdgeSeed> query = new GetEdges.Builder<EdgeSeed>()
+        .addSeed(new EdgeSeed("A", "B", false))
+        .build();
+final Iterable<Edge> edges = graph.execute(query, user);
+final Edge edge = edges.iterator().next();
+final DoublesUnion doublesUnion = (DoublesUnion) edge.getProperty("doublesUnion");
+final double[] quantiles = doublesUnion.getResult().getQuantiles(new double[]{0.25D, 0.5D, 0.75D});
+final String quantilesEstimate = "Edge A-B with percentiles of double property - 25th percentile: " + quantiles[0]
+        + ", 50th percentile: " + quantiles[1]
+        + ", 75th percentile: " + quantiles[2];
+```
+
+The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
+
+```
+Edge A-B with percentiles of double property - 25th percentile: -0.6622310432085671, 50th percentile: -0.009776218111167738, 75th percentile: 0.6412871980097263
+
+```
+
+We can also get the cumulative density function of the distribution of the doubles:
+
+```java
+final GetEdges<EdgeSeed> query2 = new GetEdges.Builder<EdgeSeed>()
+        .addSeed(new EdgeSeed("A", "B", false))
+        .build();
+final Iterable<Edge> edges2 = graph.execute(query2, user);
+final Edge edge2 = edges2.iterator().next();
+final DoublesSketch doublesSketch2 = ((DoublesUnion) edge2.getProperty("doublesUnion")).getResult();
+final double[] cdf = doublesSketch2.getCDF(new double[]{0.0D, 1.0D, 2.0D});
+final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
+        + ", at 1: " + cdf[1]
+        + ", at 2: " + cdf[2];
+```
+
+The results are:
+
+```
+Edge A-B with CDF values at 0: 0.51, at 1: 0.845, at 2: 0.987
+
+```
+
+
+
+### Example - Using ReservoirItemsUnion to store a random sample of strings seen on an Element
+
+The code for this example is [LoadAndQuery12](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery12.java)
+
+This example demonstrates how the ReservoirItemsUnion<String> sketch from the Data Sketches library can be used to maintain estimates of properties on vertices and edges. The ReservoirItemsUnion<String> sketch allows a sample of a set of strings to be maintained. We give two examples of this. The first is if when an edge is observed there is a string property associated to it, and there are a lot of different values of that string. We may not want to store all the different values of the string, but we may want to see a random sample of them. The second example is to store on an Entity a sketch which gives a sample of the vertices that are connected to the vertex. Even if we are storing all the edges then producing a random sample of the vertices attached to a vertex may not be quick (for example if a vertex has degree 10,000 then producing a sample of a random 10 neighbours would require scanning all the edges - storing the sketch on the Entity means that the sample will be precomputed and can be returned without scanning the edges).
+
+##### Data schema
+This is our new data schema. The edge has a property called 'stringsSample'. This will store the ReservoirItemsUnion<String> object. The entity has a property called 'neighboursSample'. This will also store a ReservoirItemsUnion<String> object.
+
+```json
+{
+  "entities": {
+    "blueEntity": {
+      "vertex": "vertex.string",
+      "properties": {
+        "neighboursSample": "reservoir.strings.union"
+      }
+    }
+  },
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "stringsSample": "reservoir.strings.union"
+      }
+    },
+    "blue": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false"
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'reservoir.strings.union'. This is a com.yahoo.sketches.sampling.ReservoirItemsUnion object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "reservoir.strings.union": {
+      "class": "com.yahoo.sketches.sampling.ReservoirItemsUnion"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the ReservoirItemsUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
+```json
+{
+  "types": {
+    "reservoir.strings.union": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.function.aggregate.ReservoirItemsUnionAggregator"
+      },
+      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser"
+    }
+  }
+}
+```
+
+
+An edge A-B of group "red" was added to the graph 1000 times. Each time it had the stringsSample property containing a randomly generated string. Here is the edge:
+```
+Edge{source=A, destination=B, directed=false, group='red', properties={stringsSample=<com.yahoo.sketches.sampling.ReservoirItemsUnion>
+### ReservoirItemsUnion SUMMARY: 
+   Max k: 20
+   Gadget summary: 
+### ReservoirItemsSketch SUMMARY: 
+   k            : 20
+   n            : 1000
+   Current size : 20
+   Resize factor: X8
+### END SKETCH SUMMARY
+### END UNION SUMMARY
+}} 
+
+```
+
+This is not very illuminating as this just shows the default `toString()` method on the sketch. To get value from it we need to call a method on the ReservoirItemsUnion object:
+
+```java
+final GetEdges<EdgeSeed> query = new GetEdges.Builder<EdgeSeed>()
+        .addSeed(new EdgeSeed("A", "B", false))
+        .build();
+final Iterable<Edge> edges = graph.execute(query, user);
+final Edge edge = edges.iterator().next();
+final ReservoirItemsSketch<String> stringsSketch = ((ReservoirItemsUnion<String>) edge.getProperty("stringsSample"))
+        .getResult();
+final String[] samples = stringsSketch.getSamples();
+final StringBuilder sb = new StringBuilder("10 samples: ");
+for (int i = 0; i < 10 && i < samples.length; i++) {
+    if (i > 0) {
+        sb.append(", ");
+    }
+    sb.append(samples[i]);
+}
+```
+
+The results contain a random sample of the strings added to the edge:
+```
+10 samples: IBBGCHGGDG, IEJAFBIDFA, BACJHHJJFH, JGFBBGCHIH, HECDCDGIIC, CJHFACHCFI, FAGIIGBBGA, FBIDGIGBDE, DHBCDHGAFH, IFJDAEEBBH
+
+```
+
+500 edges of group "blue" were also added to the graph (edges X-Y0, X-Y1, ..., X-Y499). For each of these edges, an Entity was created for both the source and destination. Each Entity contained a 'neighboursSample' property that contains the vertex at the other end of the edge. We now get the Entity for the vertex X and display the sample of its neighbours:
+
+```java
+final GetEntities<EntitySeed> query2 = new GetEntities.Builder<EntitySeed>()
+        .addSeed(new EntitySeed("X"))
+        .build();
+final Iterable<Entity> entities = graph.execute(query2, user);
+final Entity entity = entities.iterator().next();
+final ReservoirItemsSketch<String> neighboursSketch = ((ReservoirItemsUnion<String>) entity.getProperty("neighboursSample"))
+        .getResult();
+final String[] neighboursSample = neighboursSketch.getSamples();
+sb.setLength(0);
+sb.append("10 samples: ");
+for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
+    if (i > 0) {
+        sb.append(", ");
+    }
+    sb.append(neighboursSample[i]);
+}
+```
+
+The results are:
+
+```
+10 samples: Y306, Y287, Y421, Y46, Y39, Y67, Y2, Y61, Y71, Y354
+
+```
+
+
+
+### Example - Using Union to estimate the size of the graph
+
+The code for this example is [LoadAndQuery13](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery13.java)
+
+This example demonstrates how the Union sketch from the Data Sketches library can be used to maintain estimates of the cardinalities of sets. The Union sketch is similar to a HyperLogLogPlusPlus, but it can also be used to create the intersections of sets. We give an example of how this can be used to monitor the changes to the number of edges in the graph over time.
+
+##### Data schema
+This is our new data schema. The edge has properties called 'startDate' and 'endDate'. These will be set to the midnight before the time of the occurrence of the edge and to midnight after the time of the occurrence of the edge. There is also a size property which will be a Union. This property will be aggregated over the 'groupBy' properties of startDate and endDate.
+
+```json
+{
+  "entities": {
+    "size": {
+      "vertex": "vertex.string",
+      "properties": {
+        "startDate": "date.earliest",
+        "endDate": "date.latest",
+        "size": "union"
+      },
+      "groupBy": [
+        "startDate",
+        "endDate"
+      ]
+    }
+  },
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "startDate": "date.earliest",
+        "endDate": "date.latest",
+        "count": "long.count"
+      },
+      "groupBy": [
+        "startDate",
+        "endDate"
+      ]
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'union'. This is a com.yahoo.sketches.theta.Union object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "date.earliest": {
+      "class": "java.util.Date",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "date.latest": {
+      "class": "java.util.Date",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.Exists"
+          }
+        }
+      ]
+    },
+    "long.count": {
+      "class": "java.lang.Long"
+    },
+    "union": {
+        "class": "com.yahoo.sketches.theta.Union"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the Union object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
+```json
+{
+  "types": {
+    "union": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.function.aggregate.UnionAggregator"
+      },
+      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser"
+    },
+    "date.earliest": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.ComparableMin"
+      }
+    },
+    "date.latest": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.ComparableMax"
+      }
+    },
+    "long.count": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.Sum"
+      }
+    }
+  }
+}
+```
+
+
+1000 different edges were added to the graph for the day 09/01/2017 (i.e. the startDate was the midnight at the start of the 9th, and the endDate was the midnight at the end of the 9th). For each edge, an Entity was created, with a vertex called "graph". This contained a Union object to which a string consisting of the source and destination was added. 500 edges were added to the graph for the day 10/01/2017. Of these, 250 were the same as edges that had been added in the previous day, but 250 were new. Again, for each edge, an Entity was created for the vertex called "graph".
+
+Here is the Entity for the different days:
+```
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@36dfbdaf, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@4f82663e, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
+
+```
+
+This is not very illuminating as this just shows the default `toString()` method on the sketch. To get value from it we need to call a method on the Union object:
+
+```java
+final GetAllEntities getAllEntities2 = new GetAllEntities();
+final Iterable<Entity> allEntities2 = graph.execute(getAllEntities2, user);
+final Iterator<Entity> it = allEntities2.iterator();
+final Entity entityDay1 = it.next();
+final CompactSketch sketchDay1 = ((Union) entityDay1.getProperty("size")).getResult();
+final Entity entityDay2 = it.next();
+final CompactSketch sketchDay2 = ((Union) entityDay2.getProperty("size")).getResult();
+final double estimateDay1 = sketchDay1.getEstimate();
+final double estimateDay2 = sketchDay2.getEstimate();
+```
+The result is:
+```
+1000.0
+500.0
+
+```
+
+Now we can get an estimate for the number of edges in common across the two days:
+
+```java
+final Intersection intersection = Sketches.setOperationBuilder().buildIntersection();
+intersection.update(sketchDay1);
+intersection.update(sketchDay2);
+final double intersectionSizeEstimate = intersection.getResult().getEstimate();
+```
+The result is:
+```
+250.0
+
+```
+
+We now get an estimate for the number of edges in total across the two days, by simply aggregating overall the properties:
+
+```java
+final GetAllEntities getAllEntities = new GetAllEntities.Builder()
+        .view(new View.Builder().entity("size", new ViewElementDefinition.Builder()
+                .groupBy() // set the group by properties to 'none'
+                .build())
+                .build())
+        .build();
+final Iterable<Entity> allEntities = graph.execute(getAllEntities, user);
+final Entity entity = allEntities.iterator().next();
+final double unionSizeEstimate = ((Union) entity.getProperty("size")).getResult().getEstimate();
+```
+
+The result is:
+
+```
+1250.0
+
+```
+
+
+
+### Example - Schemas
+
+The code for this example is [LoadAndQuery14](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery14.java)
+
+This example goes into a bit more detail on Schemas. As we have seen previously there are 3 main components to schemas: Data Schema, Data Types and Store Types. We will talk through some more of the features you can add to your Schemas to make them more readable and to model your data more accurately.
+
+
+### Data Schema
+The data schema is designed to be a high level document describing what information your Graph contains - like the different types of edges and the list of properties associated with each. Essentially this part of the schema should just be a list of all the entities and edges in the graph. Edges describe the relationship between a source vertex and a destination vertex. Entities describe a vertex. We use the term "Element" to mean either and Edge or and Entity.
+
+When defining an Element we must provide a "group". This is a unique string that defines the type of Element. Groups must be completely unique and cannot be shared between Edges and Entities.
+
+Edges must have the following:
+- source - this is the type of object that will be used as the source vertex in your graph. The value here is just a string similar to a property type (it could actually be the same type as a property type).
+- destination - similar to source, it can either be the same or a different type.
+- directed - we need to tell Gaffer if the edge is directed or undirected. The easiest way to currently do that is to create a type called "true", "false" and define that type in the Data Type schema as being a boolean with a filter function to check the boolean is true or false
+
+Entities must have a vertex field - again this is similar to the source and destination fields on an Edge.
+
+
+Edges and Entities can optionally have the following fields:
+- description - this is a simple string that should provide some context and explain what the element is.
+- parents - this should be an array of parent group names. Note - the parent groups must relate to the same Element type as the child, for example an Edge cannot have an Entity as a parent. Elements can inherit any information from multiple parent elements - fields will be merged/overridden so the order that you defined your parents is important. Any fields that are defined in the child Element will also merge or override information taken from the parents.
+- properties - Elements don't actually have to have any properties. These properties should be defined in a map of property name to property type. The property type should then be described in the Data Types and Store Types schema parts.
+- groupBy - by default Gaffer will use the Element group and it's vertices to group similar elements together in order to aggregate and summarise the elements. This groupBy field allows you to specify extra properties that should be used in addition to the Element group and vertices to limit when similar elements should be grouped together and summarised.
+- validateFunctions - an array of validation functions to be applied to the element as a whole. This allows you to validate based on multiple properties at once - like check a timestamp property together with a time to live property to check if the element should be aged off. Individual property validation is best done as a validateFunction in the property type definition in Data Types.
+- visibilityProperty - if you are using visibility properties in your graph, then ensure the sensitive edges have a visibility property (any name) and then set this visibilityProperty field to that property name so Gaffer knows to treat that property specially.
+- timestampProperty - if you are using timestamp property in your graph, then set this timestampProperty field to that property name so Gaffer knows to treat that property specially.
+
+Here is an example of a Data Schema
+
+```json
+{
+  "edges": {
+    "black": {
+      "description": "A simple black undirected edge.",
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "count": "count.int"
+      }
+    },
+    "red": {
+      "description": "A red undirected edge.",
+      "parents": ["black"]
+    },
+    "yellow": {
+      "description": "A yellow undirected edge.",
+      "parents": ["black"],
+      "properties": {
+        "score": "score.int"
+      },
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsXLessThanY"
+          },
+          "selection": ["count", "score"]
+        }
+      ]
+    },
+    "green": {
+      "description": "A green directed edge.",
+      "parents": ["black"],
+      "directed": "true"
+    }
+  }
+}
+```
+
+
+
+### Types
+All types used in the data schema must be defined in the types parts of the schema. We recommend splitting the types into 2 parts, Data Types and Store Types. These Types explain to Gaffer what types of properties to expect and how to deal with them.
+The Data Types is simply the java class of the type and how the type should be validated - e.g. a count has to be more than or equal to 0.
+The Store Types contains all the information that the particular Gaffer Store implementation requires to be able to store the data and how to aggregate property values together. This is kept separate so if you wish to use the same schema on more than 1 different Gaffer Store you only need to write different Store Types files.
+
+
+#### Data Types
+For each type you must provide the following information:
+
+- class - this is the java class of the type
+
+You can optionally provide the following:
+
+- description - a string containing a description of the type
+- validateFunctions - an array of functions that will be executed against every type value to validate it. To improve performance put quicker/low cost functions first in the array.
+
+Here are some example Data Types
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String"
+    },
+    "count.int": {
+      "class": "java.lang.Integer",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo": true,
+            "value": 0
+          }
+        }
+      ]
+    },
+    "score.int": {
+      "class": "java.lang.Integer",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+            "orEqualTo": true,
+            "value": 0
+          }
+        }
+      ]
+    },
+    "true": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsTrue"
+          }
+        }
+      ]
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "function": {
+            "class": "uk.gov.gchq.gaffer.function.filter.IsFalse"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+#### Store Types
+These fields are optional:
+
+- serialiserClass - the java class of the serialiser to use. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple java types.
+- aggregateFunction - the aggregate function to use to aggregate/summarise/merge property values of the same type together.
+
+Here are some example Store Types
+
+```json
+{
+  "types": {
+    "count.int": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.Sum"
+      }
+    },
+    "score.int": {
+      "serialiserClass": "uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.function.aggregate.Max"
+      }
+    }
+  }
+}
+```
+
+
+
+### Full Schema
+Once the schema has been loaded into a graph the parent elements are merged into the children for performance reasons. This is what the full schema created from the above example schema parts looks like:
+
+```json
+{
+  "edges" : {
+    "black" : {
+      "properties" : {
+        "count" : "count.int"
+      },
+      "groupBy" : [ ],
+      "description" : "A simple black undirected edge.",
+      "directed" : "false",
+      "source" : "vertex.string",
+      "destination" : "vertex.string"
+    },
+    "red" : {
+      "properties" : {
+        "count" : "count.int"
+      },
+      "groupBy" : [ ],
+      "description" : "A red undirected edge.",
+      "directed" : "false",
+      "source" : "vertex.string",
+      "destination" : "vertex.string"
+    },
+    "yellow" : {
+      "properties" : {
+        "count" : "count.int",
+        "score" : "score.int"
+      },
+      "groupBy" : [ ],
+      "description" : "A yellow undirected edge.",
+      "directed" : "false",
+      "source" : "vertex.string",
+      "destination" : "vertex.string",
+      "validateFunctions" : [ {
+        "function" : {
+          "class" : "uk.gov.gchq.gaffer.function.filter.IsXLessThanY"
+        },
+        "selection" : [ "count", "score" ]
+      } ]
+    },
+    "green" : {
+      "properties" : {
+        "count" : "count.int"
+      },
+      "groupBy" : [ ],
+      "description" : "A green directed edge.",
+      "directed" : "true",
+      "source" : "vertex.string",
+      "destination" : "vertex.string"
+    }
+  },
+  "entities" : { },
+  "types" : {
+    "count.int" : {
+      "aggregateFunction" : {
+        "class" : "uk.gov.gchq.gaffer.function.aggregate.Sum",
+        "mode" : "AUTO"
+      },
+      "class" : "java.lang.Integer",
+      "validateFunctions" : [ {
+        "function" : {
+          "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+          "orEqualTo" : true,
+          "value" : 0
+        }
+      } ]
+    },
+    "score.int" : {
+      "aggregateFunction" : {
+        "class" : "uk.gov.gchq.gaffer.function.aggregate.Max",
+        "mode" : "AUTO"
+      },
+      "serialiserClass" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser",
+      "class" : "java.lang.Integer",
+      "validateFunctions" : [ {
+        "function" : {
+          "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+          "orEqualTo" : true,
+          "value" : 0
+        }
+      } ]
+    },
+    "vertex.string" : {
+      "class" : "java.lang.String"
+    },
+    "true" : {
+      "class" : "java.lang.Boolean",
+      "validateFunctions" : [ {
+        "function" : {
+          "class" : "uk.gov.gchq.gaffer.function.filter.IsTrue"
+        }
+      } ]
+    },
+    "false" : {
+      "class" : "java.lang.Boolean",
+      "validateFunctions" : [ {
+        "function" : {
+          "class" : "uk.gov.gchq.gaffer.function.filter.IsFalse"
+        }
+      } ]
+    }
+  }
+}
 
 ```

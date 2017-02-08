@@ -1,4 +1,4 @@
-Copyright 2016 Crown Copyright
+Copyright 2016-2017 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -46,11 +46,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.AgeOff](http://gchq.github.io/
 
 As Java:
 
+
 ```java
 final AgeOff function = new AgeOff(100000L);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -69,10 +71,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1484838434555</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1484838334555</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1484838534555</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1484838434555</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1486568336406</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1486568236406</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1486568436406</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1486568336406</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -88,6 +90,7 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.And](http://gchq.github.io/Gaf
 
 As Java:
 
+
 ```java
 final And function = new And(Arrays.asList(
         new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
@@ -101,6 +104,7 @@ final And function = new And(Arrays.asList(
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -146,6 +150,7 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final And function = new And(Arrays.asList(
         new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
@@ -159,6 +164,7 @@ final And function = new And(Arrays.asList(
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -211,11 +217,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.AreEqual](http://gchq.github.i
 
 As Java:
 
+
 ```java
 final AreEqual function = new AreEqual();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -251,11 +259,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.Exists](http://gchq.github.io/
 
 As Java:
 
+
 ```java
 final Exists function = new Exists();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -291,11 +301,13 @@ See javadoc - [uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLess
 
 As Java:
 
+
 ```java
 final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -314,9 +326,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7fb2b08d</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1d770ca2</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5cf29026</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@647e89ad</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@45455d20</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f210444</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -325,11 +337,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2, true);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -348,9 +362,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7fb2b08d</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1d770ca2</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5cf29026</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@647e89ad</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@45455d20</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f210444</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -366,11 +380,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.IsA](http://gchq.github.io/Gaffer/uk/
 
 As Java:
 
+
 ```java
 final IsA function = new IsA(String.class);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -399,11 +415,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsA function = new IsA(Number.class);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -439,11 +457,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsEqual](http://gchq.github.io
 
 As Java:
 
+
 ```java
 final IsEqual function = new IsEqual(5);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -473,11 +493,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsEqual function = new IsEqual("5");
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -507,11 +529,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsEqual function = new IsEqual(5L);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -550,11 +574,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsFalse](http://gchq.github.io
 
 As Java:
 
+
 ```java
 final IsFalse function = new IsFalse();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -590,11 +616,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsIn](http://gchq.github.io/Ga
 
 As Java:
 
+
 ```java
 final IsIn function = new IsIn(5, 5L, "5", '5');
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -639,11 +667,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsLessThan](http://gchq.github
 
 As Java:
 
+
 ```java
 final IsLessThan function = new IsLessThan(5);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -677,11 +707,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsLessThan function = new IsLessThan(5, true);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -715,11 +747,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsLessThan function = new IsLessThan(5L);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -755,11 +789,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsLessThan function = new IsLessThan("B");
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -797,11 +833,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsMoreThan](http://gchq.github
 
 As Java:
 
+
 ```java
 final IsMoreThan function = new IsMoreThan(5);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -831,11 +869,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsMoreThan function = new IsMoreThan(5, true);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -865,11 +905,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsMoreThan function = new IsMoreThan(5L);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -905,11 +947,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final IsMoreThan function = new IsMoreThan("B");
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -947,11 +991,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsShorterThan](http://gchq.git
 
 As Java:
 
+
 ```java
 final IsShorterThan function = new IsShorterThan(4);
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -972,8 +1018,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@2a2dfcab</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@2274aa72</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@7e1309e</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@10084f5a</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -995,11 +1041,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsTrue](http://gchq.github.io/
 
 As Java:
 
+
 ```java
 final IsTrue function = new IsTrue();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1035,11 +1083,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXLessThanY](http://gchq.gith
 
 As Java:
 
+
 ```java
 final IsXLessThanY function = new IsXLessThanY();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1082,11 +1132,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXMoreThanY](http://gchq.gith
 
 As Java:
 
+
 ```java
 final IsXMoreThanY function = new IsXMoreThanY();
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1129,11 +1181,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.MapContains](http://gchq.githu
 
 As Java:
 
+
 ```java
 final MapContains function = new MapContains("a");
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1169,11 +1223,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.MapFilter](http://gchq.github.io/Gaff
 
 As Java:
 
+
 ```java
 final MapFilter function = new MapFilter("key1", new IsMoreThan(2L));
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1211,11 +1267,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final MapFilter function = new MapFilter("key1", new IsMoreThan(2L, true));
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1253,11 +1311,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final MapFilter function = new MapFilter(new Date(0L), new Exists());
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1281,7 +1341,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Thu Jan 19 15:07:14 GMT 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Feb 08 15:38:56 GMT 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1297,11 +1357,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.MultiRegex](http://gchq.github
 
 As Java:
 
+
 ```java
 final MultiRegex function = new MultiRegex(new Pattern[]{Pattern.compile("[a-d]"), Pattern.compile("[0-4]")});
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1345,11 +1407,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.Not](http://gchq.github.io/Gaf
 
 As Java:
 
+
 ```java
 final Not function = new Not(new Exists());
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1381,11 +1445,13 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final Not function = new Not(new AreEqual());
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1425,6 +1491,7 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.Or](http://gchq.github.io/Gaff
 
 As Java:
 
+
 ```java
 final Or function = new Or(Arrays.asList(
         new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
@@ -1438,6 +1505,7 @@ final Or function = new Or(Arrays.asList(
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1482,6 +1550,7 @@ Example inputs:
 
 As Java:
 
+
 ```java
 final Or function = new Or(Arrays.asList(
         new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
@@ -1495,6 +1564,7 @@ final Or function = new Or(Arrays.asList(
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1547,11 +1617,13 @@ See javadoc - [uk.gov.gchq.gaffer.function.filter.Regex](http://gchq.github.io/G
 
 As Java:
 
+
 ```java
 final Regex function = new Regex("[a-d0-4]");
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1581,3 +1653,4 @@ Example inputs:
 </table>
 
 -----------------------------------------------
+

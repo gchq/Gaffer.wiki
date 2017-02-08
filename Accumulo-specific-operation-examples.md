@@ -1,4 +1,4 @@
-Copyright 2016 Crown Copyright
+Copyright 2016-2017 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -43,6 +43,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
         .addSeed(new EntitySeed(1))
@@ -52,6 +53,7 @@ final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -66,20 +68,17 @@ As JSON:
     "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 4,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 4,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
@@ -108,6 +107,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
         .addSeed(new EntitySeed(1))
@@ -125,6 +125,7 @@ final GetEdgesBetweenSets operation = new GetEdgesBetweenSets.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -155,20 +156,17 @@ As JSON:
     "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 4,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 4,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
@@ -203,6 +201,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesInRanges<Pair<EdgeSeed>> operation = new GetEdgesInRanges.Builder<Pair<EdgeSeed>>()
         .addSeed(new Pair<>(new EdgeSeed(1, 2, true), new EdgeSeed(1, 4, true)))
@@ -210,6 +209,7 @@ final GetEdgesInRanges<Pair<EdgeSeed>> operation = new GetEdgesInRanges.Builder<
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -243,6 +243,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
 ```
@@ -270,6 +271,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesInRanges<Pair<ElementSeed>> operation = new GetEdgesInRanges.Builder<Pair<ElementSeed>>()
         .addSeed(new Pair<>((ElementSeed) new EdgeSeed(1, 2, true), new EdgeSeed(4, 5, true)))
@@ -277,6 +279,7 @@ final GetEdgesInRanges<Pair<ElementSeed>> operation = new GetEdgesInRanges.Build
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -309,6 +312,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
@@ -350,6 +354,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
         .addSeed(new EntitySeed(1))
@@ -359,6 +364,7 @@ final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -382,6 +388,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
@@ -410,6 +417,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
         .addSeed(new EntitySeed(1))
@@ -427,6 +435,7 @@ final GetEdgesWithinSet operation = new GetEdgesWithinSet.Builder()
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -467,6 +476,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
 ```
@@ -500,6 +510,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -509,6 +520,7 @@ final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Bui
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -523,20 +535,17 @@ As JSON:
     "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 4,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 4,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
@@ -566,6 +575,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -589,6 +599,7 @@ final GetElementsBetweenSets<Element> operation = new GetElementsBetweenSets.Bui
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -631,20 +642,17 @@ As JSON:
     "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ],
   "seedsB" : [ {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 2,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   }, {
-    "uk.gov.gchq.gaffer.operation.data.EntitySeed" : {
-      "vertex" : 4,
-      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
-    }
+    "vertex" : 4,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
   } ]
 }
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
@@ -680,6 +688,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsInRanges<Pair<EntitySeed>, Element> operation = new GetElementsInRanges.Builder<Pair<EntitySeed>, Element>()
         .addSeed(new Pair<>(new EntitySeed(1), new EntitySeed(4)))
@@ -687,6 +696,7 @@ final GetElementsInRanges<Pair<EntitySeed>, Element> operation = new GetElements
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -715,6 +725,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
@@ -756,6 +767,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsInRanges<Pair<ElementSeed>, Element> operation = new GetElementsInRanges.Builder<Pair<ElementSeed>, Element>()
         .addSeed(new Pair<>(new EntitySeed(4), new EdgeSeed(4, 5, true)))
@@ -763,6 +775,7 @@ final GetElementsInRanges<Pair<ElementSeed>, Element> operation = new GetElement
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -793,6 +806,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
@@ -831,6 +845,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -840,6 +855,7 @@ final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -863,6 +879,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
@@ -894,6 +911,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder<>()
         .addSeed(new EntitySeed(1))
@@ -917,6 +935,7 @@ final GetElementsWithinSet<Element> operation = new GetElementsWithinSet.Builder
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -969,6 +988,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
 ```
@@ -1003,6 +1023,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntitiesInRanges<Pair<EntitySeed>> operation = new GetEntitiesInRanges.Builder<Pair<EntitySeed>>()
         .addSeed(new Pair<>(new EntitySeed(1), new EntitySeed(4)))
@@ -1010,6 +1031,7 @@ final GetEntitiesInRanges<Pair<EntitySeed>> operation = new GetEntitiesInRanges.
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1038,6 +1060,7 @@ As JSON:
 ```
 
 When used in a chain add the class as a property:
+
 
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
@@ -1068,6 +1091,7 @@ Using this simple directed graph:
 
 As Java:
 
+
 ```java
 final GetEntitiesInRanges<Pair<ElementSeed>> operation = new GetEntitiesInRanges.Builder<Pair<ElementSeed>>()
         .addSeed(new Pair<>(new EntitySeed(4), new EdgeSeed(4, 5, true)))
@@ -1075,6 +1099,7 @@ final GetEntitiesInRanges<Pair<ElementSeed>> operation = new GetEntitiesInRanges
 ```
 
 As JSON:
+
 
 ```json
 {
@@ -1106,6 +1131,7 @@ As JSON:
 
 When used in a chain add the class as a property:
 
+
 ```json
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
 ```
@@ -1117,3 +1143,5 @@ Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
 Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 -----------------------------------------------
+
+
