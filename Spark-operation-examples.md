@@ -185,6 +185,13 @@ The results are:
 | edge|  3|  4|    4|
 +-----+---+---+-----
 ```
+
+
+
+GetJavaRDDOfAllElements example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfAllElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfAllElements.html).
+
 #### get Java RDD of elements
 
 Using this simple directed graph:
@@ -211,23 +218,23 @@ List<Element> elements = rdd.collect();
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 #### get Java RDD of elements returning edges only
 
@@ -256,24 +263,31 @@ List<Element> elements = rdd.collect();
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
+
+
+
+GetJavaRDDOfElements example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfElements.html).
+
 #### get Java RDD of elements
 
 Using this simple directed graph:
@@ -302,11 +316,11 @@ List<Element> elements = rdd.collect();
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
 ```
 #### get Java RDD of elements returning edges only
 
@@ -337,9 +351,16 @@ List<Element> elements = rdd.collect();
 
 The results are:
 ```
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
+
+
+
+GetRDDOfAllElements example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfAllElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/scalardd/GetRDDOfAllElements.html).
+
 #### get RDD of all elements
 
 Using this simple directed graph:
@@ -366,24 +387,31 @@ val elements = rdd.collect())
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}}
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}}
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
+Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
+
+
+
+GetRDDOfElements example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/scalardd/GetRDDOfElements.html).
+
 #### get RDD of elements
 
 Using this simple directed graph:
@@ -412,11 +440,11 @@ val elements = rdd.collect())
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}}
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
+Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
+Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
 ```
 The normal Spark methods are now available on the RDD, e.g.:
 As Scala:
@@ -455,11 +483,11 @@ val operation = new GetRDDOfElements.Builder[EdgeSeed]()
     .build()
 val rdd = graph.execute(operation, new User(\"user01\"))
 val elements = rdd.collect())
-
+      
 ```
 
 The results are:
 ```
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}}
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}}
+Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 ```
