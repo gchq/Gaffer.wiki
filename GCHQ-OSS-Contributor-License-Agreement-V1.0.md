@@ -44,4 +44,4 @@ Please read this document carefully before agreeing and keep a copy for your rec
 
  We will only use the information for the purposes of GCHQ's open source software projects. We may share your personal information with other organisations if we have a legal obligation to do so, or if we have to enforce or apply our terms of use and other agreements. However, we will not share your information with any other organisation for any other purpose.
 
-Please click <a href="mailto:oss@gct.gsi.gov.uk?subject=GCHQ OSS Contributor License Agreement&body=I hereby agree to the terms of GCHQ Open Source Contributor License Agreement V1.0.%0D%0A%0D%0AFull name:%0D%0AEmail:%0D%0AGitHub ID:%0D%0ADate:">here</a> to send an email to accept the terms above.
+Please click <a href="mailto:oss@gchq.gov.uk?subject=GCHQ OSS Contributor License Agreement&body=I hereby agree to the terms of GCHQ Open Source Contributor License Agreement V1.0.%0D%0A%0D%0AFull name:%0D%0AEmail:%0D%0AGitHub ID:%0D%0ADate:">here</a> to send an email to accept the terms above.
