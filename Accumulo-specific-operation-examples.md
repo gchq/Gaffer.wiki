@@ -12,6 +12,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+
 _This page has been generated from code. To make any changes please update the Acccumulo operation examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
@@ -84,7 +85,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -172,7 +173,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesBetweenSets"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -248,7 +249,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -318,7 +319,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -394,7 +395,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
@@ -481,7 +482,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEdgesWithinSet"
 ```
 
-Results:
+Result:
 
 ```
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
@@ -551,7 +552,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
@@ -658,7 +659,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
@@ -731,7 +732,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
@@ -812,7 +813,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
@@ -885,7 +886,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
@@ -993,7 +994,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
@@ -1066,7 +1067,7 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
@@ -1136,12 +1137,14 @@ When used in a chain add the class as a property:
 "class" : "uk.gov.gchq.gaffer.accumulostore.operation.impl.GetEntitiesInRanges"
 ```
 
-Results:
+Result:
 
 ```
 Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
 Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 ```
 -----------------------------------------------
+
+
 
 

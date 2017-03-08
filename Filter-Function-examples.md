@@ -12,30 +12,33 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+
 _This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
 
 
 1. [AgeOff](#ageoff-example)
 2. [And](#and-example)
 3. [AreEqual](#areequal-example)
-4. [Exists](#exists-example)
-5. [HyperLogLogPlusIsLessThan](#hyperloglogplusislessthan-example)
-6. [IsA](#isa-example)
-7. [IsEqual](#isequal-example)
-8. [IsFalse](#isfalse-example)
-9. [IsIn](#isin-example)
-10. [IsLessThan](#islessthan-example)
-11. [IsMoreThan](#ismorethan-example)
-12. [IsShorterThan](#isshorterthan-example)
-13. [IsTrue](#istrue-example)
-14. [IsXLessThanY](#isxlessthany-example)
-15. [IsXMoreThanY](#isxmorethany-example)
-16. [MapContains](#mapcontains-example)
-17. [MapFilter](#mapfilter-example)
-18. [MultiRegex](#multiregex-example)
-19. [Not](#not-example)
-20. [Or](#or-example)
-21. [Regex](#regex-example)
+4. [AreIn](#arein-example)
+5. [CollectionContains](#collectioncontains-example)
+6. [Exists](#exists-example)
+7. [HyperLogLogPlusIsLessThan](#hyperloglogplusislessthan-example)
+8. [IsA](#isa-example)
+9. [IsEqual](#isequal-example)
+10. [IsFalse](#isfalse-example)
+11. [IsIn](#isin-example)
+12. [IsLessThan](#islessthan-example)
+13. [IsMoreThan](#ismorethan-example)
+14. [IsShorterThan](#isshorterthan-example)
+15. [IsTrue](#istrue-example)
+16. [IsXLessThanY](#isxlessthany-example)
+17. [IsXMoreThanY](#isxmorethany-example)
+18. [MapContains](#mapcontains-example)
+19. [MapFilter](#mapfilter-example)
+20. [MultiRegex](#multiregex-example)
+21. [Not](#not-example)
+22. [Or](#or-example)
+23. [Regex](#regex-example)
 
 
 AgeOff example
@@ -71,10 +74,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1486568336406</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1486568236406</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1486568436406</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1486568336406</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1488980838060</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1488980738060</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1488980938060</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1488980838060</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -251,6 +254,93 @@ Example inputs:
 
 
 
+AreIn example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.function.filter.AreIn](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AreIn.html).
+
+#### Are in set
+
+As Java:
+
+
+```java
+final AreIn function = new AreIn(1, 2, 3);
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.function.filter.AreIn",
+  "values" : [ 1, 2, 3 ]
+}
+```
+
+Input type:
+
+```
+java.util.Collection
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>java.util.HashSet</td><td>[1, 2, 3]</td><td>true</td></tr>
+<tr><td>java.util.HashSet</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
+<tr><td>java.util.HashSet</td><td>[4, 1]</td><td>false</td></tr>
+<tr><td>java.util.HashSet</td><td>[1, 2]</td><td>true</td></tr>
+<tr><td>java.util.HashSet</td><td>[]</td><td>true</td></tr>
+</table>
+
+-----------------------------------------------
+
+
+
+
+CollectionContains example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.function.filter.CollectionContains](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/CollectionContains.html).
+
+#### Collection contains
+
+As Java:
+
+
+```java
+final CollectionContains function = new CollectionContains(1);
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.function.filter.CollectionContains",
+  "value" : 1
+}
+```
+
+Input type:
+
+```
+java.util.Collection
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>java.util.HashSet</td><td>[1, 2, 3]</td><td>true</td></tr>
+<tr><td>java.util.HashSet</td><td>[1]</td><td>true</td></tr>
+<tr><td>java.util.HashSet</td><td>[2]</td><td>false</td></tr>
+<tr><td>java.util.HashSet</td><td>[]</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+
+
+
 Exists example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.function.filter.Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Exists.html).
@@ -326,9 +416,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@647e89ad</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@45455d20</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f210444</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1239f2e0</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@c64303</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@50e67c11</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -362,9 +452,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@647e89ad</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@45455d20</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f210444</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1239f2e0</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@c64303</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@50e67c11</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1018,8 +1108,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@7e1309e</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@10084f5a</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@6cbdec34</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@1db21d46</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1341,7 +1431,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Wed Feb 08 15:38:56 GMT 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed Mar 08 13:47:18 GMT 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1653,4 +1743,7 @@ Example inputs:
 </table>
 
 -----------------------------------------------
+
+
+
 

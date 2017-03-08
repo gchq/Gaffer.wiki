@@ -16,21 +16,22 @@ _This page has been generated from code. To make any changes please update the g
 
 
 1. [A *Very* Short Introduction to Gaffer](#a-very-short-introduction-to-gaffer)
-2. [Examples](#examples)
-  1. [Example - Load some data and run a simple query](#example---load-some-data-and-run-a-simple-query)
-  2. [Example - Querying for specific Groups](#example---querying-for-specific-groups)
-  3. [Example - Filtering](#example---filtering)
-  4. [Example - Transforms](#example---transforms)
-  5. [Example - Visibilities](#example---visibilities)
-  6. [Example - Operation Chains](#example---operation-chains)
-  7. [Example - Subgraphs](#example---subgraphs)
-  8. [Example - Aggregation](#example---aggregation)
-  9. [Example - Cardinalities](#example---cardinalities)
-  10. [Example - Using LongsSketch to estimate the frequency of longs seen on an Element](#example---using-longssketch-to-estimate-the-frequency-of-longs-seen-on-an-element)
-  11. [Example - Using DoublesUnion to estimate the quantiles of doubles seen on an Element](#example---using-doublesunion-to-estimate-the-quantiles-of-doubles-seen-on-an-element)
-  12. [Example - Using ReservoirItemsUnion to store a random sample of strings seen on an Element](#example---using-reservoiritemsunion-to-store-a-random-sample-of-strings-seen-on-an-element)
-  13. [Example - Using Union to estimate the size of the graph](#example---using-union-to-estimate-the-size-of-the-graph)
-  14. [Example - Schemas](#example---schemas)
+2. [Walkthroughs](#walkthroughs)
+  1. [Load some data and run a simple query](#load-some-data-and-run-a-simple-query)
+  2. [Querying for specific Groups](#querying-for-specific-groups)
+  3. [Filtering](#filtering)
+  4. [Transforms](#transforms)
+  5. [Visibilities](#visibilities)
+  6. [Operation Chains](#operation-chains)
+  7. [Subgraphs](#subgraphs)
+  8. [Aggregation](#aggregation)
+  9. [Cardinalities](#cardinalities)
+  10. [Using LongsSketch to estimate the frequency of longs seen on an Element](#using-longssketch-to-estimate-the-frequency-of-longs-seen-on-an-element)
+  11. [Using DoublesUnion to estimate the quantiles of doubles seen on an Element](#using-doublesunion-to-estimate-the-quantiles-of-doubles-seen-on-an-element)
+  12. [Using ReservoirItemsUnion to store a random sample of strings seen on an Element](#using-reservoiritemsunion-to-store-a-random-sample-of-strings-seen-on-an-element)
+  13. [Using Union to estimate the size of the graph](#using-union-to-estimate-the-size-of-the-graph)
+  14. [Schemas](#schemas)
+  15. [Jobs](#jobs)
 
 
 ## A *Very* Short Introduction to Gaffer
@@ -84,7 +85,7 @@ The examples can then be run from the JAR, for instance
 ```bash
 java -cp example/example-graph/target/example-jar-with-dependencies.jar uk.gov.gchq.gaffer.example.gettingstarted.analytic.LoadAndQuery1
 ```
-### Example - Load some data and run a simple query
+### Load some data and run a simple query
 
 The code for this example is [LoadAndQuery1](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery1.java)
 
@@ -309,6 +310,8 @@ accumulo.zookeepers=aZookeeper
 accumulo.table=table1
 accumulo.user=user01
 accumulo.password=password
+gaffer.store.job.tracker.class=uk.gov.gchq.gaffer.jobtracker.JcsJobTracker
+gaffer.store.operation.declarations=JCSNamedOperationDeclarations.json,ResultCacheExportOperations.json
 
 ```
 
@@ -374,7 +377,7 @@ Edge{source=1, destination=4, directed=false, group='data', properties={count=<j
 
 
 
-### Example - Querying for specific Groups
+### Querying for specific Groups
 
 The code for this example is [LoadAndQuery2](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery2.java)
 
@@ -523,7 +526,7 @@ We'll explore the [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/el
 
 
 
-### Example - Filtering
+### Filtering
 
 The code for this example is [LoadAndQuery3](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery3.java)
 
@@ -626,7 +629,7 @@ Edge{source=1, destination=2, directed=false, group='data', properties={count=<j
 
 
 
-### Example - Transforms
+### Transforms
 
 The code for this example is [LoadAndQuery4](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery4.java)
 
@@ -722,7 +725,7 @@ Comparing with the previous query we’ve now got a new `”mean”` property on
 
 
 
-### Example - Visibilities
+### Visibilities
 
 The code for this example is [LoadAndQuery5](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery5.java)
 
@@ -947,7 +950,7 @@ Notice that the Edges have been aggregated. The `public` and `private` edges hav
 
 
 
-### Example - Operation Chains
+### Operation Chains
 
 The code for this example is [LoadAndQuery6](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery6.java)
 
@@ -1076,7 +1079,7 @@ For more examples of different types of operations see [Operation Examples](http
 
 
 
-### Example - Subgraphs
+### Subgraphs
 
 The code for this example is [LoadAndQuery7](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery7.java)
 
@@ -1084,41 +1087,40 @@ This example extends the previous operation chain example and demonstrates how a
 
 The schema and data is the same as the previous example. We start by loading the data into the graph as we have done previously.
 
-The operation chain is built up using several [GetEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [UpdateExport](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/export/UpdateExport.html) operation.
+The operation chain is built up using several [GetEdges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetEdges.html) operations. In between each of these operations we cache the results in memory using a LinkedHashSet (so this is only applicable to small subgraphs) by executing the [Export](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/export/Export.html) operation.
 In order to chain the get related edges operations together we also have to extract the destination vertex of each edge first using an [EntitySeedExtractor](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/data/generator/EntitySeedExtractor.html):
 
 
 ```java
 final EntitySeedExtractor destVerticesExtractor = new EntitySeedExtractor(
         new IsEdgeValidator(),
-        new AlwaysValid<EntitySeed>(),
+        new AlwaysValid<>(),
         true,
         IdentifierType.DESTINATION);
 ```
 
 For each edge this will check the input is an edge, skipping any entities (we only have edges in our graph so this isn't a problem'), then return the destination vertex. Once we have a collection of vertices we are then able to pass the result into our next get related edges operation.
 
-We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [FetchExport](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/export/FetchExport.html) operation to return the set of edges.
+We can repeat this combination of operations for extract a subgraph contain 'x' number of hops around the graph. In this example we will just do 2 hops. We finish off by using a [GetExport](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/export/GetExport.html) operation to return the set of edges.
 
 The full chain looks like:
 
 
 ```java
 final OperationChain opChain = new OperationChain.Builder()
-        .first(new InitialiseSetExport())
-        .then(new GetEdges.Builder<EntitySeed>()
+        .first(new GetEdges.Builder<EntitySeed>()
                 .seeds(seeds)
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .view(view)
                 .build())
-        .then(new UpdateExport())
+        .then(new ExportToSet())
         .then(new GenerateObjects<Edge, EntitySeed>(destVerticesExtractor))
         .then(new GetEdges.Builder<EntitySeed>()
                 .inOutType(IncludeIncomingOutgoingType.OUTGOING)
                 .view(view)
                 .build())
-        .then(new UpdateExport())
-        .then(new FetchExport())
+        .then(new ExportToSet())
+        .then(new GetSetExport())
         .build();
 
 final Iterable<Edge> subGraph = (Iterable<Edge>) graph.execute(opChain, user);
@@ -1136,7 +1138,7 @@ Edge{source=1, destination=3, directed=true, group='data', properties={count=<ja
 
 
 
-### Example - Aggregation
+### Aggregation
 
 The code for this example is [LoadAndQuery8](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery8.java)
 
@@ -1391,7 +1393,7 @@ Edge{source=1, destination=3, directed=true, group='data', properties={visibilit
 
 
 
-### Example - Cardinalities
+### Cardinalities
 
 The code for this example is [LoadAndQuery9](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery9.java)
 
@@ -1607,7 +1609,7 @@ Vertex 1 [red]: 3
 
 
 
-### Example - Using LongsSketch to estimate the frequency of longs seen on an Element
+### Using LongsSketch to estimate the frequency of longs seen on an Element
 
 The code for this example is [LoadAndQuery10](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery10.java)
 
@@ -1694,10 +1696,10 @@ ReversePurgeLongHashMap:
              0:          1                 112 0
              3:          1                  96 6
              5:          1                 103 5
-             6:          2                  92 4
-             7:          1                  98 8
-             8:          4                  98 9
-             9:          3                  91 2
+             6:          2                  98 9
+             7:          1                  91 2
+             8:          4                  92 4
+             9:          3                  98 8
             12:          1                 106 1
             13:          1                  99 7
             14:          1                 105 3
@@ -1729,7 +1731,7 @@ Edge A-B: 1L seen approximately 106 times, 9L seen approximately 98 times.
 
 
 
-### Example - Using DoublesUnion to estimate the quantiles of doubles seen on an Element
+### Using DoublesUnion to estimate the quantiles of doubles seen on an Element
 
 The code for this example is [LoadAndQuery11](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery11.java)
 
@@ -1843,7 +1845,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6622310432085671, 50th percentile: -0.009776218111167738, 75th percentile: 0.6412871980097263
+Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.00909139704812932, 75th percentile: 0.6442045186697297
 
 ```
 
@@ -1865,13 +1867,13 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.51, at 1: 0.845, at 2: 0.987
+Edge A-B with CDF values at 0: 0.508, at 1: 0.841, at 2: 0.985
 
 ```
 
 
 
-### Example - Using ReservoirItemsUnion to store a random sample of strings seen on an Element
+### Using ReservoirItemsUnion to store a random sample of strings seen on an Element
 
 The code for this example is [LoadAndQuery12](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery12.java)
 
@@ -1999,7 +2001,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: IBBGCHGGDG, IEJAFBIDFA, BACJHHJJFH, JGFBBGCHIH, HECDCDGIIC, CJHFACHCFI, FAGIIGBBGA, FBIDGIGBDE, DHBCDHGAFH, IFJDAEEBBH
+10 samples: EBAHIHCFHD, EFHIFDHBFF, CEGIIIHDBA, JHCCGGDABA, CGAFAEEHDJ, IHFHAECEEH, EBGCEHAFGE, FGGIFDAABI, IHCFCGGEAI, EEAADIIDIA
 
 ```
 
@@ -2027,13 +2029,13 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y306, Y287, Y421, Y46, Y39, Y67, Y2, Y61, Y71, Y354
+10 samples: Y442, Y38, Y235, Y153, Y113, Y194, Y133, Y295, Y31, Y6
 
 ```
 
 
 
-### Example - Using Union to estimate the size of the graph
+### Using Union to estimate the size of the graph
 
 The code for this example is [LoadAndQuery13](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery13.java)
 
@@ -2171,8 +2173,8 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
 
 Here is the Entity for the different days:
 ```
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@36dfbdaf, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@4f82663e, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@6a4eb4f0, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@64c82a3b, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
 
 ```
 
@@ -2233,7 +2235,7 @@ The result is:
 
 
 
-### Example - Schemas
+### Schemas
 
 The code for this example is [LoadAndQuery14](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery14.java)
 
@@ -2419,9 +2421,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ ],
       "description" : "A simple black undirected edge.",
-      "directed" : "false",
       "source" : "vertex.string",
-      "destination" : "vertex.string"
+      "destination" : "vertex.string",
+      "directed" : "false"
     },
     "red" : {
       "properties" : {
@@ -2429,9 +2431,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ ],
       "description" : "A red undirected edge.",
-      "directed" : "false",
       "source" : "vertex.string",
-      "destination" : "vertex.string"
+      "destination" : "vertex.string",
+      "directed" : "false"
     },
     "yellow" : {
       "properties" : {
@@ -2440,9 +2442,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ ],
       "description" : "A yellow undirected edge.",
-      "directed" : "false",
       "source" : "vertex.string",
       "destination" : "vertex.string",
+      "directed" : "false",
       "validateFunctions" : [ {
         "function" : {
           "class" : "uk.gov.gchq.gaffer.function.filter.IsXLessThanY"
@@ -2456,9 +2458,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ ],
       "description" : "A green directed edge.",
-      "directed" : "true",
       "source" : "vertex.string",
-      "destination" : "vertex.string"
+      "destination" : "vertex.string",
+      "directed" : "true"
     }
   },
   "entities" : { },
@@ -2515,3 +2517,197 @@ Once the schema has been loaded into a graph the parent elements are merged into
 }
 
 ```
+
+
+
+
+### Jobs
+
+The code for this example is [LoadAndQuery15](https://github.com/gchq/Gaffer/blob/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example/gettingstarted/analytic/LoadAndQuery15.java)
+
+This example explains how to configure your Gaffer Graph to allow Jobs to be executed.
+This includes a Job Tracker to store the status of current and historic jobs and a cache to store job results in.
+Jobs are useful if an operation chain takes a long time to return results or if you wish to cache the results of an operation chain.
+When we refer to a 'Job' we are really just talking about an Operation Chain that is executed asynchronously.
+
+
+#### Configuration
+
+By default the Job Tracker is disabled. To enable the job tracker you will need to add a dependency on the
+job tracker implementation you want e.g. job-tracker-jcs:
+
+```xml
+<dependency>
+    <groupId>uk.gov.gchq.gaffer</groupId>
+    <artifactId>job-tracker-jcs</artifactId>
+    <version>gaffer.version</version>
+</dependency>
+```
+
+You will then need to register the job tracker in your store.properties file.
+
+```
+gaffer.store.job.tracker.class=uk.gov.gchq.gaffer.jobtracker.JcsJobTracker
+```
+
+you can optionally provide a config file (e.g a cache.ccf file):
+
+```
+gaffer.store.job.tracker.config.path=/path/to/config/file
+```
+
+In addition to the job tracker you will probably also want to enable a cache to store the job results in. The caching mechanism is implemented as operations and operation handlers. Again, by default these are disabled.
+The job result cache is actually just a second Gaffer Graph. So if you are running on Accumulo then this can just be a separate table in you Accumulo cluster.
+
+2 operations are required for exporting and getting results from a Gaffer cache. ExportToGafferResultCache and GetGafferResultCacheExport.
+These 2 operations need to be registered by providing an Operations Declarations json file in your store.properties file.
+To use the Accumulo store as your Gaffer cache the operations declarations json file would need to look something like:
+
+
+```json
+{
+  "operations": [
+    {
+      "operation": "uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.ExportToGafferResultCacheHandler",
+        "timeToLive": 86400000,
+        "storePropertiesPath": "cache-store.properties"
+      }
+    },
+    {
+      "operation": "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.GetGafferResultCacheExportHandler",
+        "timeToLive": 86400000,
+        "storePropertiesPath": "cache-store.properties"
+      }
+    }
+  ]
+}
+```
+
+
+Here we are simply registering the fact that ExportToGafferResultCache operation should be handled by the ExportToGafferResultCacheHandler handler. We also provide a path to the gaffer cache store properties for the cache handler to create a Gaffer graph.
+Then to register this file in your store.properties file you will need to add the following:
+
+```
+gaffer.store.operation.declarations=/path/to/ResultCacheExportOperations.json
+```
+
+If you are also adding NamedOperation handlers you can just supply a comma separated list of operation declaration files:
+
+```
+gaffer.store.operation.declarations=/path/to/JCSNamedOperationDeclarations,/path/to/ResultCacheExportOperations.json
+```
+
+The json files can either be placed on your file system or bundled as a resource in your jar or war file.
+
+The cache-store.properties file is:
+
+
+```
+gaffer.store.class=uk.gov.gchq.gaffer.accumulostore.MockAccumuloStore
+gaffer.store.properties.class=uk.gov.gchq.gaffer.accumulostore.AccumuloProperties
+accumulo.instance=someInstanceName
+accumulo.zookeepers=aZookeeper
+accumulo.table=gafferResultCache
+accumulo.user=user01
+accumulo.password=password
+
+```
+
+
+An example of all of this can be seen in the example/example-rest module. So you you launch the example rest api it will have the Job Tracker and Gaffer cache configured.
+
+#### Using Jobs
+OK, now for some examples of using Jobs.
+
+We will use the same basic schema and data from the first walkthrough.
+
+Start by creating your user instance and graph as you will have done previously:
+
+
+```java
+final User user = new User("user01");
+```
+
+
+```java
+final Graph graph = new Graph.Builder()
+        .addSchemas(getSchemas())
+        .storeProperties(getStoreProperties())
+        .build();
+```
+
+Then create a job, otherwise known as an operation chain:
+
+
+```java
+final OperationChain<CloseableIterable<Edge>> job = new OperationChain.Builder()
+        .first(new GetEdges.Builder<EntitySeed>()
+                .addSeed(new EntitySeed("1"))
+                .build())
+        .build();
+```
+
+When you execute your job, instead of using the normal execute method on Graph you will need to use the executeJob method.
+
+
+```java
+final JobDetail initialJobDetail = graph.executeJob(job, user);
+final String jobId = initialJobDetail.getJobId();
+```
+
+and the results is:
+
+```
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6576ff34[jobId=5c158e03-d152-4ffc-a39a-f0eb917623ff,userId=user01,status=RUNNING,startTime=1488980845794,endTime=<null>,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+
+```
+
+As you can see this returns a JobDetail object containing your job id. The GetJobDetails operation allows you to check the status of you Job, e.g:
+
+
+```java
+final JobDetail jobDetail = graph.execute(
+        new GetJobDetails.Builder()
+                .jobId(jobId)
+                .build(),
+        user);
+```
+
+and now you can see the job has finished:
+
+```
+uk.gov.gchq.gaffer.jobtracker.JobDetail@268cce88[jobId=5c158e03-d152-4ffc-a39a-f0eb917623ff,userId=user01,status=FINISHED,startTime=1488980845794,endTime=1488980845918,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+
+```
+
+You can actually get the job details of all running and completed jobs using the GetAllJobDetails operation:
+
+
+```java
+final CloseableIterable<JobDetail> jobDetails = graph.execute(new GetAllJobDetails(), user);
+```
+
+Then finally you can get the results of you job using the GetJobResults operation:
+
+
+```java
+final CloseableIterable<?> jobResults = graph.execute(new GetJobResults.Builder()
+        .jobId(jobId)
+        .build(), user);
+```
+
+and the results were:
+
+```
+Edge{source=1, destination=4, directed=false, group='data', properties={count=<java.lang.Integer>1}} 
+Edge{source=1, destination=3, directed=false, group='data', properties={count=<java.lang.Integer>2}} 
+Edge{source=1, destination=2, directed=false, group='data', properties={count=<java.lang.Integer>3}} 
+
+```
+
+
+
