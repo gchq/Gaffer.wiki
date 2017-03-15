@@ -49,7 +49,26 @@ To do this you need to do a few things:
 
 When you've done these things you can write java applications to load and query the data.
 
-But before that you will need to download the code and compile it - sorry we are not yet publishing our artifacts to maven central.
+Gaffer is hosted on [Maven Central](https://mvnrepository.com/search?q=uk.gov.gchq.gaffer) and can easily be incorporated into your own projects.
+
+To use Gaffer the only required dependencies are the Gaffer graph module and a store module which corresponds to the data storage framework to utilise (currently limited to Apache Accumulo):
+
+```
+<dependency>
+    <groupId>uk.gov.gchq.gaffer.core</groupId>
+    <artifactId>graph</artifactId>
+    <version>[gaffer.version]</version>
+</dependency>
+<dependency>
+    <groupId>uk.gov.gchq.gaffer</groupId>
+    <artifactId>accumulo-store</artifactId>
+    <version>[gaffer.version]</version>
+</dependency>
+```
+
+This will include all other mandatory dependencies. Other (optional) components can be added to your project as required.
+
+Alternatively, you can download the code and compile it yourself.
 
 Start by cloning the gaffer GitHub project.
 
@@ -57,7 +76,7 @@ Start by cloning the gaffer GitHub project.
 git clone https://github.com/gchq/Gaffer.git
 ```
 
-Then from inside the Gaffer folder run the maven 'quick' build. There are quite a few dependencies to download so it is not actually that quick.
+Then from inside the Gaffer folder run the maven 'quick' profile. There are quite a few dependencies to download so it is not actually that quick.
 
 ```bash
 mvn clean install -Pquick
@@ -1695,10 +1714,10 @@ ReversePurgeLongHashMap:
          Index:     States              Values Keys
              0:          1                 112 0
              3:          1                  96 6
-             5:          1                 103 5
-             6:          2                  98 9
+             5:          1                  98 9
+             6:          2                  92 4
              7:          1                  91 2
-             8:          4                  92 4
+             8:          4                 103 5
              9:          3                  98 8
             12:          1                 106 1
             13:          1                  99 7
@@ -1845,7 +1864,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.00909139704812932, 75th percentile: 0.6442045186697297
+Edge A-B with percentiles of double property - 25th percentile: -0.6647061919429307, 50th percentile: -0.009261398929964838, 75th percentile: 0.6412871980097263
 
 ```
 
@@ -1867,7 +1886,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.508, at 1: 0.841, at 2: 0.985
+Edge A-B with CDF values at 0: 0.509, at 1: 0.844, at 2: 0.986
 
 ```
 
@@ -2001,7 +2020,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: EBAHIHCFHD, EFHIFDHBFF, CEGIIIHDBA, JHCCGGDABA, CGAFAEEHDJ, IHFHAECEEH, EBGCEHAFGE, FGGIFDAABI, IHCFCGGEAI, EEAADIIDIA
+10 samples: IEJAFBIDFA, EBFDFJFICD, FFHHBIJHJF, CCFGICJBHA, EIGFHCDAFC, GCAGFFEIJG, DDEIHBDICC, FJFIJHIFIH, EBGBAEAFAA, HICAFGCFIC
 
 ```
 
@@ -2029,7 +2048,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y442, Y38, Y235, Y153, Y113, Y194, Y133, Y295, Y31, Y6
+10 samples: Y55, Y51, Y402, Y350, Y117, Y59, Y193, Y316, Y381, Y208
 
 ```
 
@@ -2173,8 +2192,8 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
 
 Here is the Entity for the different days:
 ```
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@6a4eb4f0, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@64c82a3b, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@2b329bbd, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@34819867, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
 
 ```
 
@@ -2662,7 +2681,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6576ff34[jobId=5c158e03-d152-4ffc-a39a-f0eb917623ff,userId=user01,status=RUNNING,startTime=1488980845794,endTime=<null>,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1bcabd3f[jobId=bdd5aa85-963c-45ba-823e-65237c1bb91a,userId=user01,status=RUNNING,startTime=1489591318380,endTime=<null>,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
 
 ```
 
@@ -2680,7 +2699,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@268cce88[jobId=5c158e03-d152-4ffc-a39a-f0eb917623ff,userId=user01,status=FINISHED,startTime=1488980845794,endTime=1488980845918,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@69ebd20e[jobId=bdd5aa85-963c-45ba-823e-65237c1bb91a,userId=user01,status=FINISHED,startTime=1489591318380,endTime=1489591318404,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
 
 ```
 
@@ -2708,6 +2727,3 @@ Edge{source=1, destination=3, directed=false, group='data', properties={count=<j
 Edge{source=1, destination=2, directed=false, group='data', properties={count=<java.lang.Integer>3}} 
 
 ```
-
-
-
