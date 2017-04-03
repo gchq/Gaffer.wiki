@@ -538,7 +538,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@601c6827[jobId=033273ce-093e-4f1a-873d-eab42d442036,userId=user01,status=RUNNING,startTime=1488981125253,endTime=<null>,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@676ee0b4[jobId=a47b64e4-96b2-4d7a-818e-b61601154719,userId=user01,status=RUNNING,startTime=1491201747490,endTime=<null>,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
 ```
 -----------------------------------------------
 
@@ -574,7 +574,7 @@ As JSON:
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
     "key" : "ALL",
-    "jobId" : "033273ce-093e-4f1a-873d-eab42d442036"
+    "jobId" : "a47b64e4-96b2-4d7a-818e-b61601154719"
   } ]
 }
 ```
@@ -1881,66 +1881,66 @@ When used in a chain add the class as a property:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@32f12b39[jobId=033273ce-093e-4f1a-873d-eab42d442036,userId=user01,status=FINISHED,startTime=1488981125253,endTime=1488981125261,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@432dfcfd[jobId=d6a721e3-d2ab-430c-86cf-1009db304530,userId=UNKNOWN,status=FINISHED,startTime=1488981117885,endTime=1488981117887,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7b397852[jobId=4919ef6d-b33f-40fb-a144-ff487cc9daef,userId=user01,status=FINISHED,startTime=1488981125152,endTime=1488981125155,opChain=OperationChain[GetEdges->Deduplicate],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@424e7f50[jobId=3d011b01-77c3-4b9f-9f1f-55a0150e5ae8,userId=UNKNOWN,status=FINISHED,startTime=1488981117973,endTime=1488981117975,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3ff0f6a7[jobId=2b769873-ff09-42d7-84d1-c62c16472fd8,userId=UNKNOWN,status=FINISHED,startTime=1488981117955,endTime=1488981117956,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4677b75d[jobId=2e1f82b9-8ec6-4941-809f-15c2500e69ee,userId=UNKNOWN,status=FINISHED,startTime=1488981125348,endTime=1488981125348,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1579054[jobId=02a56198-ac2f-4959-a70c-0812f2ead8bd,userId=UNKNOWN,status=FINISHED,startTime=1488981117872,endTime=1488981117874,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7fc65023[jobId=6bf84878-757e-47d7-9e3d-ec361eeae12e,userId=user01,status=FINISHED,startTime=1488981125366,endTime=1488981125367,opChain=OperationChain[GenerateObjects],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@25f6263e[jobId=7c3a71a8-4c04-40e0-bcdf-8081043c184d,userId=user01,status=RUNNING,startTime=1488981125513,endTime=<null>,opChain=OperationChain[GetAllJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@683fa52[jobId=e5355b46-5cb7-41e2-ba8a-5bc0121c09bb,userId=UNKNOWN,status=FINISHED,startTime=1488981118009,endTime=1488981118010,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7fa98b6f[jobId=672c632f-f52b-4a5a-9ca7-896c54ed1cbc,userId=UNKNOWN,status=FINISHED,startTime=1488981125362,endTime=1488981125363,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3b36efcd[jobId=83c0f165-49e4-4fa4-a751-09c43cab92cd,userId=user01,status=FINISHED,startTime=1488981125351,endTime=1488981125352,opChain=OperationChain[GenerateElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@17356e1[jobId=f783a8b1-fcf2-418f-bdef-5ea73082d88a,userId=user01,status=FINISHED,startTime=1488981125399,endTime=1488981125400,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6631c8c3[jobId=a94f0689-6d78-4aa3-a648-0ff513ae9664,userId=UNKNOWN,status=FINISHED,startTime=1488981125378,endTime=1488981125379,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@10366777[jobId=f339f804-f614-43e3-b812-8ef471631ac1,userId=UNKNOWN,status=FINISHED,startTime=1488981117857,endTime=1488981117858,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@181d3fc2[jobId=781d6fea-3c59-4ea4-b49f-599ccf8b71ad,userId=UNKNOWN,status=FINISHED,startTime=1488981117985,endTime=1488981117986,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2cd0e225[jobId=77c84284-bb23-431f-8662-7771316a1633,userId=UNKNOWN,status=FINISHED,startTime=1488981125163,endTime=1488981125164,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@67d44eeb[jobId=f0978951-2e0c-478a-a046-3d1dc8b96505,userId=UNKNOWN,status=FINISHED,startTime=1488981125318,endTime=1488981125319,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@137a68ba[jobId=e8faec8d-a04d-4639-8ba9-d7cb60eb3aaf,userId=UNKNOWN,status=FINISHED,startTime=1488981118106,endTime=1488981118108,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@33b86047[jobId=14754b1e-8e66-450f-969b-837d6f5e5357,userId=UNKNOWN,status=FINISHED,startTime=1488981125063,endTime=1488981125064,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@20e0e52[jobId=b952eae0-b365-45e6-b5db-24f7bca4531f,userId=UNKNOWN,status=FINISHED,startTime=1488981117781,endTime=1488981117808,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@172049e3[jobId=512df9bc-5995-4afb-bee2-ab62250c85f1,userId=UNKNOWN,status=FINISHED,startTime=1488981117997,endTime=1488981117998,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@61312470[jobId=7e1dd2cd-f8d7-4b7e-bdc8-54cecedeacaf,userId=UNKNOWN,status=FINISHED,startTime=1488981118046,endTime=1488981118046,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2a4abf53[jobId=06d580a5-94b5-4ca2-8e3b-1dadf1c83df1,userId=UNKNOWN,status=FINISHED,startTime=1488981117900,endTime=1488981117902,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@62654419[jobId=a50f301d-a57a-48ef-b47a-7ba2cd4c8278,userId=user01,status=FINISHED,startTime=1488981125387,endTime=1488981125389,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7f8f9ddc[jobId=c192c404-bd45-4c1d-8b92-e611827a40d8,userId=user01,status=FINISHED,startTime=1488981125354,endTime=1488981125354,opChain=OperationChain[GenerateElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7878a21[jobId=96ab778a-aeb3-47de-a42b-47ea09ee1b38,userId=user01,status=FINISHED,startTime=1488981125481,endTime=1488981125482,opChain=OperationChain[GetAllEntities],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@58a7b62c[jobId=fa6413ff-3dce-4460-84d0-393233326456,userId=UNKNOWN,status=FINISHED,startTime=1488981125417,endTime=1488981125419,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6c046c74[jobId=573a8b33-67f4-441d-93fe-809ab87d0bb4,userId=user01,status=FINISHED,startTime=1488981125329,endTime=1488981125331,opChain=OperationChain[GetAllEdges->ExportToSet->GetSetExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5b6e4246[jobId=5cfc9a0a-b175-4139-a1dc-5b9a028ec327,userId=user01,status=FINISHED,startTime=1488981125420,endTime=1488981125421,opChain=OperationChain[GetAllEdges],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@53d5828c[jobId=7cc968ca-d1c3-42c0-9047-7cfef0e4bb43,userId=UNKNOWN,status=FINISHED,startTime=1488981118092,endTime=1488981118093,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5c8241b1[jobId=9c45b49d-011e-488e-9aaa-aa1eb3a3fcab,userId=UNKNOWN,status=FINISHED,startTime=1488981117941,endTime=1488981117942,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@52e7d3bd[jobId=faef7f39-7075-4bce-8517-23390e12b981,userId=user01,status=FINISHED,startTime=1488981125334,endTime=1488981125340,opChain=OperationChain[GetAllEdges->ExportToSet->GetAllEntities->ExportToSet->GetExports],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@51b394c8[jobId=cea9483b-4fae-44f4-9c8f-f6606f98c651,userId=user01,status=FINISHED,startTime=1488981125168,endTime=1488981125184,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetGafferResultCacheExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1c65f0f7[jobId=e84013ba-7ad6-4684-81ec-e0419e234239,userId=user01,status=FINISHED,startTime=1488981125489,endTime=1488981125490,opChain=OperationChain[GetAllEntities],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5fd6c076[jobId=a22701fe-006e-4b58-bee3-174621a51f2b,userId=UNKNOWN,status=FINISHED,startTime=1488981118076,endTime=1488981118077,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@25a7e80a[jobId=275d3d2c-cb3a-4d26-8e46-048cbca72c7c,userId=user01,status=FINISHED,startTime=1488981125144,endTime=1488981125150,opChain=OperationChain[GetEdges],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@9481c1a[jobId=fee15981-61b7-4008-ad76-4b8645fde48e,userId=user01,status=FINISHED,startTime=1488981125076,endTime=1488981125114,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2a5bdbcd[jobId=440a34be-554c-4df9-8f1b-7c7b649796af,userId=user01,status=FINISHED,startTime=1488981125052,endTime=1488981125053,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1032f2fe[jobId=757d3b30-6e83-429d-b9df-1d8d5cf0eb45,userId=user01,status=FINISHED,startTime=1488981125428,endTime=1488981125429,opChain=OperationChain[GetAllEdges],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@761c3205[jobId=8f498737-0cd8-44aa-b6a4-d0f2e9a10dfd,userId=user01,status=FINISHED,startTime=1488981125138,endTime=1488981125138,opChain=OperationChain[GetEdges],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1d2493b2[jobId=544820aa-8b76-4156-8558-8338f5fe7fa5,userId=UNKNOWN,status=FINISHED,startTime=1488981125014,endTime=1488981125016,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@a565721[jobId=f520706a-a912-4952-8235-b992b7e2899f,userId=user01,status=FINISHED,startTime=1488981125284,endTime=1488981125297,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetAllEntities->ExportToGafferResultCache->GetExports],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@257cbfde[jobId=a8574258-59e2-4ce9-a3f4-67161a853f13,userId=UNKNOWN,status=FINISHED,startTime=1488981117824,endTime=1488981117826,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@70315fc6[jobId=8dd460aa-26ba-4110-9398-a1370798c9ee,userId=user01,status=FINISHED,startTime=1488981125271,endTime=1488981125274,opChain=OperationChain[GetGafferResultCacheExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@11a31e28[jobId=cb0618ac-296f-4558-8e5b-90e6487635d9,userId=UNKNOWN,status=FINISHED,startTime=1488981117919,endTime=1488981117920,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@18b548e9[jobId=6c1f0acb-605b-4a94-b83b-f16a75f07764,userId=UNKNOWN,status=FINISHED,startTime=1488981117840,endTime=1488981117842,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@39809183[jobId=d2723671-9c4d-41ab-aeee-91561a72000e,userId=user01,status=FINISHED,startTime=1488981125323,endTime=1488981125327,opChain=OperationChain[GetAllEdges->ExportToSet->GetSetExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7faa7cd5[jobId=b82b3476-c8d5-4382-95fe-739f97f2317a,userId=user01,status=FINISHED,startTime=1488981125369,endTime=1488981125369,opChain=OperationChain[GenerateObjects],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@577dad70[jobId=c6ef0e53-abbb-4b63-bf50-62adaa6f1112,userId=UNKNOWN,status=FINISHED,startTime=1488981125509,endTime=1488981125511,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2113a303[jobId=48ce070a-5ab3-41a1-aa3c-0d9d0db7abd3,userId=user01,status=FINISHED,startTime=1488981125462,endTime=1488981125463,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6d0e651b[jobId=cde8ff55-832e-413d-8da9-6c0953c583d0,userId=UNKNOWN,status=FINISHED,startTime=1488981117930,endTime=1488981117931,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5007024e[jobId=d840493c-e32b-4489-a873-762b960d211c,userId=UNKNOWN,status=FINISHED,startTime=1488981125129,endTime=1488981125130,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6fb698dd[jobId=62476b3b-9387-4b31-820b-986b0e197385,userId=UNKNOWN,status=FINISHED,startTime=1488981125479,endTime=1488981125480,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7b5b729[jobId=4a011082-1fdd-4411-b409-cf74a2af05e5,userId=user01,status=FINISHED,startTime=1488981125116,endTime=1488981125119,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@258d0cf0[jobId=a53b7669-7118-4603-9df1-7f3da789971f,userId=user01,status=FINISHED,startTime=1488981125456,endTime=1488981125457,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2f9924a0[jobId=f0fa651c-588c-422e-94b6-b9faf29d4d25,userId=UNKNOWN,status=FINISHED,startTime=1488981118060,endTime=1488981118061,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@34332670[jobId=ebc4174f-0b2f-4d78-ab3d-eb83d32ce9e0,userId=UNKNOWN,status=FINISHED,startTime=1488981118027,endTime=1488981118029,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4a94705a[jobId=9779ca4e-2467-49c7-8b84-501b5af723fb,userId=user01,status=FINISHED,startTime=1488981125382,endTime=1488981125383,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6a2c5bd3[jobId=ff6a4216-dc30-4afd-a331-ff6e95e94588,userId=UNKNOWN,status=FINISHED,startTime=1488981125451,endTime=1488981125453,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1ed0f7c0[jobId=3c3f48b1-999e-4215-9d7f-c22b6c7a4cfe,userId=UNKNOWN,status=FINISHED,startTime=1491201742421,endTime=1491201742422,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3db0441e[jobId=89994a41-0914-4966-9d51-9167339b02c3,userId=user01,status=FINISHED,startTime=1491201748160,endTime=1491201748161,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@273a76fa[jobId=d6b09f4d-d68a-4a3d-b253-409d3aaf8725,userId=user01,status=FINISHED,startTime=1491201748255,endTime=1491201748256,opChain=OperationChain[GetAllEdges],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@28967fde[jobId=f1180e5f-5580-4c78-ac1e-114d0ce4a19f,userId=user01,status=FINISHED,startTime=1491201748063,endTime=1491201748063,opChain=OperationChain[GenerateObjects],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7491c423[jobId=a7acc413-d5c5-4b6d-a898-70bb0a09d73c,userId=user01,status=FINISHED,startTime=1491201748344,endTime=1491201748345,opChain=OperationChain[GetAllElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@204b6c8f[jobId=ee6b5ad0-1d9d-4a19-a24d-a9e0624397a7,userId=UNKNOWN,status=FINISHED,startTime=1491201748435,endTime=1491201748436,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@38431e31[jobId=13281cf8-3f3c-4ca8-aaf8-53640009b761,userId=UNKNOWN,status=FINISHED,startTime=1491201741680,endTime=1491201741681,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7186edd0[jobId=2afc1b68-0cc0-4a12-8b6c-2c20c57b40b0,userId=user01,status=RUNNING,startTime=1491201748564,endTime=<null>,opChain=OperationChain[GetAllJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5331398e[jobId=50b08358-de2b-4c16-8ffd-6c9e5f0a6e24,userId=UNKNOWN,status=FINISHED,startTime=1491201740777,endTime=1491201740778,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5e955b9f[jobId=406270ba-7804-458f-babf-bba1e3cc8ca3,userId=UNKNOWN,status=FINISHED,startTime=1491201742775,endTime=1491201742776,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@24833a14[jobId=75ddf1d0-3b84-4189-b965-0c5c50b92f4c,userId=UNKNOWN,status=FINISHED,startTime=1491201741172,endTime=1491201741173,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@740cdd6[jobId=e72dc0f2-e21b-4e52-b69f-0f1e6d825b00,userId=user01,status=FINISHED,startTime=1491201747235,endTime=1491201747241,opChain=OperationChain[GetEdges],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7f90f417[jobId=cef67c73-3cb8-44d9-ba08-2143cb4fb074,userId=user01,status=FINISHED,startTime=1491201748440,endTime=1491201748440,opChain=OperationChain[GetAllEntities],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@326f758[jobId=01468c37-48ef-4160-8315-40f55608d4c6,userId=UNKNOWN,status=FINISHED,startTime=1491201747089,endTime=1491201747090,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6667b7fe[jobId=e1ff7be9-d93c-4317-be8a-dfa53eb4be22,userId=UNKNOWN,status=FINISHED,startTime=1491201742194,endTime=1491201742195,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@d1a7696[jobId=77db76eb-4f3b-4f9d-865f-52825839410e,userId=UNKNOWN,status=FINISHED,startTime=1491201742600,endTime=1491201742601,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5ca8e81f[jobId=1195fe77-dbb6-4e7a-8533-62f1168053b3,userId=UNKNOWN,status=FINISHED,startTime=1491201740909,endTime=1491201740914,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7374913f[jobId=1bc4ada2-d69c-4922-9235-7c51c9803aea,userId=user01,status=FINISHED,startTime=1491201747863,endTime=1491201747865,opChain=OperationChain[GetAllEdges->ExportToSet->GetSetExport],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@31aa04d2[jobId=4679ed58-ae46-4d56-be41-28190dae6183,userId=user01,status=FINISHED,startTime=1491201748437,endTime=1491201748437,opChain=OperationChain[GetAllEntities],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@26ba9860[jobId=25be5f2a-c902-46fa-963e-26622196c952,userId=user01,status=FINISHED,startTime=1491201747867,endTime=1491201747871,opChain=OperationChain[GetAllEdges->ExportToSet->GetAllEntities->ExportToSet->GetExports],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@57154c63[jobId=fe807081-62b4-4ab6-830e-98c0f5d794b8,userId=user01,status=FINISHED,startTime=1491201747244,endTime=1491201747248,opChain=OperationChain[GetEdges->Deduplicate],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5d61cbbe[jobId=65745231-c685-4bdd-8bc0-bbeac87df370,userId=UNKNOWN,status=FINISHED,startTime=1491201742685,endTime=1491201742686,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@35334eb[jobId=515dfcef-06a6-467f-860c-8f7c1cab210e,userId=user01,status=FINISHED,startTime=1491201748347,endTime=1491201748348,opChain=OperationChain[GetAllElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3eb3ea67[jobId=f1387298-bf08-412e-b3f0-507985c6b860,userId=UNKNOWN,status=FINISHED,startTime=1491201747856,endTime=1491201747857,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4caf82b3[jobId=14727ca1-abb3-48ed-bda2-0150de019ad6,userId=UNKNOWN,status=FINISHED,startTime=1491201741884,endTime=1491201741885,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@af7de88[jobId=64cc597d-feeb-4fe3-a0ff-71f7f5ce96e2,userId=UNKNOWN,status=FINISHED,startTime=1491201742514,endTime=1491201742515,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@bdc32f7[jobId=fbef08e1-cc32-4cfd-a551-3d5265013add,userId=UNKNOWN,status=FINISHED,startTime=1491201746980,endTime=1491201746981,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@178bfc91[jobId=7dc2f16f-4460-46bd-9f9c-d354bd53af80,userId=UNKNOWN,status=FINISHED,startTime=1491201742323,endTime=1491201742324,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@edb5862[jobId=a47b64e4-96b2-4d7a-818e-b61601154719,userId=user01,status=FINISHED,startTime=1491201747490,endTime=1491201747577,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@15e60076[jobId=bd37a955-e1f6-4a1f-8d43-bd3c2871d7af,userId=user01,status=FINISHED,startTime=1491201747963,endTime=1491201747963,opChain=OperationChain[GenerateElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5265f041[jobId=0c937f0d-882b-4d8a-9fff-c4e317ef812f,userId=user01,status=FINISHED,startTime=1491201748252,endTime=1491201748252,opChain=OperationChain[GetAllEdges],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7cdcbeb8[jobId=1ee8ed67-d6bc-4161-8577-6ab3672e4459,userId=UNKNOWN,status=FINISHED,startTime=1491201747959,endTime=1491201747960,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6c1f74b2[jobId=b1aab382-99b8-4a56-ad4e-6bad3fbd8ad4,userId=user01,status=FINISHED,startTime=1491201747132,endTime=1491201747134,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@20f7b29a[jobId=58b385aa-203d-4ea5-b3fc-92bee7256557,userId=UNKNOWN,status=FINISHED,startTime=1491201742100,endTime=1491201742101,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@172749fc[jobId=6e8bc9ee-0262-4ebf-92eb-bbc7425a1c18,userId=UNKNOWN,status=FINISHED,startTime=1491201741783,endTime=1491201741785,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4ecda3b8[jobId=2e31367f-33de-4c90-92f2-0ec681d5ae3d,userId=user01,status=FINISHED,startTime=1491201747859,endTime=1491201747862,opChain=OperationChain[GetAllEdges->ExportToSet->GetSetExport],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@34f4203a[jobId=706c79f8-8ca0-4a36-9256-52a7966d014e,userId=UNKNOWN,status=FINISHED,startTime=1491201747224,endTime=1491201747225,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@181fc184[jobId=32591e3d-902f-4220-9340-6699c3c85096,userId=user01,status=FINISHED,startTime=1491201747230,endTime=1491201747230,opChain=OperationChain[GetEdges],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2a021c53[jobId=610355f5-36cf-43fe-863e-d83bd511c620,userId=user01,status=FINISHED,startTime=1491201747100,endTime=1491201747131,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2cf62fc5[jobId=26fc6d9f-1e40-44c6-b27d-c397a19c56fa,userId=user01,status=FINISHED,startTime=1491201747672,endTime=1491201747762,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetAllEntities->ExportToGafferResultCache->GetExports],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6b7492c6[jobId=fcc88503-922c-417f-a076-02a0070e5373,userId=user01,status=FINISHED,startTime=1491201748151,endTime=1491201748152,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6c0e9340[jobId=b2dfb572-bfae-40ed-a9ad-3123d1522ee3,userId=user01,status=FINISHED,startTime=1491201747339,endTime=1491201747434,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetGafferResultCacheExport],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1736e78d[jobId=e385f452-04b3-49ae-89ab-29b564c1ea31,userId=UNKNOWN,status=FINISHED,startTime=1491201741505,endTime=1491201741508,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2c958ca[jobId=50ea1f3a-24f7-42e6-98eb-cd34f1eb779f,userId=user01,status=FINISHED,startTime=1491201748154,endTime=1491201748155,opChain=OperationChain[GetAdjacentEntitySeeds],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@59002191[jobId=6c735f83-7c23-4cd4-8cf7-c2a4342ee892,userId=UNKNOWN,status=FINISHED,startTime=1491201740518,endTime=1491201740536,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2173fa4[jobId=d2e46b14-6d05-4763-b2ae-4b6740e2ec74,userId=UNKNOWN,status=FINISHED,startTime=1491201748562,endTime=1491201748563,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7cc2705d[jobId=74d6da6e-38ac-4b57-b2a7-06c859d368ad,userId=user01,status=FINISHED,startTime=1491201748061,endTime=1491201748061,opChain=OperationChain[GenerateObjects],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@91ef13c[jobId=9b0b2661-f1e7-4263-8198-01e5db342e9b,userId=user01,status=FINISHED,startTime=1491201747004,endTime=1491201747004,opChain=OperationChain[AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2b86de31[jobId=b1c15418-ac61-40e1-83b6-68ce65776ac8,userId=UNKNOWN,status=FINISHED,startTime=1491201741991,endTime=1491201741992,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@56120199[jobId=42c50bb2-6a79-48de-b343-80edb4663d2a,userId=UNKNOWN,status=FINISHED,startTime=1491201747335,endTime=1491201747335,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3d4cff6d[jobId=2887efa8-ed0a-469a-abdc-bb19ac07a215,userId=UNKNOWN,status=FINISHED,startTime=1491201741334,endTime=1491201741338,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1748ae9a[jobId=9ef46898-9acf-41af-a977-bf3897a1b032,userId=UNKNOWN,status=FINISHED,startTime=1491201748251,endTime=1491201748251,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6ca33905[jobId=715ddc1b-aee1-4a9c-8793-d8b882dfff98,userId=UNKNOWN,status=FINISHED,startTime=1491201748057,endTime=1491201748058,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4dfa1d30[jobId=10b17ff8-8e47-4f81-851e-212a77b5f0bf,userId=user01,status=FINISHED,startTime=1491201747966,endTime=1491201747966,opChain=OperationChain[GenerateElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5ae97bd1[jobId=c4547811-0bdf-4095-b85f-0aa510a5262d,userId=UNKNOWN,status=FINISHED,startTime=1491201741054,endTime=1491201741055,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@532f375[jobId=646d1930-1892-480a-a29a-7cdf7a64b793,userId=user01,status=FINISHED,startTime=1491201747582,endTime=1491201747664,opChain=OperationChain[GetGafferResultCacheExport],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@123a162b[jobId=3ba73558-8122-43af-92f8-adea314fecba,userId=UNKNOWN,status=FINISHED,startTime=1491201742887,endTime=1491201742888,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@18927d6c[jobId=cf7b82f0-353e-4f5c-bc8d-1e9b08962786,userId=UNKNOWN,status=FINISHED,startTime=1491201748343,endTime=1491201748343,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@42c0d5e4[jobId=81e50dd4-6d9c-4d68-872e-f5d5971222d1,userId=UNKNOWN,status=FINISHED,startTime=1491201740678,endTime=1491201740679,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6d88cad0[jobId=b36585f3-81cb-4926-9fa9-35e9d8b058f8,userId=UNKNOWN,status=FINISHED,startTime=1491201748148,endTime=1491201748149,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
 ```
 -----------------------------------------------
 
@@ -3087,7 +3087,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@103f8056[jobId=444bb2bd-069f-43a9-889c-8079d837b266,userId=user01,status=RUNNING,startTime=1488981125628,endTime=<null>,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@446f93bb[jobId=b2135588-dc24-4cab-9790-730c1e24eef4,userId=user01,status=RUNNING,startTime=1491201749090,endTime=<null>,opChain=OperationChain[GetAllEdges->ExportToGafferResultCache->GetJobDetails],description=<null>]
 ```
 -----------------------------------------------
 
@@ -3123,7 +3123,7 @@ As JSON:
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
     "key" : "ALL",
-    "jobId" : "444bb2bd-069f-43a9-889c-8079d837b266"
+    "jobId" : "b2135588-dc24-4cab-9790-730c1e24eef4"
   } ]
 }
 ```
@@ -3288,7 +3288,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7a834aee[jobId=3fff2f40-8923-4339-b96c-484750b395ce,userId=user01,status=RUNNING,startTime=1488981125656,endTime=<null>,opChain=OperationChain[GetAllEdges->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4ffa25d1[jobId=aac7e0ef-b624-46b7-a014-e2f8ff77ea46,userId=user01,status=RUNNING,startTime=1491201749533,endTime=<null>,opChain=OperationChain[GetAllEdges->GetJobDetails],description=<null>]
 ```
 -----------------------------------------------
 
@@ -3319,7 +3319,7 @@ As JSON:
 
 ```json
 {
-  "jobId" : "3fff2f40-8923-4339-b96c-484750b395ce"
+  "jobId" : "aac7e0ef-b624-46b7-a014-e2f8ff77ea46"
 }
 ```
 
@@ -3333,7 +3333,7 @@ When used in a chain add the class as a property:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@48b9dea2[jobId=3fff2f40-8923-4339-b96c-484750b395ce,userId=user01,status=FINISHED,startTime=1488981125656,endTime=1488981125657,opChain=OperationChain[GetAllEdges->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@b83fd3f[jobId=aac7e0ef-b624-46b7-a014-e2f8ff77ea46,userId=user01,status=FINISHED,startTime=1491201749533,endTime=1491201749534,opChain=OperationChain[GetAllEdges->GetJobDetails],description=<null>]
 ```
 -----------------------------------------------
 
@@ -3371,7 +3371,7 @@ As JSON:
 
 ```json
 {
-  "jobId" : "8c3e712f-57c7-4bf9-a6e0-cecf5f28a83d"
+  "jobId" : "7c6c7d9b-76d5-415d-b285-16a711368287"
 }
 ```
 
@@ -3843,7 +3843,7 @@ When used in a chain add the class as a property:
 Result:
 
 ```
-uk.gov.gchq.gaffer.named.operation.NamedOperation@3aba623c[operationName=2-hop,description=2 hop query]
+uk.gov.gchq.gaffer.named.operation.NamedOperation@7265375c[operationName=2-hop,description=2 hop query]
 ```
 -----------------------------------------------
 
@@ -3926,3 +3926,7 @@ When used in a chain add the class as a property:
 ```
 
 -----------------------------------------------
+
+
+
+
