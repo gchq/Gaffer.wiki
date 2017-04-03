@@ -1714,11 +1714,11 @@ ReversePurgeLongHashMap:
          Index:     States              Values Keys
              0:          1                 112 0
              3:          1                  96 6
-             5:          1                 103 5
+             5:          1                  98 9
              6:          2                  92 4
-             7:          3                  98 9
-             8:          2                  91 2
-             9:          3                  98 8
+             7:          1                  91 2
+             8:          2                  98 8
+             9:          5                 103 5
             12:          1                 106 1
             13:          1                  99 7
             14:          1                 105 3
@@ -1864,7 +1864,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6647061919429307, 50th percentile: -0.013715972925253405, 75th percentile: 0.6442045186697297
+Edge A-B with percentiles of double property - 25th percentile: -0.6622310432085671, 50th percentile: -0.013715972925253405, 75th percentile: 0.6412871980097263
 
 ```
 
@@ -1886,7 +1886,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.507, at 1: 0.839, at 2: 0.986
+Edge A-B with CDF values at 0: 0.507, at 1: 0.843, at 2: 0.986
 
 ```
 
@@ -2020,7 +2020,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: DFEGJDFDGA, CJDFAEDBCB, IAGHFHCAFI, BDAHBCGFIE, HCHJJEJFJI, HAIAIEAAJD, FDIAGEIDJG, GJDIHJGAAG, CACHEIBHJG, ECCEJJBAHD
+10 samples: FDJCBBGJEE, EJJFCFDIGD, FDIAGEIDJG, AHFEEHCEJF, IEHCECCJBI, IAFFFGGADB, DAIEACFCBB, DHFADACFIH, CGBBIEDBJB, HDEACAIFFB
 
 ```
 
@@ -2048,7 +2048,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y150, Y205, Y80, Y189, Y495, Y117, Y74, Y486, Y112, Y160
+10 samples: Y437, Y439, Y413, Y435, Y71, Y245, Y242, Y112, Y259, Y194
 
 ```
 
@@ -2192,8 +2192,8 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
 
 Here is the Entity for the different days:
 ```
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@592d034c, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@5e3def9e, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@5e3def9e, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
+Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@273cca1e, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
 
 ```
 
@@ -2489,14 +2489,14 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "class" : "uk.gov.gchq.gaffer.function.aggregate.Sum",
         "mode" : "AUTO"
       },
-      "class" : "java.lang.Integer",
       "validateFunctions" : [ {
         "function" : {
           "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
           "orEqualTo" : true,
           "value" : 0
         }
-      } ]
+      } ],
+      "class" : "java.lang.Integer"
     },
     "score.int" : {
       "aggregateFunction" : {
@@ -2504,33 +2504,33 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "mode" : "AUTO"
       },
       "serialiserClass" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser",
-      "class" : "java.lang.Integer",
       "validateFunctions" : [ {
         "function" : {
           "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
           "orEqualTo" : true,
           "value" : 0
         }
-      } ]
+      } ],
+      "class" : "java.lang.Integer"
     },
     "vertex.string" : {
       "class" : "java.lang.String"
     },
     "true" : {
-      "class" : "java.lang.Boolean",
       "validateFunctions" : [ {
         "function" : {
           "class" : "uk.gov.gchq.gaffer.function.filter.IsTrue"
         }
-      } ]
+      } ],
+      "class" : "java.lang.Boolean"
     },
     "false" : {
-      "class" : "java.lang.Boolean",
       "validateFunctions" : [ {
         "function" : {
           "class" : "uk.gov.gchq.gaffer.function.filter.IsFalse"
         }
-      } ]
+      } ],
+      "class" : "java.lang.Boolean"
     }
   }
 }
@@ -2681,7 +2681,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7580e967[jobId=ffc9b39a-ca2e-4e21-b45b-7ebe838dfe5b,userId=user01,status=RUNNING,startTime=1491201777742,endTime=<null>,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@75f4ea13[jobId=7fa78da3-b5be-4c11-945d-5d326f536663,userId=user01,status=RUNNING,startTime=1491230085939,endTime=<null>,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
 
 ```
 
@@ -2699,7 +2699,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@38f2316e[jobId=ffc9b39a-ca2e-4e21-b45b-7ebe838dfe5b,userId=user01,status=FINISHED,startTime=1491201777742,endTime=1491201777846,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5210a2b4[jobId=7fa78da3-b5be-4c11-945d-5d326f536663,userId=user01,status=FINISHED,startTime=1491230085939,endTime=1491230086056,opChain=OperationChain[GetEdges->ExportToGafferResultCache],description=<null>]
 
 ```
 

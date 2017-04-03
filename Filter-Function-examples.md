@@ -74,10 +74,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1491201771585</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1491201671585</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1491201871585</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1491201771585</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Long</td><td>1491230080110</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1491229980110</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1491230180110</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1491230080110</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1431,7 +1431,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Mon Apr 03 07:42:51 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Mon Apr 03 15:34:40 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
