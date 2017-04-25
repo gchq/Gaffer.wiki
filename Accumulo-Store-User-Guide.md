@@ -26,6 +26,8 @@ limitations under the License.
 12. [Trouble shooting](#trouble-shooting)
 13. [Implementation details](#implementation-details)
 
+THIS USER GUIDE IS CURRENTLY BEING UPDATED - PLEASE DO NOT MAKE ANY CHANGES
+
 Introduction
 -----------------------------------------------
 
