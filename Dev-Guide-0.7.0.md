@@ -27,26 +27,35 @@ _This page has been generated from code. To make any changes please update the w
 These developer examples will assume you have already read the user walkthroughs.
 They aim to provide developers with a bit more information about how to configure a Gaffer Graph.
 
-## Running the Examples
+### Running the Examples
 
 The example can be run in a similar way to the user examples. 
 
 You can download the doc-jar-with-dependencies.jar from [maven central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22uk.gov.gchq.gaffer%22%20AND%20a%3A%22doc%22). Select the latest version and download the jar-with-dependencies.jar file.
-Alternatively you can compile the code yourself by running a "mvn clean install -Pquick". The doc-jar-with-dependencies.jar file will be located here: doc/target/doc-jar-with-dependencies.jar.
+Alternatively you can compile the code yourself by running:
+
+```
+mvn clean install -pl doc -am -Pquick
+```
+
+The doc-jar-with-dependencies.jar file will be located here: doc/target/doc-jar-with-dependencies.jar.
 
 ```bash
 # Replace <Visibilities> with your example name.
 java -cp doc-jar-with-dependencies.jar uk.gov.gchq.gaffer.doc.dev.walkthrough.Visibilities
 ```
+## Walkthroughs
 ### Visibilities
 
 The code for this example is [Visibilities](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/Visibilities.java).
 
-In this example we'll add a visibility property to our Edges so that we can control access to them.
+Another one of Gaffer's key features is visibility filtering, fine grained data access and query execution controls. 
 
-Let's assume that any road use information about junctions greater than 20 is somehow private and only user that have the private data access authorization are allowed to view them.
+In this example we'll add a visibility property to our edges so that we can control access to them.
 
-We will use the same data as previously but we need to modify the schema to add the new visibility property.
+Let's assume that any road use information about junctions greater than 20 is private and only users that have the `private` data access authorization are allowed to view them.
+
+We will use the same data as before but we need to modify the schema to add the new visibility property.
 
 Here is the new data schema:
 
@@ -76,9 +85,10 @@ Here is the new data schema:
 ```
 
 
-we've add the new `"visibility"` property to just the RoadUse Edge. We have also told Gaffer that whenever it sees a property called 'visibility' this is a special property and should be used for restricting a user's visibility of the data.
+We've added the new `"visibility"` property to the RoadUse edge. We have also told Gaffer that whenever it sees a property called 'visibility' that this is a special property and should be used for restricting a user's visibility of the data.
 
-and we've defined a new `"visibility"` type in our DataTypes, which is a Java String and must be non-null to be loaded into the Graph.:
+We've defined a new `"visibility"` type in our DataTypes, which is a Java String and must be non-null in order for the related edge to be loaded into the Graph:
+
 
 ```json
 {
@@ -127,7 +137,8 @@ and we've defined a new `"visibility"` type in our DataTypes, which is a Java St
 ```
 
 
-We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/serialiser/VisibilitySerialiser.java) aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/aggregator/VisibilityAggregator.java) binary operator.
+We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/serialiser/VisibilitySerialiser.java) and aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/aggregator/VisibilityAggregator.java) binary operator. In our example, the serialiser is responsible for writing the visibility property into the store. This includes the logic which determines any hierarchy associated with the visibility properties (for example, `public` edges may be viewed by users with the `public` or `private` visibility label). The aggregator is responsible for implementing the logic which ensures that edges maintain the correct visibility as they are combined (i.e that if a `public` edge is combined with a `private` edge, the result is also `private`).
+
 
 ```json
 {
@@ -148,8 +159,8 @@ We've also updated the StoreTypes and specified that the visibility property is 
 ```
 
 
+We have updated the generator to add the visibility label as a new property (a Java String) on the edges:
 
-We have updated the generated to add the visibility label as a new property, a Java String, on the Edges:
 
 ```java
 public class RoadAndRoadUseWithSecurityElementGenerator implements OneToManyElementGenerator<String> {
@@ -196,12 +207,12 @@ public class RoadAndRoadUseWithSecurityElementGenerator implements OneToManyElem
         );
     }
 }
-```.
+```
 
-After creating a Graph and adding our Edges to it we run a simple query to get back all RoadUse Edges containing vertex `"20"`... and we get nothing back.
-This is because the user we ran the query with was not allowed to see "public" or "private", no edges were returned.
+After creating a Graph and adding our edges to it we run a simple query to get back all RoadUse edges containing vertex `"20"`... and we get nothing back.
+This is because the user we ran the query as was not allowed to see edges with a visibility of `public` or `private`, so no edges were returned.
 
-We can create a user that can see `public` Edges (and therefore not `private` edges) and update the query to use this user.
+We can create a user that can see `public` edges only (and not `private` edges) and then run the query as this user.
 
 
 ```java
@@ -220,7 +231,7 @@ final GetElements getPublicRelatedEdges = new GetElements.Builder()
 final CloseableIterable<? extends Element> publicResults = graph.execute(getPublicRelatedEdges, publicUser);
 ```
 
-If we rerun the query with a public user, we just get back the `public` Edges:
+If we rerun the query with a public user, we just get back the `public` edges:
 
 ```
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={visibility=<java.lang.String>public, count=<java.lang.Long>3}} 
@@ -228,7 +239,7 @@ Edge{source=11, destination=10, directed=true, group='RoadUse', properties={visi
 
 ```
 
-We can also create a user that can see `private` Edges (and therefore `public` ones as well):
+We can also create a user that can see `private` edges (and therefore `public` ones as well):
 
 
 ```java
@@ -247,7 +258,7 @@ final GetElements getPrivateRelatedEdges = new GetElements.Builder()
 final CloseableIterable<? extends Element> privateResults = graph.execute(getPrivateRelatedEdges, privateUser);
 ```
 
-If we rerun the query with the private user, we get back all of the Edges:
+If we rerun the query as the private user, we get back all of the edges:
 
 ```
 Edge{source=23, destination=24, directed=true, group='RoadUse', properties={visibility=<java.lang.String>private, count=<java.lang.Long>2}} 
@@ -256,7 +267,7 @@ Edge{source=11, destination=10, directed=true, group='RoadUse', properties={visi
 
 ```
 
-As you saw here we did a query with 2 seeds. You can actually provide as many seeds here as you like and the Gaffer store will just handle it for you, batching them up if required.
+Here we performed a query with just 2 seeds. You can provide as many seeds here as you like and the Gaffer store will handle it for you, batching them up if required.
 
 
 
@@ -264,39 +275,39 @@ As you saw here we did a query with 2 seeds. You can actually provide as many se
 
 The code for this example is [Schemas](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/Schemas.java).
 
-This example goes into a bit more detail on Schemas. As we have seen previously there are 3 main components to schemas: Data Schema, Data Types and Store Types.
+This example delves into more detail on Schemas. As we have seen previously there are 3 main components to schemas: the Data Schema, Data Types and Store Types.
 
 It is worth remembering that your schema can be broken up further if required. 
 For example if you have a Graph that is made up of 5 different data sources, you may find it easier to develop and maintain by splitting your schema into multiple parts, for example 5 Data Schemas, 1 Data Types and 1 Store Types. 
-Then when you construct your Gaffer graph you just give it all the Schema parts and it will merge them all together.  
+When you construct your Gaffer graph you must provide all the Schema parts. These will then be merged together to form a 'master' schema for the Graph.
 
 We will talk through some more of the features you can add to your Schemas to make them more readable and to model your data more accurately.
 
 
-### Data Schema
-The data schema is designed to be a high level document describing what information your Graph contains - like the different types of edges and the list of properties associated with each. 
+#### Data Schema
+The data schema is designed to be a high level document describing what information your Graph contains - like the different types of edges and entities and the list of properties associated with each.
 Essentially this part of the schema should just be a list of all the entities and edges in the graph. 
 Edges describe the relationship between a source vertex and a destination vertex. 
-Entities describe a vertex. We use the term "Element" to mean either and Edge or and Entity.
+Entities describe a vertex. We use the term "element" to mean either and edge or and entity.
 
-When defining an Element we must provide a "group". This is a unique string that defines the type of Element. 
-Groups must be completely unique and cannot be shared between Edges and Entities.
+When defining an element we must provide a "group". This is a unique string that defines the type of an element.
+Groups must be completely unique and cannot be shared between edges and entities.
 
 Edges must have the following:
-- source - this is the type of object that will be used as the source vertex in your graph. The value here is just a string similar to a property type (it could actually be the same type as a property type).
+- source - this is the type of object that will be used as the source vertex in your graph. The value here is a string similar to a property type (it could be the same type as a property type).
 - destination - similar to source, it can either be the same or a different type.
-- directed - we need to tell Gaffer if the edge is directed or undirected. The easiest way to currently do that is to create a type called "true", "false" and define that type in the Data Type schema as being a boolean with a filter predicate to check the boolean is true or false
+- directed - we need to tell Gaffer if the edge is directed or undirected. Currently, the easiest way to do this is to create a type called "true", "false" and define that type in the Data Type schema as being a boolean with a filter predicate to check the boolean is true or false
 
-Entities must have a vertex field - again this is similar to the source and destination fields on an Edge.
+Entities must have a vertex field - this is similar to the source and destination fields on an edge.
 
 
 Edges and Entities can optionally have the following fields:
 - description - this is a simple string that should provide some context and explain what the element is.
-- parents - this should be an array of parent group names. Note - the parent groups must relate to the same Element type as the child, for example an Edge cannot have an Entity as a parent. Elements can inherit any information from multiple parent elements - fields will be merged/overridden so the order that you defined your parents is important. Any fields that are defined in the child Element will also merge or override information taken from the parents.
-- properties - Elements don't actually have to have any properties. These properties should be defined in a map of property name to property type. The property type should then be described in the Data Types and Store Types schema parts.
-- groupBy - by default Gaffer will use the Element group and it's vertices to group similar elements together in order to aggregate and summarise the elements. This groupBy field allows you to specify extra properties that should be used in addition to the Element group and vertices to limit when similar elements should be grouped together and summarised.
+- parents - this should be an array of parent group names. Note - the parent groups must relate to the same element type as the child, for example an edge cannot have an entity as a parent. Elements can inherit any information from multiple parent elements - fields will be merged/overridden so the order that you defined your parents is important. Any fields that are defined in the child element will also merge or override information taken from the parents.
+- properties - Properties are be defined by a map of key-value pairs of property names to property types. The property type should be described in the Data Types and Store Types schema parts.
+- groupBy - by default Gaffer will use the element group and it's vertices to group similar elements together in order to aggregate and summarise the elements. This groupBy field allows you to specify extra properties that should be used in addition to the element group and vertices to control when similar elements should be grouped together and summarised.
 - validateFunctions - an array of predicates to be applied to the element as a whole. This allows you to validate based on multiple properties at once - like check a timestamp property together with a time to live property to check if the element should be aged off. Individual property validation is best done as a validateFunction in the property type definition in Data Types.
-- visibilityProperty - if you are using visibility properties in your graph, then ensure the sensitive edges have a visibility property (any name) and then set this visibilityProperty field to that property name so Gaffer knows to treat that property specially.
+- visibilityProperty - if you are using visibility properties in your graph, then ensure the sensitive elements have a visibility property and then set this visibilityProperty field to that property name so Gaffer knows to restrict access to this element.
 - timestampProperty - if you are using timestamp property in your graph, then set this timestampProperty field to that property name so Gaffer knows to treat that property specially.
 
 Here is an example of a Data Schema
@@ -345,16 +356,17 @@ Here is an example of a Data Schema
 
 
 
-### Types
+#### Types
 All types used in the data schema must be defined in the types parts of the schema. We recommend splitting the types into 2 parts, Data Types and Store Types. These Types explain to Gaffer what types of properties to expect and how to deal with them.
-The Data Types is simply the java class of the type and how the type should be validated - e.g. a count has to be more than or equal to 0.
-The Store Types contains all the information that the particular Gaffer Store implementation requires to be able to store the data and how to aggregate property values together. This is kept separate so if you wish to use the same schema on more than 1 different Gaffer Store you only need to write different Store Types files.
+The Data Types is simply the Java class of the type and how the type should be validated - e.g. a count has to be more than or equal to 0.
+
+The Store Types contains all the information that the particular Gaffer Store implementation requires to be able to store the data and how to aggregate property values together. We suggest that this is kept separately so if you wish to use the same schema on multiple different Gaffer Stores you only need to write different Store Types files.
 
 
-#### Data Types
+##### Data Types
 For each type you must provide the following information:
 
-- class - this is the java class of the type
+- class - this is the Java class of the type
 
 You can optionally provide the following:
 
@@ -429,10 +441,10 @@ Here are some example Data Types
 ```
 
 
-#### Store Types
+##### Store Types
 These fields are optional:
 
-- serialiserClass - the java class of the serialiser to use. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple java types.
+- serialiserClass - the java class of the serialiser to use. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple Java types.
 - aggregateFunction - the aggregate binary operator to use to aggregate/summarise/merge property values of the same type together.
 
 Here are some example Store Types
@@ -472,7 +484,7 @@ Here are some example Store Types
 
 
 
-### Full Schema
+#### Full Schema
 Once the schema has been loaded into a graph the parent elements are merged into the children for performance reasons. This is what the full schema created from the above example schema parts looks like:
 
 ```json
@@ -486,17 +498,17 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
-      "directed" : "true",
       "source" : "junction",
-      "destination" : "junction"
+      "destination" : "junction",
+      "directed" : "true"
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
-      "directed" : "true",
       "source" : "road",
-      "destination" : "junction"
+      "destination" : "junction",
+      "directed" : "true"
     }
   },
   "entities" : {
@@ -593,7 +605,7 @@ The code for this example is [Jobs](https://github.com/gchq/Gaffer/blob/master/d
 This example explains how to configure your Gaffer Graph to allow Jobs to be executed.
 This includes a Job Tracker to store the status of current and historic jobs and a cache to store job results in.
 Jobs are useful if an operation chain takes a long time to return results or if you wish to cache the results of an operation chain.
-When we refer to a 'Job' we are really just talking about an Operation Chain that is executed asynchronously.
+When we refer to a 'Job' we are really just talking about an Operation Chain containing a long-running sequence of operations that is executed asynchronously.
 
 
 #### Configuration
@@ -621,11 +633,11 @@ you can optionally provide a config file (e.g a cache.ccf file):
 gaffer.store.job.tracker.config.path=/path/to/config/file
 ```
 
-In addition to the job tracker you will probably also want to enable a cache to store the job results in. The caching mechanism is implemented as operations and operation handlers. Again, by default these are disabled.
-The job result cache is actually just a second Gaffer Graph. So if you are running on Accumulo then this can just be a separate table in you Accumulo cluster.
+In addition to the job tracker, it is recommended that you enable a cache to store the job results in. The caching mechanism is implemented as operations and operation handlers. By default these are disabled.
+The job result cache is simply a second Gaffer Graph. So, if you are running on Accumulo, this can just be a separate table in your existing Accumulo cluster.
 
-2 operations are required for exporting and getting results from a Gaffer cache. ExportToGafferResultCache and GetGafferResultCacheExport.
-These 2 operations need to be registered by providing an Operations Declarations json file in your store.properties file.
+Two operations are required for exporting and getting results from a Gaffer cache - ExportToGafferResultCache and GetGafferResultCacheExport.
+These two operations need to be registered by providing an Operations Declarations json file in your store.properties file.
 To use the Accumulo store as your Gaffer cache the operations declarations json file would need to look something like:
 
 
@@ -638,7 +650,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations json 
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.ExportToGafferResultCacheHandler",
         "timeToLive": 86400000,
         "storePropertiesPath": "cache-store.properties",
-        "jsonSerialiserClass": "uk.gov.gchq.gaffer.doc.user.serialiser.CustomJsonSerialiser"
+        "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
       }
     },
     {
@@ -647,7 +659,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations json 
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.GetGafferResultCacheExportHandler",
         "timeToLive": 86400000,
         "storePropertiesPath": "cache-store.properties",
-        "jsonSerialiserClass": "uk.gov.gchq.gaffer.doc.user.serialiser.CustomJsonSerialiser"
+        "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
       }
     }
   ]
@@ -655,7 +667,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations json 
 ```
 
 
-Here we are simply registering the fact that ExportToGafferResultCache operation should be handled by the ExportToGafferResultCacheHandler handler. We also provide a path to the gaffer cache store properties for the cache handler to create a Gaffer graph.
+Here we are simply registering the fact that ExportToGafferResultCache operation should be handled by the ExportToGafferResultCacheHandler handler. We also provide a path to the Gaffer cache store properties for the cache handler to create a Gaffer graph.
 Then to register this file in your store.properties file you will need to add the following:
 
 ```
@@ -668,7 +680,7 @@ If you are also adding NamedOperation handlers you can just supply a comma separ
 gaffer.store.operation.declarations=/path/to/JCSNamedOperationDeclarations,/path/to/ResultCacheExportOperations.json
 ```
 
-The json files can either be placed on your file system or bundled as a resource in your jar or war file.
+The JSON files can either be placed on your file system or bundled as a resource in your JAR or WAR archive.
 
 The cache-store.properties file is:
 
@@ -685,7 +697,7 @@ accumulo.password=password
 ```
 
 
-An example of all of this can be seen in the example/example-rest module. So you you launch the example rest api it will have the Job Tracker and Gaffer cache configured.
+An example of all of this can be seen in the example/example-rest module. So you you launch the example REST API it will have the Job Tracker and Gaffer cache configured.
 
 #### Using Jobs
 OK, now for some examples of using Jobs.
@@ -702,8 +714,8 @@ final User user = new User("user01");
 
 ```java
 final Graph graph = new Graph.Builder()
-        .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema", true))
-        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties", true))
+        .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
+        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
 ```
 
@@ -732,11 +744,11 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5775bd18[jobId=b143afb2-2fd5-452d-97ac-a3cf12f6b15f,userId=user01,status=RUNNING,startTime=1493810277029,endTime=<null>,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@21c32bea[jobId=309d2830-5635-453b-b48b-b077d0012fd3,userId=user01,status=RUNNING,startTime=1493911270315,endTime=<null>,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
 
 ```
 
-As you can see this returns a JobDetail object containing your job id. The GetJobDetails operation allows you to check the status of you Job, e.g:
+As you can see this returns a JobDetail object containing your job id. The GetJobDetails operation allows you to check the status of your Job, e.g:
 
 
 ```java
@@ -750,18 +762,18 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4f0bdf87[jobId=b143afb2-2fd5-452d-97ac-a3cf12f6b15f,userId=user01,status=FINISHED,startTime=1493810277029,endTime=1493810277135,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@172fcd67[jobId=309d2830-5635-453b-b48b-b077d0012fd3,userId=user01,status=FINISHED,startTime=1493911270315,endTime=1493911270443,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
 
 ```
 
-You can actually get the job details of all running and completed jobs using the GetAllJobDetails operation:
+You can actually get the details of all running and completed jobs using the GetAllJobDetails operation:
 
 
 ```java
 final CloseableIterable<JobDetail> jobDetails = graph.execute(new GetAllJobDetails(), user);
 ```
 
-Then finally you can get the results of you job using the GetJobResults operation:
+Then finally you can get the results of your job using the GetJobResults operation:
 
 
 ```java

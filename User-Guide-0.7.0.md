@@ -30,6 +30,21 @@ _This page has been generated from code. To make any changes please update the w
 
 ## Introduction 
 
+Gaffer is built for very large graphs.
+
+It's designed to be as flexible, scalable and extensible as possible, allowing for rapid prototyping and transition to production systems.
+
+Gaffer does 
+
+ - rapid query across very large numbers of entities and relationships,
+ - versatile query-time summarisation, filtering and transformation of data,
+ - in-database aggregation of rich statistical properties describing entities and relationships,
+ - scalable ingest at very high data rates and volumes,
+ - automated, rule-based data purge,
+ - fine grained data access and query execution controls.
+
+Gaffer can be run on various databases, including Accumulo and HBase. It is also integrated with Spark for fast and flexible data analysis.
+
 Gaffer allows you to take data, convert it into a graph, store it in a database and then run queries and analytics on it.
 
 To do this you need to do a few things:
@@ -41,7 +56,7 @@ To do this you need to do a few things:
  - Write an [ElementGenerator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/generator/ElementGenerator.html) to convert your data into Gaffer Graph [Element](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/element/Element.html). We've provided some interfaces for you.
  - Write a Store Properties file. This contains information and settings about the specific instance of your store, for example hostnames, ports and so on.
 
-When you've done these things you can write java applications to load and query the data.
+When you've done these things you can write applications to load and query the data.
 
 Gaffer is hosted on [Maven Central](https://mvnrepository.com/search?q=uk.gov.gchq.gaffer) and can easily be incorporated into your own projects.
 
@@ -92,6 +107,7 @@ Alternatively you can compile the code yourself by running a "mvn clean install 
 # Replace <TheBasics> with your example name.
 java -cp doc-jar-with-dependencies.jar uk.gov.gchq.gaffer.doc.user.walkthrough.TheBasics
 ```
+## Walkthroughs
 ### The basics
 
 The code for this example is [TheBasics](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/TheBasics.java).
@@ -283,7 +299,7 @@ In a later dev.walkthrough you will see there is a quick way of adding data to G
 ```java
 final List<Element> elements = new ArrayList<>();
 final RoadUseElementGenerator dataGenerator = new RoadUseElementGenerator();
-for (final String line : IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadUse/data.txt", true))) {
+for (final String line : IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadUse/data.txt"))) {
     elements.add(dataGenerator._apply(line));
 }
 ```
@@ -308,8 +324,8 @@ The next thing we do is create an instance of a Gaffer [Graph](http://gchq.githu
 
 ```java
 final Graph graph = new Graph.Builder()
-        .addSchemas(StreamUtil.openStreams(getClass(), "RoadUse/schema", true))
-        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties", true))
+        .addSchemas(StreamUtil.openStreams(getClass(), "RoadUse/schema"))
+        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
 ```
 
@@ -537,7 +553,10 @@ We'll explore the [View](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/el
 
 The code for this example is [Filtering](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/Filtering.java).
 
-In this example we’ll query for some Edges and filter the results based on the aggregated value of a property. We will use the same schema and data as the previous example.
+Filtering in Gaffer is designed so it can be applied server side and distributed across a cluster for performance.
+
+In this example we’ll query for some Edges and filter the results based on the aggregated value of a property. 
+We will use the same schema and data as the previous example.
 
 If we query for the RoadUse Edges containing vertex `”10”` we get these Edges back with the counts aggregated:
 
@@ -583,12 +602,12 @@ Edge{source=10, destination=11, directed=true, group='RoadUse', properties={coun
 
 The code for this example is [Transforms](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/Transforms.java).
 
-In this example we’ll look at how to query for a some Edges and then add a new transient property to the Edges in the result set.
+In this example we’ll look at how to query for Edges and then add a new transient property to the Edges in the result set.
 Again, we will just use the same schema and data as in the previous walkthough. 
 
 A transient property is just a property that is not persisted, simply created at query time by a transform function. We’ll create a 'description' transient property that will summarise the contents of the aggregated Edges.
 
-To do this we need a [Function](https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html). Here is our [DescriptionTransform](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/transform/DescriptionTransform.java).
+To do this we need a [Function](https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html). Here is our [DescriptionTransform](https://github.com/gchq/Gaffer/blob/master/example/road-traffic-model/src/main/java/uk/gov/gchq/gaffer/traffic/transform/DescriptionTransform.java).
 
 This transform function takes 3 values, the `”SOURCE”` vertex, the `”DESTINATION”` vertex and `”count”` property and produces a description string.
 
@@ -638,7 +657,9 @@ As you can see we’ve now got a new `”description”` property on each Edge.
 
 The code for this example is [Aggregation](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/Aggregation.java).
 
-This example demonstrates the aggregation functionality in Gaffer. Aggregation is applied at ingest and query time.
+Aggregation is a key powerful feature in Gaffer and we will guide you through it in this walkthrough. 
+
+Aggregation is applied at ingest and query time.
 
 1. Ingest aggregation permanently aggregates similar elements together. Elements will be aggregated if:
     1. An entity has the same group, vertex, visibility and any specified groupBy property values are identical.
@@ -832,9 +853,9 @@ Edge{source=28, destination=27, directed=true, group='RoadUse', properties={endD
 
 ```
 
-Now you can see the edges from 10 to 11 are been aggregated together and their counts have been summed together.
+Now you can see the edges from 10 to 11 have been aggregated together and their counts have been summed together.
 
-If we apply some pre aggregation filtering, we can return a time window summary of the edges. The new operation looks like:
+If we apply some pre-aggregation filtering, we can return a time window summary of the edges. The new operation looks like:
 
 ```java
 final GetAllElements edgesSummarisedInTimeWindowOperation = new GetAllElements.Builder()
@@ -922,10 +943,8 @@ This is our new data schema. You can we we have added a Cardinality Entity. This
 ```
 
 
-The data schema now also has 2 different edges, a red edge and a blue edge. To allow users to differentiate between the cardinality of each edge we have added an edgeGroup property to the Cardinality Entity. This property is included in the groupBy so that it prevents Cardinalities for the different edge colours being merged together.
-
 ##### Data types
-We have added a new data type - hllp. This is a HyperLogLogPlus object.
+We have added a new data type - hllp. This is a HyperLogLogPlus object. The HyperLogLogPlus object will be used to estimate the cardinality of a vertex.
 
 ```json
 {
@@ -993,7 +1012,6 @@ We have added a new data type - hllp. This is a HyperLogLogPlus object.
 ```
 
 
-
 ##### Store types
 Here we have added in the serialiser and aggregator for the HyperLogLogPlus object. Gaffer will automatically aggregate the cardinalities, using the provided aggregator, so they will keep up to date as new elements are added to the graph.
 
@@ -1035,24 +1053,24 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
 Here are all the edges loaded into the graph (unfortunately the HyperLogLogPlus class we are using for the cardinaltity doesn't have a toString method, so just ignore that for now):
 
 ```
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@22bac7bc, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@63798ca7, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6179e425, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@35f26e72, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4612b856, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@22875539, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2d6764b2, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@67304a40, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=11, destination=10, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5674e1f2, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@79c7532f, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@49c6c24f, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6fe1b4fb, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=23, destination=24, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2a448449, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@32f232a5, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@43f82e78, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@e54303, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@e8df99a, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2dc995f4, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@79351f41, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1c32386d, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6399551e, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@13d73fa, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5023bb8b, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5d5f10b2, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=28, destination=27, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2f40e5db, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@74c79fa2, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=M5, destination=10, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=11, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=23, directed=true, group='RoadHasJunction', properties={}} 
@@ -1095,6 +1113,7 @@ Vertex M5 [RoadHasJunction]: 7
 
 You can see we get a cardinality value of one for each junction for RoadUse edges as each junction is only connected to 1 other junction. 
 The cardinality value for the M5 Road is 7 as there are 7 junctions on this road in our data set. 
+Remember that the HyperLogLogPlus cardinality value is just an estimate.  
 
 If we want to merge these cardinalities together we can add 'groupBy=[]' to the operation view to override the groupBy defined in the schema.
 
@@ -1164,7 +1183,7 @@ So adding elements from a CSV file can now be done as follows:
 final OperationChain<Void> addOpChain = new OperationChain.Builder()
         .first(new GenerateElements.Builder<String>()
                 .generator(new RoadAndRoadUseElementGenerator())
-                .input(IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadAndRoadUse/data.txt", true)))
+                .input(IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadAndRoadUse/data.txt")))
                 .build())
         .then(new AddElements())
         .build();
@@ -1553,10 +1572,24 @@ Here are the updated schema files:
 
 
 
-#### Example queries
-Now we have a the full schema we can load in our [Road Traffic Sample ](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/road-traffic-demo/src/main/java/resources/roadTrafficSampleData.csv) data and run more complex queries.
+#### Example complex query
+Now we have a the full schema we can load in our [Road Traffic Sample ](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/road-traffic-demo/src/main/java/resources/roadTrafficSampleData.csv) data and run a more complex query.
 
-##### Get the road use of M32 junction 1.
+For this example, the question we want to ask is: "In the year 2000, which junctions in the South West were heavily used by buses".
+
+There may be different and probably more efficient ways of doing this but we have tried to create an operation chain that demonstrates several features from the previous walkthroughs. 
+
+The query is form a follows:
+
+- We will start at the "South West" vertex, follow RegionContainsLocation edge, then LocationContainsRoad edge. 
+- We may get duplicates at this point so we will add all the road vertices to a Set using ToSet (this is not recommended for a large number of results).
+- Then we will continue on down RoadHasJunction edges.
+- At this point we now have all the Junctions in the South West.
+- We will then query for the JunctionUse entity to find out if the junction was heavily used by buses in the year 2000.
+- Finally, just to demonstrate another operation, we will convert the results into a simple CSV of junction and bus count.
+
+and here is the code:
+
 
 ```java
 final OperationChain<Iterable<? extends String>> opChain = new OperationChain.Builder()
@@ -1615,7 +1648,7 @@ final OperationChain<Iterable<? extends String>> opChain = new OperationChain.Bu
         .build();
 ```
 
-This can also be written in JSON for performing the query via the REST API.
+This can also be written in JSON for performing the query via the REST API:
 
 ```json
 {
@@ -1715,8 +1748,7 @@ This can also be written in JSON for performing the query via the REST API.
         "busCount" : "Bus Count"
       },
       "constants" : { },
-      "quoted" : false,
-      "header" : "Junction,Bus Count"
+      "quoted" : false
     },
     "includeHeader" : true
   } ]
@@ -1733,7 +1765,6 @@ M4:LA Boundary,1958
 M32:2,1411
 
 ```
-
 
 
 
