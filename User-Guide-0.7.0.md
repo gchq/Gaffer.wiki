@@ -21,9 +21,9 @@ _This page has been generated from code. To make any changes please update the w
    2. [Multiple Edges](#multiple-edges)
    3. [Filtering](#filtering)
    4. [Transforms](#transforms)
-   5. [Aggregation](#aggregation)
-   6. [Cardinalities](#cardinalities)
-   7. [Operation Chains](#operation-chains)
+   5. [Operation Chains](#operation-chains)
+   6. [Aggregation](#aggregation)
+   7. [Cardinalities](#cardinalities)
    8. [Subgraphs](#subgraphs)
    9. [Full Example](#full-example)
 
@@ -653,6 +653,94 @@ As you can see we’ve now got a new `”description”` property on each Edge.
 
 
 
+### Operation Chains
+
+The code for this example is [OperationChains](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/OperationChains.java).
+
+In the previous examples we have had several steps to get data into Gaffer. As promised, we can now simplify this and use an operation chain.
+
+We will show you a way of using an operation chain to both generate the elements from the data file and add them directly to the graph.
+Operation chains are simply a list of operations in which the operations are executed sequentially, the output of one operation is passed in as the input to the next operation.
+
+So adding elements from a CSV file can now be done as follows:
+
+
+```java
+final OperationChain<Void> addOpChain = new OperationChain.Builder()
+        .first(new GenerateElements.Builder<String>()
+                .generator(new RoadAndRoadUseElementGenerator())
+                .input(IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadAndRoadUse/data.txt")))
+                .build())
+        .then(new AddElements())
+        .build();
+
+graph.execute(addOpChain, user);
+```
+
+This chain consists of 2 operations.
+The first, GenerateElements, which takes the data and an element generator and generates the Gaffer Edges.
+The second, AddElements, simply takes the generated edges and adds them to the graph.
+This operation chain can then be executed on the graph as before.
+
+
+Another example of using an operation chain is when we are traversing the graph.
+
+
+```java
+final OperationChain<Iterable<? extends String>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAdjacentIds.Builder()
+                        .input(new EntitySeed("M5"))
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .build())
+                .then(new GetElements.Builder()
+                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
+                        .build())
+                .then(new GenerateObjects.Builder<String>()
+                        .generator(new RoadUseCsvGenerator())
+                        .build())
+                .build();
+
+final Iterable<? extends String> results = graph.execute(opChain, user);
+```
+
+This operation chain takes starts with a seed vertex traverses down all outgoing edges using the [GetAdjacentIds](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAdjacentIds.html) operation and then returns all the following connected edges using the [GetElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetElements.html) operation. 
+Before returning the results the edges are converted into a csv format (junctionA, junctionB, count) using the [GenerateObjects](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/generate/GenerateObjects.html) operation.
+In order to convert the edges back into the initial csv format we have implemented the [ObjectGenerator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/generator/ObjectGenerator.html). 
+
+
+```java
+public class RoadUseCsvGenerator implements OneToOneObjectGenerator<String> {
+    @Override
+    public String _apply(final Element element) {
+        if (!(element instanceof Edge && "RoadUse".equals(element.getGroup()))) {
+            throw new UnsupportedOperationException("Only RoadUse edges should be used");
+        }
+
+        final Edge edge = ((Edge) element);
+        return edge.getSource() + "," + edge.getDestination() + "," + edge.getProperty("count");
+    }
+}
+```
+
+When we execute this query we get:
+
+```csv
+10,11,3
+11,10,1
+23,24,2
+28,27,1
+
+```
+
+You can see the data has been converted back into csv.
+
+Operation chains work with any combination of operations where sequential operations have compatible output/input formats.
+
+For more examples of different types of operations see [Operation Examples](https://github.com/gchq/Gaffer/wiki/operation-examples).
+
+
+
 ### Aggregation
 
 The code for this example is [Aggregation](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/Aggregation.java).
@@ -1053,24 +1141,24 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
 Here are all the edges loaded into the graph (unfortunately the HyperLogLogPlus class we are using for the cardinaltity doesn't have a toString method, so just ignore that for now):
 
 ```
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1608bcbd, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5bf8fa12, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@225129c, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@20435c40, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@29ca3d04, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@b2c5e07, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@573906eb, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@479ceda0, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=11, destination=10, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5812f68b, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4426bff1, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6d07a63d, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@571c5681, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=23, destination=24, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3c7c886c, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@55493582, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1a20270e, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6b88ca8c, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@336f1079, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2f16c6b3, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@488d1cd7, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@68dc098b, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@38ba6ce3, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@d278d2b, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2d6c53fc, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@25f4878b, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=28, destination=27, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@34158c08, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4e423aa2, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=M5, destination=10, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=11, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=23, directed=true, group='RoadHasJunction', properties={}} 
@@ -1200,94 +1288,6 @@ final OperationChain<CloseableIterable<? extends Element>> twoHopsWithCardinalit
                 .build())
         .build();
 ```
-
-
-
-### Operation Chains
-
-The code for this example is [OperationChains](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/user/walkthrough/OperationChains.java).
-
-In the previous examples we have had several steps to get data into Gaffer. As promised, we can now simplify this and use an operation chain.
-
-We will show you a way of using an operation chain to both generate the elements from the data file and add them directly to the graph.
-Operation chains are simply a list of operations in which the operations are executed sequentially, the output of one operation is passed in as the input to the next operation.
-
-So adding elements from a CSV file can now be done as follows:
-
-
-```java
-final OperationChain<Void> addOpChain = new OperationChain.Builder()
-        .first(new GenerateElements.Builder<String>()
-                .generator(new RoadAndRoadUseElementGenerator())
-                .input(IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadAndRoadUse/data.txt")))
-                .build())
-        .then(new AddElements())
-        .build();
-
-graph.execute(addOpChain, user);
-```
-
-This chain consists of 2 operations.
-The first, GenerateElements, which takes the data and an element generator and generates the Gaffer Edges.
-The second, AddElements, simply takes the generated edges and adds them to the graph.
-This operation chain can then be executed on the graph as before.
-
-
-Another example of using an operation chain is when we are traversing the graph.
-
-
-```java
-final OperationChain<Iterable<? extends String>> opChain =
-        new OperationChain.Builder()
-                .first(new GetAdjacentIds.Builder()
-                        .input(new EntitySeed("M5"))
-                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                        .build())
-                .then(new GetElements.Builder()
-                        .inOutType(IncludeIncomingOutgoingType.OUTGOING)
-                        .build())
-                .then(new GenerateObjects.Builder<String>()
-                        .generator(new RoadUseCsvGenerator())
-                        .build())
-                .build();
-
-final Iterable<? extends String> results = graph.execute(opChain, user);
-```
-
-This operation chain takes starts with a seed vertex traverses down all outgoing edges using the [GetAdjacentIds](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetAdjacentIds.html) operation and then returns all the following connected edges using the [GetElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/get/GetElements.html) operation. 
-Before returning the results the edges are converted into a csv format (junctionA, junctionB, count) using the [GenerateObjects](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/generate/GenerateObjects.html) operation.
-In order to convert the edges back into the initial csv format we have implemented the [ObjectGenerator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/generator/ObjectGenerator.html). 
-
-
-```java
-public class RoadUseCsvGenerator implements OneToOneObjectGenerator<String> {
-    @Override
-    public String _apply(final Element element) {
-        if (!(element instanceof Edge && "RoadUse".equals(element.getGroup()))) {
-            throw new UnsupportedOperationException("Only RoadUse edges should be used");
-        }
-
-        final Edge edge = ((Edge) element);
-        return edge.getSource() + "," + edge.getDestination() + "," + edge.getProperty("count");
-    }
-}
-```
-
-When we execute this query we get:
-
-```csv
-10,11,3
-11,10,1
-23,24,2
-28,27,1
-
-```
-
-You can see the data has been converted back into csv.
-
-Operation chains work with any combination of operations where sequential operations have compatible output/input formats.
-
-For more examples of different types of operations see [Operation Examples](https://github.com/gchq/Gaffer/wiki/operation-examples).
 
 
 
@@ -1765,8 +1765,8 @@ This can also be written in JSON for performing the query via the REST API:
               "class" : "uk.gov.gchq.gaffer.function.FreqMapExtractor",
               "key" : "BUS"
             },
-            "selection" : [ "countByVehicleType" ],
-            "projection" : [ "busCount" ]
+            "projection" : [ "busCount" ],
+            "selection" : [ "countByVehicleType" ]
           } ]
         }
       },
@@ -1804,6 +1804,3 @@ M32:2,1411
 
 The full road traffic example project can be found in [Road Traffic Example](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/README.md). 
 At this point it might be a good idea to follow the documentation in that README to start up a Gaffer REST API and UI backed with the road traffic graph.
-
-
-
