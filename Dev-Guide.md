@@ -498,17 +498,17 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
-      "directed" : "true",
       "source" : "junction",
-      "destination" : "junction"
+      "destination" : "junction",
+      "directed" : "true"
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
-      "directed" : "true",
       "source" : "road",
-      "destination" : "junction"
+      "destination" : "junction",
+      "directed" : "true"
     }
   },
   "entities" : {
@@ -744,7 +744,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@12de6455[jobId=3283fc56-6a80-463f-a129-198cba8b095c,userId=user01,status=RUNNING,startTime=1493973891667,endTime=<null>,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1956487f[jobId=82482931-5454-4823-b63a-710bd23d3420,userId=user01,status=RUNNING,startTime=1493990840846,endTime=<null>,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
 
 ```
 
@@ -762,7 +762,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@308a0045[jobId=3283fc56-6a80-463f-a129-198cba8b095c,userId=user01,status=FINISHED,startTime=1493973891667,endTime=1493973891839,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@67772373[jobId=82482931-5454-4823-b63a-710bd23d3420,userId=user01,status=FINISHED,startTime=1493990840846,endTime=1493990840958,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
 
 ```
 

@@ -1,4 +1,4 @@
-Copyright 2016 Crown Copyright
+Copyright 2016-2017 Crown Copyright
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -11,6 +11,11 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+The master copy of this page is the README in the accumulo-store module.
+
+Accumulo Store
+===================
 
 1. [Introduction](#introduction)
 2. [Use cases](#use-cases)
@@ -25,8 +30,9 @@ limitations under the License.
 11. [Key packages](#key-packages)
 12. [Trouble shooting](#trouble-shooting)
 13. [Implementation details](#implementation-details)
+14. [Tests](#tests)
+15. [Accumulo 1.8.0 Support](#accumulo-1.8.0-support)
 
-THIS USER GUIDE IS CURRENTLY BEING UPDATED - PLEASE DO NOT MAKE ANY CHANGES
 
 Introduction
 -----------------------------------------------
@@ -496,3 +502,38 @@ This iterator filters out `Element`s that are not valid according to the `View`.
 **Locality groups**
 
 Accumulo's ability to have a large number of different column families allows Gaffer to store lots of different types of data in the same table. Specifying the locality groups means that when a query for a particular group is made, graph elements from other groups do not need to be read.
+
+## Tests
+
+### Running the integration tests
+
+Update the following store properties files to point to the location of the Accumulo store to test against:
+- [src/test/resources/store.properties](src/test/resources/store.properties)
+- [src/test/resources/accumuloStoreClassicKeys.properties](src/test/resources/accumuloStoreClassicKeys.properties)
+
+Ensure that one of the following classes is being used for the `gaffer.store.class` property:
+- uk.gov.gchq.gaffer.accumulostore.SingleUseMockAccumuloStore
+- uk.gov.gchq.gaffer.accumulostore.SingleUseAccumuloStore
+
+Ensure that the Accumulo user specified by the `accumulo.user` property has the `System.CREATE_TABLE` permission and the following scan authorisations:
+
+| Authorisation     | Required by |
+| ----------------- | ----------- |
+| vis1              | [VisibilityIT](../../integration-test/src/test/java/uk/gov/gchq/gaffer/integration/impl/VisibilityIT.java) |
+| vis2              | [VisibilityIT](../../integration-test/src/test/java/uk/gov/gchq/gaffer/integration/impl/VisibilityIT.java) |
+| publicVisibility  | [AccumuloAggregationIT](src/test/java/uk/gov/gchq/gaffer/accumulostore/integration/AccumuloAggregationIT.java) |
+| privateVisibility | [AccumuloAggregationIT](src/test/java/uk/gov/gchq/gaffer/accumulostore/integration/AccumuloAggregationIT.java) |
+
+Run the integration tests:
+
+```
+mvn verify
+```
+
+## Accumulo 1.8.0 Support
+
+Gaffer can be compiled with support for Accumulo 1.8.0. Clear your Maven repository of any Gaffer artefacts and compile Gaffer with the Accumulo-1.8 profile:
+
+```
+mvn clean install -Paccumulo-1.8
+```

@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-_This page has been generated from code. To make any changes please update the function examples in the [example](https://github.com/gchq/Gaffer/tree/master/example/example-graph/src/main/java/uk/gov/gchq/gaffer/example) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the example doc in the [doc](https://github.com/gchq/Gaffer/tree/master/doc/dev-doc/src/main/java/uk/gov/gchq/gaffer/doc) module, run it and replace the content of this page with the output._
 
 
 1. [AgeOff](#ageoff-example)
@@ -34,7 +34,7 @@ _This page has been generated from code. To make any changes please update the f
 16. [IsXLessThanY](#isxlessthany-example)
 17. [IsXMoreThanY](#isxmorethany-example)
 18. [MapContains](#mapcontains-example)
-19. [MapFilter](#mapfilter-example)
+19. [PredicateMap](#predicatemap-example)
 20. [MultiRegex](#multiregex-example)
 21. [Not](#not-example)
 22. [Or](#or-example)
@@ -43,9 +43,9 @@ _This page has been generated from code. To make any changes please update the f
 
 AgeOff example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.AgeOff](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AgeOff.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AgeOff](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AgeOff.html).
 
-#### Age off in milliseconds
+#### Run examples
 
 As Java:
 
@@ -59,7 +59,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.AgeOff",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.AgeOff",
   "ageOffTime" : 100000
 }
 ```
@@ -73,11 +73,11 @@ java.lang.Long
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.lang.String</td><td></td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>1491230080110</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1491229980110</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1491230180110</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1491230080110</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.String</td><td></td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
+<tr><td>java.lang.Long</td><td>1493990866214</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1493990766214</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1493990966214</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1493990866214</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
 </table>
 
 -----------------------------------------------
@@ -87,23 +87,18 @@ Example inputs:
 
 And example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.And](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/And.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/And.html).
 
-#### Is less than 3 and is more than 0
+#### Run examples
 
 As Java:
 
 
 ```java
-final And function = new And(Arrays.asList(
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsLessThan(3))
-                .build(),
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsMoreThan(0))
-                .build()));
+final And function = new And<>(Arrays.asList(
+        new IsLessThan(3),
+        new IsMoreThan(0)
+));
 ```
 
 As JSON:
@@ -111,21 +106,15 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.And",
-  "functions" : [ {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
-      "orEqualTo" : false,
-      "value" : 3
-    },
-    "selection" : [ 0 ]
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.And",
+  "predicates" : [ {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
+    "orEqualTo" : false,
+    "value" : 3
   }, {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
-      "orEqualTo" : false,
-      "value" : 0
-    },
-    "selection" : [ 0 ]
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+    "orEqualTo" : false,
+    "value" : 0
   } ]
 }
 ```
@@ -133,7 +122,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Comparable
+java.lang.Object
 ```
 
 Example inputs:
@@ -149,21 +138,16 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Property 1 is less than 2 and property 2 is more than 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final And function = new And(Arrays.asList(
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsLessThan(2))
-                .build(),
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(1) // select second property
-                .execute(new IsMoreThan(2))
-                .build()));
+final And function = new And<>(Arrays.asList(
+        new IsLessThan(3),
+        new IsMoreThan(0)
+));
 ```
 
 As JSON:
@@ -171,21 +155,23 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.And",
-  "functions" : [ {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.And",
+  "predicates" : [ {
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "predicate" : {
+      "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
       "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "predicate" : {
+      "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
       "orEqualTo" : false,
       "value" : 2
     },
-    "selection" : [ 1 ]
+    "selection" : [ 0 ]
   } ]
 }
 ```
@@ -193,18 +179,18 @@ As JSON:
 Input type:
 
 ```
-java.lang.Comparable, java.lang.Comparable
+java.lang.Object
 ```
 
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 3]</td><td>true</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 3]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 1]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 3]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 1]</td><td>false</td></tr>
 <tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 3]</td><td>false</td></tr>
-<tr><td>java.lang.Integer</td><td>1</td><td>java.lang.ArrayIndexOutOfBoundsException: 1</td></tr>
+<tr><td>[java.lang.Integer]</td><td>[1]</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -214,9 +200,9 @@ Example inputs:
 
 AreEqual example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.AreEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AreEqual.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AreEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AreEqual.html).
 
-#### Are equal
+#### Run examples
 
 As Java:
 
@@ -230,7 +216,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.AreEqual"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.AreEqual"
 }
 ```
 
@@ -256,9 +242,9 @@ Example inputs:
 
 AreIn example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.AreIn](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/AreIn.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AreIn](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AreIn.html).
 
-#### Are in set
+#### Run examples
 
 As Java:
 
@@ -272,7 +258,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.AreIn",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.AreIn",
   "values" : [ 1, 2, 3 ]
 }
 ```
@@ -300,9 +286,9 @@ Example inputs:
 
 CollectionContains example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.CollectionContains](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/CollectionContains.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.CollectionContains](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/CollectionContains.html).
 
-#### Collection contains
+#### Run examples
 
 As Java:
 
@@ -316,7 +302,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.CollectionContains",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.CollectionContains",
   "value" : 1
 }
 ```
@@ -343,9 +329,9 @@ Example inputs:
 
 Exists example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Exists.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Exists.html).
 
-#### Exists
+#### Run examples
 
 As Java:
 
@@ -359,7 +345,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
 }
 ```
 
@@ -385,9 +371,9 @@ Example inputs:
 
 HyperLogLogPlusIsLessThan example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/function/filter/HyperLogLogPlusIsLessThan.html).
+See javadoc - [uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/predicate/HyperLogLogPlusIsLessThan.html).
 
-#### Hyper log log plus is less than 2
+#### Run examples
 
 As Java:
 
@@ -401,7 +387,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan",
   "orEqualTo" : false,
   "value" : 2
 }
@@ -416,20 +402,20 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@40404e20</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@284c9eae</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3e767fa3</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@76129aeb</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6c344be8</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@75f03b5d</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
 
-#### Hyper log log plus is less than or equal to 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2, true);
+final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2);
 ```
 
 As JSON:
@@ -437,7 +423,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.sketches.function.filter.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan",
   "orEqualTo" : true,
   "value" : 2
 }
@@ -452,9 +438,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@40404e20</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@284c9eae</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3e767fa3</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@76129aeb</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6c344be8</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@75f03b5d</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -464,9 +450,9 @@ Example inputs:
 
 IsA example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.IsA](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/IsA.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsA.html).
 
-#### Is a string
+#### Run examples
 
 As Java:
 
@@ -480,7 +466,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.IsA",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsA",
   "type" : "java.lang.String"
 }
 ```
@@ -501,13 +487,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is a number
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsA function = new IsA(Number.class);
+final IsA function = new IsA(String.class);
 ```
 
 As JSON:
@@ -515,7 +501,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.IsA",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsA",
   "type" : "java.lang.Number"
 }
 ```
@@ -541,9 +527,9 @@ Example inputs:
 
 IsEqual example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsEqual.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html).
 
-#### Is equal to 5
+#### Run examples
 
 As Java:
 
@@ -557,7 +543,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsEqual",
   "value" : 5
 }
 ```
@@ -579,13 +565,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is equal to string 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsEqual function = new IsEqual("5");
+final IsEqual function = new IsEqual(5);
 ```
 
 As JSON:
@@ -593,7 +579,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsEqual",
   "value" : "5"
 }
 ```
@@ -615,13 +601,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is equal long 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsEqual function = new IsEqual(5L);
+final IsEqual function = new IsEqual(5);
 ```
 
 As JSON:
@@ -629,7 +615,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsEqual",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsEqual",
   "value" : {
     "java.lang.Long" : 5
   }
@@ -658,9 +644,9 @@ Example inputs:
 
 IsFalse example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsFalse](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsFalse.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsFalse](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsFalse.html).
 
-#### Is false
+#### Run examples
 
 As Java:
 
@@ -674,7 +660,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsFalse"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
 }
 ```
 
@@ -690,7 +676,7 @@ Example inputs:
 <tr><td>java.lang.Boolean</td><td>true</td><td>false</td></tr>
 <tr><td>java.lang.Boolean</td><td>false</td><td>true</td></tr>
 <tr><td></td><td>null</td><td>false</td></tr>
-<tr><td>java.lang.String</td><td>true</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.String</td><td>true</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Boolean</td></tr>
 </table>
 
 -----------------------------------------------
@@ -700,9 +686,9 @@ Example inputs:
 
 IsIn example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsIn](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsIn.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsIn.html).
 
-#### Is in set
+#### Run examples
 
 As Java:
 
@@ -716,7 +702,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsIn",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsIn",
   "values" : [ 5, {
     "java.lang.Long" : 5
   }, "5", {
@@ -751,9 +737,9 @@ Example inputs:
 
 IsLessThan example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsLessThan.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsLessThan.html).
 
-#### Is less than 5
+#### Run examples
 
 As Java:
 
@@ -767,7 +753,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
   "orEqualTo" : false,
   "value" : 5
 }
@@ -793,13 +779,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is less than or equal to 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan(5, true);
+final IsLessThan function = new IsLessThan(5);
 ```
 
 As JSON:
@@ -807,7 +793,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
   "orEqualTo" : true,
   "value" : 5
 }
@@ -833,13 +819,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is less than a long 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan(5L);
+final IsLessThan function = new IsLessThan(5);
 ```
 
 As JSON:
@@ -847,7 +833,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
   "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
@@ -875,13 +861,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is less than a string
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan("B");
+final IsLessThan function = new IsLessThan(5);
 ```
 
 As JSON:
@@ -889,7 +875,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
   "orEqualTo" : false,
   "value" : "B"
 }
@@ -917,9 +903,9 @@ Example inputs:
 
 IsMoreThan example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsMoreThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsMoreThan.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsMoreThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsMoreThan.html).
 
-#### Is more than 5
+#### Run examples
 
 As Java:
 
@@ -933,7 +919,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
   "orEqualTo" : false,
   "value" : 5
 }
@@ -955,13 +941,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is more than or equal to 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan(5, true);
+final IsMoreThan function = new IsMoreThan(5);
 ```
 
 As JSON:
@@ -969,7 +955,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
   "orEqualTo" : true,
   "value" : 5
 }
@@ -991,13 +977,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is more than a long 5
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan(5L);
+final IsMoreThan function = new IsMoreThan(5);
 ```
 
 As JSON:
@@ -1005,7 +991,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
   "orEqualTo" : false,
   "value" : {
     "java.lang.Long" : 5
@@ -1033,13 +1019,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Is more than a string
+#### Run examples
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan("B");
+final IsMoreThan function = new IsMoreThan(5);
 ```
 
 As JSON:
@@ -1047,7 +1033,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
   "orEqualTo" : false,
   "value" : "B"
 }
@@ -1075,9 +1061,9 @@ Example inputs:
 
 IsShorterThan example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsShorterThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsShorterThan.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html).
 
-#### Is shorter than 4
+#### Run examples
 
 As Java:
 
@@ -1091,7 +1077,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsShorterThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsShorterThan",
   "maxLength" : 4,
   "orEqualTo" : false
 }
@@ -1108,8 +1094,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@6d5017f9</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@29e086e3</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@47366f32</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@f4e5408</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1125,9 +1111,9 @@ Example inputs:
 
 IsTrue example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsTrue](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsTrue.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsTrue](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsTrue.html).
 
-#### Is true
+#### Run examples
 
 As Java:
 
@@ -1141,7 +1127,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsTrue"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
 }
 ```
 
@@ -1157,7 +1143,7 @@ Example inputs:
 <tr><td>java.lang.Boolean</td><td>true</td><td>true</td></tr>
 <tr><td>java.lang.Boolean</td><td>false</td><td>false</td></tr>
 <tr><td></td><td>null</td><td>false</td></tr>
-<tr><td>java.lang.String</td><td>true</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.String</td><td>true</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Boolean</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1167,9 +1153,9 @@ Example inputs:
 
 IsXLessThanY example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXLessThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsXLessThanY.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsXLessThanY.html).
 
-#### Is x less than y
+#### Run examples
 
 As Java:
 
@@ -1183,7 +1169,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsXLessThanY"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
 }
 ```
 
@@ -1216,9 +1202,9 @@ Example inputs:
 
 IsXMoreThanY example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.IsXMoreThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/IsXMoreThanY.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsXMoreThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsXMoreThanY.html).
 
-#### Is x more than y
+#### Run examples
 
 As Java:
 
@@ -1232,7 +1218,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.IsXMoreThanY"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXMoreThanY"
 }
 ```
 
@@ -1265,9 +1251,9 @@ Example inputs:
 
 MapContains example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.MapContains](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/MapContains.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.MapContains](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/MapContains.html).
 
-#### Map contains
+#### Run examples
 
 As Java:
 
@@ -1281,7 +1267,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.MapContains",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.MapContains",
   "key" : "a"
 }
 ```
@@ -1305,17 +1291,17 @@ Example inputs:
 
 
 
-MapFilter example
+PredicateMap example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.MapFilter](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/MapFilter.html).
+See javadoc - [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/predicate/PredicateMap.html).
 
-#### Freq map is more than 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final MapFilter function = new MapFilter("key1", new IsMoreThan(2L));
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
 ```
 
 As JSON:
@@ -1323,9 +1309,9 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
-  "function" : {
-    "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
     "orEqualTo" : false,
     "value" : {
       "java.lang.Long" : 2
@@ -1353,13 +1339,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Freq map is more than or equal to 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final MapFilter function = new MapFilter("key1", new IsMoreThan(2L, true));
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
 ```
 
 As JSON:
@@ -1367,9 +1353,9 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
-  "function" : {
-    "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
     "orEqualTo" : true,
     "value" : {
       "java.lang.Long" : 2
@@ -1397,13 +1383,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Map with date key has a value that exists
+#### Run examples
 
 As Java:
 
 
 ```java
-final MapFilter function = new MapFilter(new Date(0L), new Exists());
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
 ```
 
 As JSON:
@@ -1411,9 +1397,9 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.MapFilter",
-  "function" : {
-    "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
   },
   "key" : {
     "java.util.Date" : 0
@@ -1431,7 +1417,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Mon Apr 03 15:34:40 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Fri May 05 14:27:46 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1441,9 +1427,9 @@ Example inputs:
 
 MultiRegex example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.MultiRegex](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/MultiRegex.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.MultiRegex](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/MultiRegex.html).
 
-#### Multi regex with pattern
+#### Run examples
 
 As Java:
 
@@ -1457,7 +1443,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.MultiRegex",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.MultiRegex",
   "value" : [ {
     "java.util.regex.Pattern" : "[a-d]"
   }, {
@@ -1478,10 +1464,10 @@ Example inputs:
 <tr><td>java.lang.String</td><td>a</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>z</td><td>false</td></tr>
 <tr><td>java.lang.String</td><td>az</td><td>false</td></tr>
-<tr><td>java.lang.Character</td><td>a</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Character</td><td>a</td><td>java.lang.ClassCastException: java.lang.Character cannot be cast to java.lang.String</td></tr>
 <tr><td>java.lang.String</td><td>2</td><td>true</td></tr>
-<tr><td>java.lang.Integer</td><td>2</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>2</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Integer</td><td>2</td><td>java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String</td></tr>
+<tr><td>java.lang.Long</td><td>2</td><td>java.lang.ClassCastException: java.lang.Long cannot be cast to java.lang.String</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1491,15 +1477,15 @@ Example inputs:
 
 Not example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.Not](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Not.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Not.html).
 
-#### Does not exist
+#### Run examples
 
 As Java:
 
 
 ```java
-final Not function = new Not(new Exists());
+final Not function = new Not<>(new Exists());
 ```
 
 As JSON:
@@ -1507,9 +1493,9 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Not",
-  "function" : {
-    "class" : "uk.gov.gchq.gaffer.function.filter.Exists"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Not",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
   }
 }
 ```
@@ -1531,13 +1517,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Are not equal
+#### Run examples
 
 As Java:
 
 
 ```java
-final Not function = new Not(new AreEqual());
+final Not function = new Not<>(new Exists());
 ```
 
 As JSON:
@@ -1545,9 +1531,9 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Not",
-  "function" : {
-    "class" : "uk.gov.gchq.gaffer.function.filter.AreEqual"
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Not",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.AreEqual"
   }
 }
 ```
@@ -1555,7 +1541,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object, java.lang.Object
+java.lang.Object
 ```
 
 Example inputs:
@@ -1575,23 +1561,18 @@ Example inputs:
 
 Or example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.Or](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Or.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Or.html).
 
-#### Is less than 2 or is more than 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final Or function = new Or(Arrays.asList(
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsLessThan(2))
-                .build(),
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsMoreThan(2))
-                .build()));
+final Or function = new Or<>(Arrays.asList(
+        new IsLessThan(2),
+        new IsMoreThan(2)
+));
 ```
 
 As JSON:
@@ -1599,21 +1580,15 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Or",
-  "functions" : [ {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
-      "orEqualTo" : false,
-      "value" : 2
-    },
-    "selection" : [ 0 ]
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Or",
+  "predicates" : [ {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
+    "orEqualTo" : false,
+    "value" : 2
   }, {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
-      "orEqualTo" : false,
-      "value" : 2
-    },
-    "selection" : [ 0 ]
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+    "orEqualTo" : false,
+    "value" : 2
   } ]
 }
 ```
@@ -1621,7 +1596,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Comparable
+java.lang.Object
 ```
 
 Example inputs:
@@ -1636,21 +1611,16 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Property 1 is less than 2 or property 2 is more than 2
+#### Run examples
 
 As Java:
 
 
 ```java
-final Or function = new Or(Arrays.asList(
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(0) // select first property
-                .execute(new IsLessThan(2))
-                .build(),
-        new ConsumerFunctionContext.Builder<Integer, FilterFunction>()
-                .select(1) // select second property
-                .execute(new IsMoreThan(2))
-                .build()));
+final Or function = new Or<>(Arrays.asList(
+        new IsLessThan(2),
+        new IsMoreThan(2)
+));
 ```
 
 As JSON:
@@ -1658,17 +1628,19 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Or",
-  "functions" : [ {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsLessThan",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Or",
+  "predicates" : [ {
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "predicate" : {
+      "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
       "orEqualTo" : false,
       "value" : 2
     },
     "selection" : [ 0 ]
   }, {
-    "function" : {
-      "class" : "uk.gov.gchq.gaffer.function.filter.IsMoreThan",
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "predicate" : {
+      "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
       "orEqualTo" : false,
       "value" : 2
     },
@@ -1680,7 +1652,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Comparable, java.lang.Comparable
+java.lang.Object
 ```
 
 Example inputs:
@@ -1691,7 +1663,7 @@ Example inputs:
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 3]</td><td>true</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 1]</td><td>false</td></tr>
 <tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 3]</td><td>false</td></tr>
-<tr><td>java.lang.Integer</td><td>1</td><td>true</td></tr>
+<tr><td>[java.lang.Integer]</td><td>[1]</td><td>true</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1701,9 +1673,9 @@ Example inputs:
 
 Regex example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.function.filter.Regex](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/function/filter/Regex.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Regex](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Regex.html).
 
-#### Regex with pattern
+#### Run examples
 
 As Java:
 
@@ -1717,7 +1689,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.function.filter.Regex",
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Regex",
   "value" : {
     "java.util.regex.Pattern" : "[a-d0-4]"
   }
@@ -1736,10 +1708,10 @@ Example inputs:
 <tr><td>java.lang.String</td><td>a</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>z</td><td>false</td></tr>
 <tr><td>java.lang.String</td><td>az</td><td>false</td></tr>
-<tr><td>java.lang.Character</td><td>a</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Character</td><td>a</td><td>java.lang.ClassCastException: java.lang.Character cannot be cast to java.lang.String</td></tr>
 <tr><td>java.lang.String</td><td>2</td><td>true</td></tr>
-<tr><td>java.lang.Integer</td><td>2</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
-<tr><td>java.lang.Long</td><td>2</td><td>java.lang.IllegalArgumentException: Input does not match parametrised type</td></tr>
+<tr><td>java.lang.Integer</td><td>2</td><td>java.lang.ClassCastException: java.lang.Integer cannot be cast to java.lang.String</td></tr>
+<tr><td>java.lang.Long</td><td>2</td><td>java.lang.ClassCastException: java.lang.Long cannot be cast to java.lang.String</td></tr>
 </table>
 
 -----------------------------------------------

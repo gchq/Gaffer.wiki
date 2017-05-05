@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-_This page has been generated from code. To make any changes please update the Spark operation examples in the [spark-examples](https://github.com/gchq/Gaffer/tree/master/library/spark/spark-examples/src/main/java/uk/gov/gchq/gaffer/spark/examples) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the examples in the [spark-examples](https://github.com/gchq/Gaffer/tree/master/library/spark/spark-examples/src/main/java/uk/gov/gchq/gaffer/spark/examples) module, run it and replace the content of this page with the output._
 
 
 1. [GetDataFrameOfElements](#getdataframeofelements-example)
@@ -32,6 +32,7 @@ See javadoc - [uk.gov.gchq.gaffer.spark.operation.dataframe.GetDataFrameOfElemen
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -104,6 +105,7 @@ The results are:
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -197,6 +199,7 @@ See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfAllElement
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -209,7 +212,7 @@ As Java:
 
 
 ```java
-GetJavaRDDOfAllElements<ElementSeed> operation = new GetJavaRDDOfAllElements.Builder<>()
+GetJavaRDDOfAllElements<ElementId> operation = new GetJavaRDDOfAllElements.Builder<>()
                 .javaSparkContext(sc)
                 .build();
 JavaRDD<Element> rdd = graph.execute(operation, new User("user01"));
@@ -241,6 +244,7 @@ Edge{source=2, destination=5, directed=true, group='edge', properties={count=<ja
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -253,8 +257,10 @@ As Java:
 
 
 ```java
-GetJavaRDDOfAllElements<ElementSeed> operation = new GetJavaRDDOfAllElements.Builder<>()
-                .includeEntities(false)
+GetJavaRDDOfAllElements<ElementId> operation = new GetJavaRDDOfAllElements.Builder<>()
+                .view(new View.Builder()
+                        .edge("edge")
+                        .build())
                 .javaSparkContext(sc)
                 .build();
 JavaRDD<Element> rdd = graph.execute(operation, new User("user01"));
@@ -263,22 +269,17 @@ List<Element> elements = rdd.collect();
 
 The results are:
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
 Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
 Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
 Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
 Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
 Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
 ```
 
@@ -293,6 +294,7 @@ See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfElements](
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -305,9 +307,8 @@ As Java:
 
 
 ```java
-GetJavaRDDOfElements<ElementSeed> operation = new GetJavaRDDOfElements.Builder<>()
-                .addSeed(new EdgeSeed(1, 2, true))
-                .addSeed(new EdgeSeed(2, 3, true))
+GetJavaRDDOfElements operation = new GetJavaRDDOfElements.Builder()
+                .input(new EdgeSeed(1, 2, true), new EdgeSeed(2, 3, true))
                 .javaSparkContext(sc)
                 .build();
 JavaRDD<Element> rdd = graph.execute(operation, new User("user01"));
@@ -327,6 +328,7 @@ Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}}
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -339,10 +341,11 @@ As Java:
 
 
 ```java
-GetJavaRDDOfElements<ElementSeed> operation = new GetJavaRDDOfElements.Builder<>()
-                .addSeed(new EdgeSeed(1, 2, true))
-                .addSeed(new EdgeSeed(2, 3, true))
-                .includeEntities(false)
+GetJavaRDDOfElements operation = new GetJavaRDDOfElements.Builder()
+                .input(new EdgeSeed(1, 2, true), new EdgeSeed(2, 3, true))
+                .view(new View.Builder()
+                        .edge("edge")
+                        .build())
                 .javaSparkContext(sc)
                 .build();
 JavaRDD<Element> rdd = graph.execute(operation, new User("user01"));
@@ -366,6 +369,7 @@ See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfAllElements](
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -417,6 +421,7 @@ See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfElements](htt
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -429,9 +434,8 @@ As Scala:
 
 
 ```scala
-val operation = new GetRDDOfElements.Builder[EdgeSeed]()
-    .addSeed(new EdgeSeed(1, 2, true))
-    .addSeed(new EdgeSeed(2, 3, true))
+val operation = new GetRDDOfElements.Builder()
+    .input(new EdgeSeed(1, 2, true), new EdgeSeed(2, 3, true))
     .sparkContext(sc)
     .build()
 val rdd = graph.execute(operation, new User(\"user01\"))
@@ -463,6 +467,7 @@ The result is:
 Using this simple directed graph:
 
 ```
+
     --> 4 <--
   /     ^     \
  /      |      \
@@ -475,10 +480,11 @@ As Scala:
 
 
 ```scala
-val operation = new GetRDDOfElements.Builder[EdgeSeed]()
-    .addSeed(new EdgeSeed(1, 2, true))
-    .addSeed(new EdgeSeed(2, 3, true))
-    .includeEntities(false)
+val operation = new GetRDDOfElements.Builder()
+    .input(new EdgeSeed(1, 2, true), new EdgeSeed(2, 3, true))
+    .view(new View.Builder()
+                .edge("edge")
+                .build())
     .sparkContext(sc)
     .build()
 val rdd = graph.execute(operation, new User(\"user01\"))
