@@ -1053,24 +1053,24 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
 Here are all the edges loaded into the graph (unfortunately the HyperLogLogPlus class we are using for the cardinaltity doesn't have a toString method, so just ignore that for now):
 
 ```
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5fe1ce85, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@604c5de8, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1608bcbd, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=10, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5bf8fa12, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000}} 
 Edge{source=10, destination=11, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@37091312, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@66fdec9, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@29ca3d04, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=11, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@b2c5e07, count=<java.lang.Long>4, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=11, destination=10, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@57abad67, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@550a1967, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5812f68b, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=23, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4426bff1, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=23, destination=24, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>2, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2a640157, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@52851b44, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@584f54e6, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5d8bafa9, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@576f63f6, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
-Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2dca0d64, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3c7c886c, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=24, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@55493582, count=<java.lang.Long>2, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1a20270e, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=27, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6b88ca8c, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@336f1079, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadUse]}} 
+Entity{vertex=28, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2f16c6b3, count=<java.lang.Long>1, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=28, destination=27, directed=true, group='RoadUse', properties={endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000, count=<java.lang.Long>1, startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000}} 
-Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@f80945f, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
+Entity{vertex=M5, group='Cardinality', properties={hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@34158c08, count=<java.lang.Long>14, edgeGroup=<java.util.TreeSet>[RoadHasJunction]}} 
 Edge{source=M5, destination=10, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=11, directed=true, group='RoadHasJunction', properties={}} 
 Edge{source=M5, destination=23, directed=true, group='RoadHasJunction', properties={}} 
@@ -1163,6 +1163,42 @@ The result is:
 ```
 Vertex 10 [RoadUse]: 1
 
+```
+
+One of the main uses of Cardinalities is to avoid busy vertices whilst traversing the graph. 
+For example if you want to do a 2 hop query (traverse along an edge then another edge) you may want to only go down edges where the source vertex has a low cardinality to avoid returning too many edges.
+Here is the java code:
+
+
+```java
+final OperationChain<CloseableIterable<? extends Element>> twoHopsWithCardinalityFilter = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed("M5"))
+                .view(new View.Builder()
+                        .edge("RoadHasJunction")
+                        .build())
+                .build())
+        .then(new GetElements.Builder()
+                .view(new View.Builder()
+                        .entity("Cardinality", new ViewElementDefinition.Builder()
+                                .preAggregationFilter(new ElementFilter.Builder()
+                                        .select("edgeGroup")
+                                        .execute(new IsEqual(CollectionUtil.treeSet("RoadUse")))
+                                        .build())
+                                .groupBy()
+                                .postAggregationFilter(new ElementFilter.Builder()
+                                        .select("hllp")
+                                        .execute(new HyperLogLogPlusIsLessThan(5))
+                                        .build())
+                                .build())
+                        .build())
+                .build())
+        .then(new GetElements.Builder()
+                .view(new View.Builder()
+                        .edge("RoadUse")
+                        .build())
+                .build())
+        .build();
 ```
 
 
@@ -1765,6 +1801,9 @@ M4:LA Boundary,1958
 M32:2,1411
 
 ```
+
+The full road traffic example project can be found in [Road Traffic Example](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/README.md). 
+At this point it might be a good idea to follow the documentation in that README to start up a Gaffer REST API and UI backed with the road traffic graph.
 
 
 
