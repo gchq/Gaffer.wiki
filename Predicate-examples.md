@@ -45,7 +45,7 @@ AgeOff example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AgeOff](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AgeOff.html).
 
-#### Run examples
+#### Age off in milliseconds
 
 As Java:
 
@@ -74,10 +74,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
-<tr><td>java.lang.Long</td><td>1493990866214</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1493990766214</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1493990966214</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1493990866214</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
+<tr><td>java.lang.Long</td><td>1494405909187</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1494405809187</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1494406009187</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1494405909187</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
 </table>
 
 -----------------------------------------------
@@ -89,7 +89,7 @@ And example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/And.html).
 
-#### Run examples
+#### Is less than 3 and is more than 0
 
 As Java:
 
@@ -138,15 +138,15 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Property 1 is less than 2 and property 2 is more than 2
 
 As Java:
 
 
 ```java
 final And function = new And<>(Arrays.asList(
-        new IsLessThan(3),
-        new IsMoreThan(0)
+        new TupleAdaptedPredicate<>(new IsLessThan(2), 0),
+        new TupleAdaptedPredicate<>(new IsMoreThan(2), 0)
 ));
 ```
 
@@ -202,7 +202,7 @@ AreEqual example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AreEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AreEqual.html).
 
-#### Run examples
+#### Are equal
 
 As Java:
 
@@ -244,7 +244,7 @@ AreIn example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.AreIn](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/AreIn.html).
 
-#### Run examples
+#### Are in set
 
 As Java:
 
@@ -288,7 +288,7 @@ CollectionContains example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.CollectionContains](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/CollectionContains.html).
 
-#### Run examples
+#### Collection contains
 
 As Java:
 
@@ -331,7 +331,7 @@ Exists example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Exists.html).
 
-#### Run examples
+#### Exists
 
 As Java:
 
@@ -373,7 +373,7 @@ HyperLogLogPlusIsLessThan example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/predicate/HyperLogLogPlusIsLessThan.html).
 
-#### Run examples
+#### Hyper log log plus is less than 2
 
 As Java:
 
@@ -402,20 +402,20 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@76129aeb</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6c344be8</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@75f03b5d</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1da58e77</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@26bb47b8</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65d4df13</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
 
-#### Run examples
+#### Hyper log log plus is less than or equal to 2
 
 As Java:
 
 
 ```java
-final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2);
+final HyperLogLogPlusIsLessThan function = new HyperLogLogPlusIsLessThan(2, true);
 ```
 
 As JSON:
@@ -438,9 +438,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@76129aeb</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6c344be8</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@75f03b5d</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1da58e77</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@26bb47b8</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65d4df13</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -452,7 +452,7 @@ IsA example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsA.html).
 
-#### Run examples
+#### Is a string
 
 As Java:
 
@@ -487,13 +487,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is a number
 
 As Java:
 
 
 ```java
-final IsA function = new IsA(String.class);
+final IsA function = new IsA(Number.class);
 ```
 
 As JSON:
@@ -529,7 +529,7 @@ IsEqual example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html).
 
-#### Run examples
+#### Is equal to 5
 
 As Java:
 
@@ -565,13 +565,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is equal to string 5
 
 As Java:
 
 
 ```java
-final IsEqual function = new IsEqual(5);
+final IsEqual function = new IsEqual("5");
 ```
 
 As JSON:
@@ -601,13 +601,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is equal long 5
 
 As Java:
 
 
 ```java
-final IsEqual function = new IsEqual(5);
+final IsEqual function = new IsEqual(5L);
 ```
 
 As JSON:
@@ -646,7 +646,7 @@ IsFalse example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsFalse](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsFalse.html).
 
-#### Run examples
+#### Is false
 
 As Java:
 
@@ -688,7 +688,7 @@ IsIn example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsIn.html).
 
-#### Run examples
+#### Is in set
 
 As Java:
 
@@ -739,7 +739,7 @@ IsLessThan example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsLessThan.html).
 
-#### Run examples
+#### Is less than 5
 
 As Java:
 
@@ -779,13 +779,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is less than or equal to 5
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan(5);
+final IsLessThan function = new IsLessThan(5, true);
 ```
 
 As JSON:
@@ -819,13 +819,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is less than a long 5
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan(5);
+final IsLessThan function = new IsLessThan(5L);
 ```
 
 As JSON:
@@ -861,13 +861,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is less than a string
 
 As Java:
 
 
 ```java
-final IsLessThan function = new IsLessThan(5);
+final IsLessThan function = new IsLessThan("B");
 ```
 
 As JSON:
@@ -905,7 +905,7 @@ IsMoreThan example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsMoreThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsMoreThan.html).
 
-#### Run examples
+#### Is more than 5
 
 As Java:
 
@@ -941,13 +941,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is more than or equal to 5
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan(5);
+final IsMoreThan function = new IsMoreThan(5, true);
 ```
 
 As JSON:
@@ -977,13 +977,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is more than a long 5
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan(5);
+final IsMoreThan function = new IsMoreThan(5L);
 ```
 
 As JSON:
@@ -1019,13 +1019,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Is more than a string
 
 As Java:
 
 
 ```java
-final IsMoreThan function = new IsMoreThan(5);
+final IsMoreThan function = new IsMoreThan("B");
 ```
 
 As JSON:
@@ -1063,7 +1063,7 @@ IsShorterThan example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html).
 
-#### Run examples
+#### Is shorter than 4
 
 As Java:
 
@@ -1094,8 +1094,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@47366f32</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@f4e5408</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@6122a553</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@f74ccb6</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1113,7 +1113,7 @@ IsTrue example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsTrue](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsTrue.html).
 
-#### Run examples
+#### Is true
 
 As Java:
 
@@ -1155,7 +1155,7 @@ IsXLessThanY example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsXLessThanY.html).
 
-#### Run examples
+#### Is x less than y
 
 As Java:
 
@@ -1204,7 +1204,7 @@ IsXMoreThanY example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.IsXMoreThanY](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/IsXMoreThanY.html).
 
-#### Run examples
+#### Is x more than y
 
 As Java:
 
@@ -1253,7 +1253,7 @@ MapContains example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.MapContains](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/MapContains.html).
 
-#### Run examples
+#### Map contains
 
 As Java:
 
@@ -1295,7 +1295,7 @@ PredicateMap example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/predicate/PredicateMap.html).
 
-#### Run examples
+#### Freq map is more than 2
 
 As Java:
 
@@ -1339,13 +1339,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Freq map is more than or equal to 2
 
 As Java:
 
 
 ```java
-final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L, true));
 ```
 
 As JSON:
@@ -1383,13 +1383,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Map with date key has a value that exists
 
 As Java:
 
 
 ```java
-final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
+final PredicateMap function = new PredicateMap(new Date(0L), new Exists());
 ```
 
 As JSON:
@@ -1417,7 +1417,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Fri May 05 14:27:46 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed May 10 09:45:09 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1429,7 +1429,7 @@ MultiRegex example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.MultiRegex](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/MultiRegex.html).
 
-#### Run examples
+#### Multi regex with pattern
 
 As Java:
 
@@ -1479,7 +1479,7 @@ Not example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Not.html).
 
-#### Run examples
+#### Does not exist
 
 As Java:
 
@@ -1517,13 +1517,13 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Are not equal
 
 As Java:
 
 
 ```java
-final Not function = new Not<>(new Exists());
+final Not function = new Not<>(new AreEqual());
 ```
 
 As JSON:
@@ -1563,7 +1563,7 @@ Or example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Or.html).
 
-#### Run examples
+#### Is less than 2 or is more than 2
 
 As Java:
 
@@ -1611,15 +1611,15 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Run examples
+#### Property 1 is less than 2 or property 2 is more than 2
 
 As Java:
 
 
 ```java
 final Or function = new Or<>(Arrays.asList(
-        new IsLessThan(2),
-        new IsMoreThan(2)
+        new TupleAdaptedPredicate<>(new IsLessThan(2), 0),
+        new TupleAdaptedPredicate<>(new IsMoreThan(2), 1)
 ));
 ```
 
@@ -1675,7 +1675,7 @@ Regex example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Regex](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Regex.html).
 
-#### Run examples
+#### Regex with pattern
 
 As Java:
 
@@ -1715,7 +1715,4 @@ Example inputs:
 </table>
 
 -----------------------------------------------
-
-
-
 
