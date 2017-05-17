@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-_This page has been generated from code. To make any changes please update the example doc in the [doc](https://github.com/gchq/Gaffer/tree/master/doc/dev-doc/src/main/java/uk/gov/gchq/gaffer/doc) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the example doc in the [doc](https://github.com/gchq/Gaffer/tree/master/doc/src/main/java/uk/gov/gchq/gaffer/doc) module, run it and replace the content of this page with the output._
 
 
 1. [AddElements](#addelements-example)
@@ -31,15 +31,18 @@ _This page has been generated from code. To make any changes please update the e
 13. [GetJobResults](#getjobresults-example)
 14. [GetSetExport](#getsetexport-example)
 15. [Limit](#limit-example)
-16. [NamedOperation](#namedoperation-example)
-17. [ToArray](#toarray-example)
-18. [ToMap](#tomap-example)
-19. [ToEntitySeeds](#toentityseeds-example)
-20. [ToList](#tolist-example)
+16. [Max](#max-example)
+17. [Min](#min-example)
+18. [NamedOperation](#namedoperation-example)
+19. [Sort](#sort-example)
+20. [ToArray](#toarray-example)
 21. [ToMap](#tomap-example)
-22. [ToSet](#toset-example)
-23. [ToStream](#tostream-example)
-24. [ToVertices](#tovertices-example)
+22. [ToEntitySeeds](#toentityseeds-example)
+23. [ToList](#tolist-example)
+24. [ToMap](#tomap-example)
+25. [ToSet](#toset-example)
+26. [ToStream](#tostream-example)
+27. [ToVertices](#tovertices-example)
 
 
 In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/gchq/Gaffer/wiki/Accumulo-specific-operation-examples).
@@ -165,7 +168,7 @@ As JSON:
 Result:
 
 ```
-GroupCounts{entityGroups={entity=5}, edgeGroups={edge=6}, limitHit=false}
+uk.gov.gchq.gaffer.data.GroupCounts@698019ce[entityGroups={entity=5},edgeGroups={edge=6},limitHit=false]
 ```
 -----------------------------------------------
 
@@ -210,7 +213,7 @@ As JSON:
 Result:
 
 ```
-GroupCounts{entityGroups={entity=2}, edgeGroups={edge=3}, limitHit=true}
+uk.gov.gchq.gaffer.data.GroupCounts@6ea9e1f9[entityGroups={entity=2},edgeGroups={edge=3},limitHit=true]
 ```
 -----------------------------------------------
 
@@ -268,17 +271,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@39536af3[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@63a442a2[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@56721988[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2aa7e213[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@3fd7629a[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3f119bc0[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@79e97bf3[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6c4bb9a7[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@680cc506[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5b708c5c[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@69745222[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@58c3582a[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@566982c1[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@9a4e63c[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@428a4068[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@ca521b[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@1a2fb749[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@34942736[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@248da8cc[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@76056ccc[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@11f708ba[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4cf3025[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -328,7 +331,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2f9403ae[jobId=5dfc144d-5efc-4044-ac65-b5e276c97fbe,userId=user01,status=RUNNING,startTime=1493990854904,endTime=<null>,opChain=OperationChain[GetAllElements->ExportToGafferResultCache->DiscardOutput->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6b3279e6[jobId=5d8dff8f-3b91-4a8b-b54d-8dbfed85ef48,userId=user01,status=RUNNING,startTime=1495049145751,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@39e82dbd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@445b6cbd, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@60af576d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6af8cbf4, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@128596d3]],description=<null>]
 ```
 -----------------------------------------------
 
@@ -364,7 +367,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "5dfc144d-5efc-4044-ac65-b5e276c97fbe",
+    "jobId" : "5d8dff8f-3b91-4a8b-b54d-8dbfed85ef48",
     "key" : "ALL"
   } ]
 }
@@ -373,17 +376,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@5413f7f[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@24b60351[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@2b8b7cde[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3d6f3595[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@31594f80[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@25e17e71[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@55fc8b9f[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@117bcf28[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@3a451672[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7d197d05[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@737e9dbb[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@42ec0595[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@50087d3c[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@66cfd36d[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@61db094a[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@43397849[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@50cb1c8f[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4887e940[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@712f3843[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@79dced1f[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@717bb9cf[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6419349[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -463,29 +466,29 @@ Result:
 
 ```
 uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport: edges:
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@41bb0a0[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1777036d[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@34f708d9[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@b5db81b[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@529a8760[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7d599a35[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@71e4e487[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@171f17c0[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@11b833c4[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@20818bf4[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@761783bf[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@19592baa[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@4ebd01f3[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@44674989[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Entity@75f3e52[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@37113ea6[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@1105032e[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6fd02b86[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@11833580[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2f59dd18[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@167cb7ae[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@789e22fc[count=<java.lang.Integer>3]]
 uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport: entities:
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@fffa36e[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@319200ec[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@44fe0a9[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5f88bb58[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@2d1e8714[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@c2a773b[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@771b84bf[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6d53b37f[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@34acafe6[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6be095e7[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@40f5ca58[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@304d5172[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@61cf0b02[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@e6ff571[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Entity@60a659ee[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3aba5249[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@23b4c907[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5201747d[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@3a3efa[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@687a0cae[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@6d030c57[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@34f82f16[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -543,17 +546,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@4887af38[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2397324[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@31dd9238[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6483c565[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@110858a2[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@58e1a9f4[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@570bc82[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7fa2e9a4[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@2c3c73ba[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@79c7c1c0[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@7953e6d6[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1154df91[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@5ebadfa2[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@19b4dc74[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@7fb7fcc2[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@48a81cf2[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@40679d8a[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7f0fae8e[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@3f1e0c41[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3759d8dc[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@4b2e8870[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@49d72445[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -608,8 +611,8 @@ As JSON:
 Result:
 
 ```
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Edge@23162b2b[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5664ff62[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@18c41638[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1068af6f[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -691,29 +694,29 @@ Result:
 
 ```
 uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport: edges:
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@45297f28[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@35dbd342[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@b69fdd2[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7a8990e3[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@745770a5[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1f7dfcae[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@5bbe15fe[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6d8698e2[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@229b1faf[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@52f31fde[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@7949e19b[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@205137d8[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@5a4d221a[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@108adb62[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@2679a5d1[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@fbfa931[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@3c51172e[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7a468a0d[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@117affb9[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@63fe2a86[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@57a2a9b0[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@19fa47ab[count=<java.lang.Integer>3]]
 uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport: entities:
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@5fbbe41a[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4d835f71[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@fae8058[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@44225919[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@4439feb3[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@13964992[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@6841a7f8[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3efdd178[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@353a7c72[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1441799e[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@715a7289[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@21fc0bcb[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@47c33a6a[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@58d12685[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@7a3dd92c[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3b5e27f3[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@65904a98[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@34a4ada1[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@20c4f6a0[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6aef2cf4[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@dcc6fbb[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1c941206[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -764,8 +767,8 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Entity@7f9fc46a[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@fa62225[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6066628f[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6d241f1b[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -819,8 +822,8 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Entity@4017394b[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@51fd5ee4[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@b7f2c13[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2a89c4dd[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -966,8 +969,8 @@ As JSON:
 Result:
 
 ```
-DomainObject1{a=6, c=1}
-DomainObject2{a=5, b=6, c=1}
+uk.gov.gchq.gaffer.doc.operation.GenerateObjectsExample$DomainObject1@51a0d5e9[a=6,c=1]
+uk.gov.gchq.gaffer.doc.operation.GenerateObjectsExample$DomainObject2@7c05e04c[a=5,b=6,c=1]
 ```
 -----------------------------------------------
 
@@ -1017,10 +1020,10 @@ As JSON:
 Result:
 
 ```
-EntityId{vertex=3}
-EntityId{vertex=4}
-EntityId{vertex=5}
-EntityId{vertex=1}
+uk.gov.gchq.gaffer.operation.data.EntitySeed@348cf011[vertex3]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@7b9fbe0d[vertex4]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@234b38bc[vertex5]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@77498abb[vertex1]
 ```
 -----------------------------------------------
 
@@ -1065,9 +1068,9 @@ As JSON:
 Result:
 
 ```
-EntityId{vertex=3}
-EntityId{vertex=4}
-EntityId{vertex=5}
+uk.gov.gchq.gaffer.operation.data.EntitySeed@28643e7d[vertex3]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@28958def[vertex4]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@29edb39e[vertex5]
 ```
 -----------------------------------------------
 
@@ -1141,7 +1144,7 @@ As JSON:
 Result:
 
 ```
-EntityId{vertex=3}
+uk.gov.gchq.gaffer.operation.data.EntitySeed@281fce82[vertex3]
 ```
 -----------------------------------------------
 
@@ -1185,17 +1188,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@521caaac[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4fbbc684[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@6214b8eb[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5f0c6e35[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@68f2e6b2[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@796c92ce[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@3e78bee8[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@23902d4[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@7d81b357[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@60e6a4cb[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@1b92c9c1[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@517747c5[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@211c4db7[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@740965a3[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@79587622[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@127a4fa3[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@5148d9ae[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6e539a59[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@548008d7[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@14c742b3[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@3d57c2c[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7126af5d[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -1273,10 +1276,10 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@221ff448[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6e5243f1[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@b18d302[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3a835c86[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@67e3422a[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1b52c8ec[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@561f9847[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@76d8996e[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -1320,113 +1323,115 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@75def162[jobId=a4d9e863-61a2-4b2d-8c8e-92fc9e66fbad,userId=user01,status=FINISHED,startTime=1493990855350,endTime=1493990855352,opChain=OperationChain[GetAllElements->ExportToSet->DiscardOutput->GetSetExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@39a5f69c[jobId=f2b24da3-6f11-4bea-b2fb-a98775211683,userId=user01,status=RUNNING,startTime=1493990855897,endTime=<null>,opChain=OperationChain[GetAllJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4b2e8870[jobId=82482931-5454-4823-b63a-710bd23d3420,userId=user01,status=FINISHED,startTime=1493990840846,endTime=1493990840958,opChain=OperationChain[GetElements->ExportToGafferResultCache],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@49d72445[jobId=b6f67ec0-33ef-41ee-9e81-fd32f1070699,userId=user01,status=FINISHED,startTime=1493990832810,endTime=1493990832811,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@695a1550[jobId=8c8e63f6-1f04-4024-b423-29fe017d64ad,userId=UNKNOWN,status=FINISHED,startTime=1493990855542,endTime=1493990855543,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6e4453a[jobId=84b0deb4-ddef-48d3-a591-17d7a534eeba,userId=user01,status=FINISHED,startTime=1493990833424,endTime=1493990833424,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@134f1a2c[jobId=03a6202d-32e9-4ef6-816f-f10103a01632,userId=UNKNOWN,status=FINISHED,startTime=1493990850054,endTime=1493990850055,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4b4d9083[jobId=6180ed45-ef6c-48ea-b8b9-8dc795f43609,userId=UNKNOWN,status=FINISHED,startTime=1493990854457,endTime=1493990854458,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@464c219e[jobId=e47d5d5a-df2e-475f-8aaf-fbd238de83c7,userId=user01,status=FINISHED,startTime=1493990855798,endTime=1493990855798,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7233fb84[jobId=8ed317c2-efdd-4913-a489-8381bd8e9f54,userId=UNKNOWN,status=FINISHED,startTime=1493990854727,endTime=1493990854728,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7f02f202[jobId=70e04fcd-b6d5-4aba-81c5-2f444b661366,userId=user01,status=FINISHED,startTime=1493990832481,endTime=1493990832490,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4050889a[jobId=9c2e0e9f-57a8-4baf-b785-f556634b90c1,userId=user01,status=FINISHED,startTime=1493990832465,endTime=1493990832479,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@65a08bba[jobId=9bd5e8b3-c4bb-41ea-9d9a-fec06514e05f,userId=UNKNOWN,status=FINISHED,startTime=1493990849261,endTime=1493990849261,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7c8d75cf[jobId=f32840ee-c58b-44ae-baaa-2fabea90d747,userId=UNKNOWN,status=FINISHED,startTime=1493990848589,endTime=1493990848590,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@761baf95[jobId=17e4e770-7465-436d-9f9c-86afb8d0b11f,userId=user01,status=FINISHED,startTime=1493990855546,endTime=1493990855546,opChain=OperationChain[GenerateObjects],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@30d569d9[jobId=d279438a-32fb-4e65-bbda-21b8dea2b4b1,userId=user01,status=FINISHED,startTime=1493990833045,endTime=1493990833046,opChain=OperationChain[GetAdjacentIds->GetElements->GenerateObjects],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@14bc276c[jobId=132a17f0-4024-4498-be04-058b1e8638b9,userId=user01,status=FINISHED,startTime=1493990840831,endTime=1493990840846,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@59db8afd[jobId=ca7240b1-08ea-41d8-a292-d8f34d243ca8,userId=user01,status=FINISHED,startTime=1493990855548,endTime=1493990855548,opChain=OperationChain[GenerateObjects],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3a329e03[jobId=cbd700f9-d2fc-4e83-a662-e5c36becca96,userId=UNKNOWN,status=FINISHED,startTime=1493990854579,endTime=1493990854580,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@34967334[jobId=21c31324-2229-4d9b-a275-62a44c1a85cb,userId=UNKNOWN,status=FINISHED,startTime=1493990855638,endTime=1493990855639,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3bb87f6c[jobId=cc2db871-ead3-43f1-b278-bb754f13cdbb,userId=user01,status=FINISHED,startTime=1493990855802,endTime=1493990855802,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@372f0992[jobId=0ecd68ef-1ff3-440b-8a67-99400f6f02c1,userId=UNKNOWN,status=FINISHED,startTime=1493990849153,endTime=1493990849154,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7cc6551b[jobId=8a57721d-be3b-4eb1-adde-c148e8e36170,userId=user01,status=FINISHED,startTime=1493990842674,endTime=1493990842675,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@768e4931[jobId=d509fc66-f7d5-40f3-98b8-1a5104537705,userId=user01,status=FINISHED,startTime=1493990854622,endTime=1493990854624,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@38960641[jobId=71b3d83e-53e9-4805-befa-6528500a23bf,userId=user01,status=FINISHED,startTime=1493990832815,endTime=1493990832817,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@d0f2baa[jobId=3d8a8026-6f95-4710-9b37-b95f41fe099d,userId=UNKNOWN,status=FINISHED,startTime=1493990848390,endTime=1493990848392,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@23162b2b[jobId=e1fca721-ac20-4ea9-9e15-4262de1aa05a,userId=user01,status=FINISHED,startTime=1493990843096,endTime=1493990843099,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5664ff62[jobId=b27ed62a-3ab8-4961-b5a9-d174cbdeaa03,userId=user01,status=FINISHED,startTime=1493990843077,endTime=1493990843077,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@682788f1[jobId=8574d8d3-f150-45f4-b33d-b792878577eb,userId=user01,status=FINISHED,startTime=1493990855448,endTime=1493990855448,opChain=OperationChain[GenerateElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@131d5a56[jobId=afc4afb2-4373-42ae-841a-d1e60b654fff,userId=user01,status=FINISHED,startTime=1493990854588,endTime=1493990854620,opChain=OperationChain[GetAllElements->CountGroups],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@18c41638[jobId=539b99b1-28a2-40e3-91b3-c836c67261d1,userId=user01,status=FINISHED,startTime=1493990832663,endTime=1493990832664,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1068af6f[jobId=bb04d383-f674-4360-b72c-a5e2aef6f243,userId=user01,status=FINISHED,startTime=1493990832936,endTime=1493990832939,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7979e4b0[jobId=289141b3-bc15-49ee-b4b3-7b94ea9dca16,userId=UNKNOWN,status=FINISHED,startTime=1493990849360,endTime=1493990849361,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@235813a[jobId=16e78b71-9491-48e5-9e2d-bef8d457b520,userId=user01,status=FINISHED,startTime=1493990833563,endTime=1493990833569,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4e494a37[jobId=5e624872-d756-48be-b991-42ba45444687,userId=UNKNOWN,status=FINISHED,startTime=1493990848680,endTime=1493990848681,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@67482c83[jobId=d991e1be-3869-4f98-9c1f-18732763fe58,userId=UNKNOWN,status=FINISHED,startTime=1493990848293,endTime=1493990848295,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@73dbe1f1[jobId=c23c7ba1-e369-49e3-832a-81065ff05de9,userId=user01,status=FINISHED,startTime=1493990832929,endTime=1493990832931,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4b165c64[jobId=0b0d60df-1e49-49fd-9738-a2a8f79f7134,userId=user01,status=FINISHED,startTime=1493990832931,endTime=1493990832932,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1ed091be[jobId=3dc98069-a406-43fd-8af6-a489ea670263,userId=user01,status=FINISHED,startTime=1493990842664,endTime=1493990842665,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@30c2ef0f[jobId=bfd832c6-a475-47e6-9b74-14e7edc11946,userId=user01,status=FINISHED,startTime=1493990833431,endTime=1493990833432,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1c3a448f[jobId=966d5de9-bc68-4c90-9c80-0c141732d612,userId=user01,status=FINISHED,startTime=1493990841185,endTime=1493990841282,opChain=OperationChain[GetJobResults],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@9ed62e[jobId=eab93345-c098-4b97-a4c7-4b51dc3b0405,userId=UNKNOWN,status=FINISHED,startTime=1493990847657,endTime=1493990847674,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6536de10[jobId=b3753836-0b8b-4603-847b-b5f441ac9c1f,userId=user01,status=FINISHED,startTime=1493990840483,endTime=1493990840501,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7f71ee69[jobId=5d4f9018-bf6b-472e-84ba-48ae057ff673,userId=user01,status=FINISHED,startTime=1493990843278,endTime=1493990843279,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@53e228df[jobId=32161e5d-4f95-4495-9197-b24959417243,userId=UNKNOWN,status=FINISHED,startTime=1493990848866,endTime=1493990848867,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@586ccc1f[jobId=4b4de4c7-21e0-4457-b302-d2b6f10c105b,userId=user01,status=FINISHED,startTime=1493990833040,endTime=1493990833043,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@50cd01a8[jobId=6b548659-b386-4db7-b8e8-fadbcd3965cd,userId=UNKNOWN,status=FINISHED,startTime=1493990848960,endTime=1493990848961,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@47bcbb7a[jobId=ab3f4906-909e-4c04-9026-649ce9e37f21,userId=user01,status=FINISHED,startTime=1493990855645,endTime=1493990855646,opChain=OperationChain[GetAdjacentIds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@163cf5a1[jobId=2b96ec9f-dbc1-4777-9c56-8e3e34cafa75,userId=publicUser,status=FINISHED,startTime=1493990840549,endTime=1493990840550,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7623224e[jobId=e5b31cd4-b953-4f85-b6cc-4daba0d5fe4d,userId=user01,status=FINISHED,startTime=1493990855642,endTime=1493990855643,opChain=OperationChain[GetAdjacentIds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@45297f28[jobId=4ececccb-6850-49d0-bbb9-9c5fc100d1c8,userId=user01,status=FINISHED,startTime=1493990843056,endTime=1493990843057,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5068c3c5[jobId=4b42285e-e0ff-4966-a935-103214e96e7f,userId=UNKNOWN,status=FINISHED,startTime=1493990847902,endTime=1493990847903,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@35dbd342[jobId=e0f20869-72d5-467d-a188-f50fe869981d,userId=user01,status=FINISHED,startTime=1493990833417,endTime=1493990833418,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6b10ddbf[jobId=ebac7c1b-4653-47a4-956e-b6bd84167b44,userId=user01,status=FINISHED,startTime=1493990854480,endTime=1493990854480,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@54788c79[jobId=993a76d3-980d-4ce2-b6c5-40fb2a29185d,userId=user01,status=FINISHED,startTime=1493990854731,endTime=1493990854844,opChain=OperationChain[GetAllElements->ExportToGafferResultCache->DiscardOutput->GetGafferResultCacheExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@b69fdd2[jobId=400f59c0-bc22-422c-a6f0-1b19520248cf,userId=user01,status=FINISHED,startTime=1493990843313,endTime=1493990843313,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7a8990e3[jobId=b7fa7932-60d6-45c5-82c6-723641f36171,userId=user01,status=FINISHED,startTime=1493990842588,endTime=1493990842597,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@745770a5[jobId=2cfe29ca-4c89-4c08-9c45-ac934362f712,userId=user01,status=FINISHED,startTime=1493990842985,endTime=1493990843055,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1f7dfcae[jobId=ec31810e-72fa-4a5d-8828-f1e40122d6d9,userId=user01,status=FINISHED,startTime=1493990842820,endTime=1493990842836,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5bbe15fe[jobId=e7deb819-db42-46b6-8cf4-292763cddb66,userId=user01,status=FINISHED,startTime=1493990833750,endTime=1493990836309,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6d8698e2[jobId=163fe8dd-b911-4591-ad5e-155179d39b22,userId=user01,status=FINISHED,startTime=1493990842836,endTime=1493990842839,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7ae47c6b[jobId=09a1b580-c99f-497e-96d4-0e7edeb0c56d,userId=user01,status=FINISHED,startTime=1493990855652,endTime=1493990855653,opChain=OperationChain[GetAdjacentIds],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@229b1faf[jobId=82245f6c-1eb8-4eef-9774-ff9bc5b28781,userId=user01,status=FINISHED,startTime=1493990840954,endTime=1493990840954,opChain=OperationChain[GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6349f3e7[jobId=5dfc144d-5efc-4044-ac65-b5e276c97fbe,userId=user01,status=FINISHED,startTime=1493990854904,endTime=1493990855017,opChain=OperationChain[GetAllElements->ExportToGafferResultCache->DiscardOutput->GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@52f31fde[jobId=ff238f99-05e5-4b7e-9d58-b7fa8a7ad354,userId=user01,status=FINISHED,startTime=1493990843218,endTime=1493990843278,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7949e19b[jobId=b39a21af-6f45-4e72-8ebc-1af925376934,userId=privateUser,status=FINISHED,startTime=1493990840560,endTime=1493990840561,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@600727b5[jobId=aa2c3e2f-9718-4caa-a527-eb9598b775a6,userId=UNKNOWN,status=FINISHED,startTime=1493990855342,endTime=1493990855343,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@205137d8[jobId=38ccbce8-9124-496a-89d7-c47863de8c00,userId=user01,status=FINISHED,startTime=1493990842499,endTime=1493990842588,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1b22bcbb[jobId=61317cc0-cec6-44e3-b6b9-c5e216c942aa,userId=UNKNOWN,status=FINISHED,startTime=1493990849565,endTime=1493990849565,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@66ec79a9[jobId=f81bf315-46cc-4c80-b027-9c29db67af7d,userId=UNKNOWN,status=FINISHED,startTime=1493990849462,endTime=1493990849463,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@12fc79b6[jobId=1edbc734-b437-4fbd-b0c9-263703a40b36,userId=UNKNOWN,status=FINISHED,startTime=1493990855896,endTime=1493990855896,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@14055762[jobId=f548448f-18cb-4166-bdab-7a6c8e55b196,userId=user01,status=FINISHED,startTime=1493990855132,endTime=1493990855246,opChain=OperationChain[GetAllElements->ExportToGafferResultCache->DiscardOutput->GetAllElements->ExportToGafferResultCache->DiscardOutput->GetExports],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@77f58164[jobId=0724237f-5639-40a6-8e91-dc57c514e20c,userId=UNKNOWN,status=FINISHED,startTime=1493990848198,endTime=1493990848199,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2cc92d0[jobId=7a46b4b7-e5cc-4cf4-920d-83c541e258bb,userId=UNKNOWN,status=FINISHED,startTime=1493990855797,endTime=1493990855797,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5a4d221a[jobId=307dee49-cb27-44a7-a511-5f02026328b4,userId=user01,status=FINISHED,startTime=1493990836332,endTime=1493990836376,opChain=OperationChain[GetAdjacentIds->GetAdjacentIds->ToSet->GetAdjacentIds->GetElements->ToCsv],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@17e4efcc[jobId=b5bd7ca2-5b38-47f5-91a6-bf614b8c738c,userId=user01,status=FINISHED,startTime=1493990855451,endTime=1493990855451,opChain=OperationChain[GenerateElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3844a33c[jobId=b8243992-f025-40fc-91eb-bab79f46bd01,userId=UNKNOWN,status=FINISHED,startTime=1493990847799,endTime=1493990847802,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@108adb62[jobId=1a0fb37e-05ea-49e7-ae28-45af6e7d2545,userId=user01,status=FINISHED,startTime=1493990833191,endTime=1493990833196,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2679a5d1[jobId=9edeb59b-8256-4aa1-8796-0bbd4da744a1,userId=user01,status=FINISHED,startTime=1493990833205,endTime=1493990833206,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@73c4d558[jobId=3667bd02-e944-4963-8a87-2c73befcdd45,userId=UNKNOWN,status=FINISHED,startTime=1493990849055,endTime=1493990849056,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@fbfa931[jobId=6638146e-0605-4901-861a-554ca875177f,userId=user01,status=FINISHED,startTime=1493990841161,endTime=1493990841179,opChain=OperationChain[GetAllJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3c51172e[jobId=f1a83a4a-1cd5-47b1-822f-15345ba46e9f,userId=user01,status=FINISHED,startTime=1493990833570,endTime=1493990833633,opChain=OperationChain[GetElements->ExportToSet->ToVertices->ToEntitySeeds->GetElements->ExportToSet->DiscardOutput->GetSetExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@7a468a0d[jobId=116d382a-b9eb-4687-8e84-52d150b499d3,userId=user01,status=FINISHED,startTime=1493990832655,endTime=1493990832658,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2ace5f3b[jobId=a781f573-ec7e-44a1-b80e-1316491ebad1,userId=UNKNOWN,status=FINISHED,startTime=1493990849909,endTime=1493990849910,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@117affb9[jobId=6ed3ad35-fc65-477f-95dc-0b9ae69309c1,userId=user01,status=FINISHED,startTime=1493990833197,endTime=1493990833198,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@63fe2a86[jobId=5a995029-3c23-4ac7-b0ce-015611f2de42,userId=user01,status=FINISHED,startTime=1493990833437,endTime=1493990833439,opChain=OperationChain[GetElements->GetElements->GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@57a2a9b0[jobId=5d901c01-cf78-47f1-96b7-b91beca8ad34,userId=user01,status=FINISHED,startTime=1493990833214,endTime=1493990833221,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@17505c21[jobId=02232405-d264-475b-b10a-4fa37aec653d,userId=UNKNOWN,status=FINISHED,startTime=1493990848771,endTime=1493990848772,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2df722b6[jobId=d359223b-ff78-4c4d-ac5b-8e73d48eed19,userId=user01,status=FINISHED,startTime=1493990855354,endTime=1493990855357,opChain=OperationChain[GetAllElements->ExportToSet->DiscardOutput->GetAllElements->ExportToSet->DiscardOutput->GetExports],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1694f65[jobId=52b6681b-64b2-4ed1-9271-b462a46b26d4,userId=UNKNOWN,status=FINISHED,startTime=1493990848100,endTime=1493990848101,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@19fa47ab[jobId=cc5f87c0-ff2a-4478-b305-ed69c8662c57,userId=user01,status=FINISHED,startTime=1493990842851,endTime=1493990842852,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@5fbbe41a[jobId=d0f754fa-1fcc-47e8-b394-52cdb9938910,userId=user01,status=FINISHED,startTime=1493990832808,endTime=1493990832810,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4d835f71[jobId=b5a51ae8-c406-4360-a790-489c8cb0dd90,userId=user01,status=FINISHED,startTime=1493990840852,endTime=1493990840852,opChain=OperationChain[GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@12b9bddb[jobId=9bc3314f-4f10-4818-835a-0b3be6b87703,userId=user01,status=FINISHED,startTime=1493990855023,endTime=1493990855122,opChain=OperationChain[GetGafferResultCacheExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@fae8058[jobId=dffd064c-ba87-475b-8f6b-3bc6e1f21f85,userId=user01,status=FINISHED,startTime=1493990843305,endTime=1493990843306,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@44225919[jobId=beb3828d-3754-4b95-893c-a9bab7f5dc03,userId=UNKNOWN,status=FINISHED,startTime=1493990848487,endTime=1493990848488,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@682dcaba[jobId=19906683-b5f0-4977-a6ea-4c08b4f3d0e9,userId=UNKNOWN,status=FINISHED,startTime=1493990855445,endTime=1493990855446,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@4439feb3[jobId=8f6549d6-0bba-4596-8a62-1029de9fe467,userId=user01,status=FINISHED,startTime=1493990840504,endTime=1493990840513,opChain=OperationChain[GetElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@13964992[jobId=2df91233-2744-4700-9d02-fccf4749f2ae,userId=user01,status=FINISHED,startTime=1493990833360,endTime=1493990833361,opChain=OperationChain[GetAllElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@6841a7f8[jobId=07ee5836-2fbf-4efb-aa2b-34936826f7c8,userId=user01,status=FINISHED,startTime=1493990855345,endTime=1493990855349,opChain=OperationChain[GetAllElements->ExportToSet->DiscardOutput->GetSetExport],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3efdd178[jobId=988e7c33-79e1-4d5e-85ed-7d09096a869c,userId=UNKNOWN,status=FINISHED,startTime=1493990848004,endTime=1493990848005,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@353a7c72[jobId=58a9782c-34fd-4a7f-97a0-f375e7aef2e9,userId=user01,status=FINISHED,startTime=1493990832652,endTime=1493990832655,opChain=OperationChain[AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@1441799e[jobId=23eec88f-603d-4b37-ae82-b607dd94e7db,userId=UNKNOWN,status=FINISHED,startTime=1493990849671,endTime=1493990849672,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@715a7289[jobId=ee9fd508-59d0-4c5e-8b60-6d6dafcf78d5,userId=user01,status=FINISHED,startTime=1493990841057,endTime=1493990841057,opChain=OperationChain[GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@21fc0bcb[jobId=ab2b974e-c1ef-4352-9064-f3cf61a1868b,userId=UNKNOWN,status=FINISHED,startTime=1493990849788,endTime=1493990849789,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@47c33a6a[jobId=4c006c18-4fbd-43fb-bd8e-f4fa0f205109,userId=user01,status=FINISHED,startTime=1493990841160,endTime=1493990841160,opChain=OperationChain[GetJobDetails],description=<null>]
-uk.gov.gchq.gaffer.jobtracker.JobDetail@58d12685[jobId=87fe9e15-e25c-4022-b9d4-7eebff98e74b,userId=user01,status=FINISHED,startTime=1493990833351,endTime=1493990833360,opChain=OperationChain[GenerateElements->AddElements],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@14720e16[jobId=daf744db-c732-4524-8567-61ac12d278a5,userId=user01,status=FINISHED,startTime=1495049145931,endTime=1495049146019,opChain=uk.gov.gchq.gaffer.operation.OperationChain@2987a02d[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@5b61c759, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@1bafd507, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@340fa93d, uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@201de159, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@7593a10c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@10f14554, uk.gov.gchq.gaffer.operation.impl.export.GetExports@59fe4036]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3ffa3a60[jobId=04878bb2-2a79-4a25-9a9f-08486b0c2069,userId=user01,status=FINISHED,startTime=1495049132916,endTime=1495049132933,opChain=uk.gov.gchq.gaffer.operation.OperationChain@be68757[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@7d446ed1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1736cdf3[jobId=ccb6b24d-bb83-4e70-b19d-33d14ef81467,userId=user01,status=FINISHED,startTime=1495049126698,endTime=1495049126699,opChain=uk.gov.gchq.gaffer.operation.OperationChain@345f69f3[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@50de186c]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2772cd97[jobId=25e6a6c3-f133-44c4-ad57-40582070a99d,userId=user01,status=FINISHED,startTime=1495049146325,endTime=1495049146325,opChain=uk.gov.gchq.gaffer.operation.OperationChain@db1f83[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects@196bae1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@67e75eb9[jobId=4b24ccf7-9ef8-49c5-9d11-0eb2ff124e04,userId=user01,status=FINISHED,startTime=1495049145363,endTime=1495049145363,opChain=uk.gov.gchq.gaffer.operation.OperationChain@47dd49bd[operations=[uk.gov.gchq.gaffer.operation.impl.add.AddElements@2e090e3]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6893bb5[jobId=fb38fe03-7dc5-434d-a58a-e0bea8f7929f,userId=user01,status=FINISHED,startTime=1495049126558,endTime=1495049126559,opChain=uk.gov.gchq.gaffer.operation.OperationChain@1672fe87[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5026735c]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@159f32a9[jobId=c3f399e3-0689-4eb3-96b3-a2c64431653a,userId=user01,status=FINISHED,startTime=1495049127202,endTime=1495049127210,opChain=uk.gov.gchq.gaffer.operation.OperationChain@22d7b4f8[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@149dd36b, uk.gov.gchq.gaffer.operation.impl.add.AddElements@38831718]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7bd83340[jobId=76b4b5d4-bb51-4018-9d86-872823e10219,userId=user01,status=FINISHED,startTime=1495049132935,endTime=1495049133021,opChain=uk.gov.gchq.gaffer.operation.OperationChain@70f02c32[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetJobResults@62010f5c]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5aa0209d[jobId=dd064020-2e3f-41f2-a385-ae3cae03d15a,userId=user01,status=FINISHED,startTime=1495049126555,endTime=1495049126558,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6676f6a0[operations=[uk.gov.gchq.gaffer.operation.impl.add.AddElements@7cbd9d24]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@288ee48e[jobId=3697a623-8c37-4857-b88a-b90a73c3bef0,userId=user01,status=FINISHED,startTime=1495049146228,endTime=1495049146228,opChain=uk.gov.gchq.gaffer.operation.OperationChain@185eee30[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@7d3e1e36]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3eead1c3[jobId=9a7b140c-1200-4604-a304-d74bc2f6f6f3,userId=UNKNOWN,status=FINISHED,startTime=1495049139406,endTime=1495049139407,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7e2e0b34[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@2c591408, uk.gov.gchq.gaffer.operation.impl.add.AddElements@4551aa4]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@15bbfcef[jobId=7c5daab7-d966-4110-acc3-f53879f0bae7,userId=user01,status=FINISHED,startTime=1495049132809,endTime=1495049132809,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5b367418[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@36060e]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@79dd9e8b[jobId=04f2b860-ba03-4b9f-8c57-4688eb820ed0,userId=user01,status=FINISHED,startTime=1495049132366,endTime=1495049132374,opChain=uk.gov.gchq.gaffer.operation.OperationChain@51a9ad5e[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5f20155b]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@43a5f0c3[jobId=723bdff5-c6aa-4381-8947-c062337ee6b7,userId=user01,status=FINISHED,startTime=1495049134530,endTime=1495049134531,opChain=uk.gov.gchq.gaffer.operation.OperationChain@a77614d[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4fd4cae3]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4b7c50fc[jobId=b74e9938-c821-4b86-8c36-13388fd0a8a1,userId=user01,status=FINISHED,startTime=1495049146463,endTime=1495049146463,opChain=uk.gov.gchq.gaffer.operation.OperationChain@2496f03b[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@227f5d72]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@18da84e2[jobId=0bd69269-7959-44a2-80ce-e50966754b13,userId=user01,status=FINISHED,startTime=1495049127307,endTime=1495049127309,opChain=uk.gov.gchq.gaffer.operation.OperationChain@ff684e1[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@23aa363a, uk.gov.gchq.gaffer.operation.impl.get.GetElements@5ef6ae06, uk.gov.gchq.gaffer.operation.impl.get.GetElements@55dfebeb]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@52cc5f92[jobId=998a09e3-a629-4d23-a47b-d994b7c040d2,userId=user01,status=FINISHED,startTime=1495049134358,endTime=1495049134360,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5829e4f4[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4218500f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@27e12344[jobId=7ff4d0c7-8f6b-4038-9647-ccdd4257125b,userId=UNKNOWN,status=FINISHED,startTime=1495049140646,endTime=1495049140647,opChain=uk.gov.gchq.gaffer.operation.OperationChain@426792b1[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@6ad9cc6d, uk.gov.gchq.gaffer.operation.impl.add.AddElements@6f982340]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@453cebb7[jobId=403ce80c-35d3-4e82-b3b0-cec24d4ad4a8,userId=UNKNOWN,status=FINISHED,startTime=1495049145594,endTime=1495049145594,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3aeda973[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@5bab7498, uk.gov.gchq.gaffer.operation.impl.add.AddElements@79047cd3]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@19ce4c84[jobId=b18180f0-7bfe-4134-8554-b6ad5d49047c,userId=UNKNOWN,status=FINISHED,startTime=1495049139908,endTime=1495049139909,opChain=uk.gov.gchq.gaffer.operation.OperationChain@422decda[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@17f3d5e2, uk.gov.gchq.gaffer.operation.impl.add.AddElements@50ef69d]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@47f0ba86[jobId=f7bea5f8-7896-4482-a8c4-ffcf20eed84d,userId=user01,status=FINISHED,startTime=1495049126385,endTime=1495049126393,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4bbf6d0e[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@30b6ffe0]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7a37ff60[jobId=e2ab8888-e2f7-4072-959b-a0ab37d7e7aa,userId=UNKNOWN,status=FINISHED,startTime=1495049140460,endTime=1495049140461,opChain=uk.gov.gchq.gaffer.operation.OperationChain@10048bd9[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@7bd5bb91, uk.gov.gchq.gaffer.operation.impl.add.AddElements@41cd93f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2b3f7953[jobId=474a4b28-16bb-4f02-84d3-ff378db937be,userId=user01,status=FINISHED,startTime=1495049132337,endTime=1495049132363,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5c86dbc5[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@461ad730, uk.gov.gchq.gaffer.operation.impl.add.AddElements@4ee203eb]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@670e0542[jobId=a753c462-708a-4014-92eb-e98ea817709a,userId=user01,status=FINISHED,startTime=1495049132689,endTime=1495049132702,opChain=uk.gov.gchq.gaffer.operation.OperationChain@1e44b638[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@7393222f, uk.gov.gchq.gaffer.operation.impl.add.AddElements@babafc2]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@570ef6fe[jobId=0eab5cd1-4b67-4ca8-bc22-3090b69270a8,userId=user01,status=FINISHED,startTime=1495049127425,endTime=1495049127430,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3700ec9c[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@2002348, uk.gov.gchq.gaffer.operation.impl.add.AddElements@5911e990]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6b41206d[jobId=9fd84bd4-0f1c-410d-b094-44f434e20993,userId=UNKNOWN,status=FINISHED,startTime=1495049146559,endTime=1495049146560,opChain=uk.gov.gchq.gaffer.operation.OperationChain@28157c1d[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@656dc2b9, uk.gov.gchq.gaffer.operation.impl.add.AddElements@5e68de42]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@15e85213[jobId=1a32d666-de21-40e0-8563-4eccd8f71990,userId=user01,status=FINISHED,startTime=1495049127065,endTime=1495049127066,opChain=uk.gov.gchq.gaffer.operation.OperationChain@48e92c5c[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@2e1ef60]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@454d541c[jobId=e2319bd1-a59d-4517-8d84-bc1eb1faddc4,userId=user01,status=FINISHED,startTime=1495049126814,endTime=1495049126815,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4716be8b[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@1fc32e4f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@527e7de2[jobId=a11d1e09-cc4e-4a29-bd96-6716f0805468,userId=user01,status=FINISHED,startTime=1495049134515,endTime=1495049134516,opChain=uk.gov.gchq.gaffer.operation.OperationChain@611f8234[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@7bb3a9fe]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@72e7d855[jobId=18e2aaf8-8b72-4626-8b46-6c253233c150,userId=user01,status=FINISHED,startTime=1495049127569,endTime=1495049129906,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7c1e2a2d[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@333dd51e, uk.gov.gchq.gaffer.operation.impl.add.AddElements@52d645b1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@76353745[jobId=5931c798-28cf-4930-a732-35bb3065b4ac,userId=UNKNOWN,status=FINISHED,startTime=1495049140549,endTime=1495049140550,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6f07db50[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@409a9400, uk.gov.gchq.gaffer.operation.impl.add.AddElements@2575b373]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2a227ea5[jobId=5d2acec3-ba2d-40c8-aeeb-91baa59231e2,userId=UNKNOWN,status=FINISHED,startTime=1495049139594,endTime=1495049139595,opChain=uk.gov.gchq.gaffer.operation.OperationChain@30ab9b0d[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@2b1a52b4, uk.gov.gchq.gaffer.operation.impl.add.AddElements@69587ec9]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@254874d0[jobId=1b2bd826-668f-4063-824c-d451df12cee1,userId=user01,status=FINISHED,startTime=1495049127210,endTime=1495049127211,opChain=uk.gov.gchq.gaffer.operation.OperationChain@142269f2[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@331acdad]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@a0a29d1[jobId=775e894b-0051-44bc-b6b6-470bb30a85a6,userId=user01,status=FINISHED,startTime=1495049134499,endTime=1495049134515,opChain=uk.gov.gchq.gaffer.operation.OperationChain@64a8c844[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@3f6db3fb, uk.gov.gchq.gaffer.operation.impl.add.AddElements@52de51b6]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2bbac41f[jobId=c1d8d052-0269-44de-b9ef-06bbf72e47fa,userId=user01,status=FINISHED,startTime=1495049127289,endTime=1495049127290,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6b8d96d9[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@69653e16]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6753844d[jobId=4da0c334-cda8-41a7-b050-ed71bee9549b,userId=user01,status=FINISHED,startTime=1495049127301,endTime=1495049127302,opChain=uk.gov.gchq.gaffer.operation.OperationChain@550a1967[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@2a640157]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4dcbeab0[jobId=1e3c06ce-a023-4aac-9600-f9de3d45ac99,userId=UNKNOWN,status=FINISHED,startTime=1495049146320,endTime=1495049146321,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3078e361[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@134f5770, uk.gov.gchq.gaffer.operation.impl.add.AddElements@25878fd6]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7f0e2c8e[jobId=1b8b0d68-d599-4653-86ad-a750e640edd7,userId=user01,status=FINISHED,startTime=1495049146459,endTime=1495049146460,opChain=uk.gov.gchq.gaffer.operation.OperationChain@170a7293[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@3f565d78]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@47fa4c96[jobId=85072644-21df-4fa5-92f5-da82b00db161,userId=UNKNOWN,status=FINISHED,startTime=1495049140196,endTime=1495049140197,opChain=uk.gov.gchq.gaffer.operation.OperationChain@79238d14[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@16d337f, uk.gov.gchq.gaffer.operation.impl.add.AddElements@8394219]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@57a757ed[jobId=a5a91df7-59c7-4098-bb31-9d50de496f15,userId=UNKNOWN,status=FINISHED,startTime=1495049140857,endTime=1495049140858,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5173b584[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@99bfe14, uk.gov.gchq.gaffer.operation.impl.add.AddElements@4b7a64ca]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@28996540[jobId=91d5eaeb-9694-4f3f-a8f9-502c1b01e742,userId=UNKNOWN,status=FINISHED,startTime=1495049139721,endTime=1495049139723,opChain=uk.gov.gchq.gaffer.operation.OperationChain@150a7e0[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@35884aff, uk.gov.gchq.gaffer.operation.impl.add.AddElements@6c3c2718]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1db9283[jobId=f084a1bf-88c1-485f-a7e5-71d2b468470d,userId=user01,status=FINISHED,startTime=1495049134274,endTime=1495049134284,opChain=uk.gov.gchq.gaffer.operation.OperationChain@59d2400d[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@75cd8043]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5fe2867d[jobId=3e6be13d-6a81-4960-86a2-7593bbdd5785,userId=user01,status=FINISHED,startTime=1495049145597,endTime=1495049145693,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5296c6aa[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@f94cd11, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2f33a7c9, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@15091131, uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport@71ce26ac]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5a4477c8[jobId=7afe5cf1-5876-43a6-9676-4d4fd9b3648f,userId=publicUser,status=FINISHED,startTime=1495049132406,endTime=1495049132408,opChain=uk.gov.gchq.gaffer.operation.OperationChain@490caf5f[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6337c201]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@27a3caa3[jobId=3aa9d2c7-5e18-49e3-9059-15775a23bd45,userId=user01,status=FINISHED,startTime=1495049126819,endTime=1495049126822,opChain=uk.gov.gchq.gaffer.operation.OperationChain@632ceb35[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@1c93f6e1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7366081e[jobId=eff16f73-9ddd-4b5e-a57e-dca4e83e7019,userId=UNKNOWN,status=FINISHED,startTime=1495049140368,endTime=1495049140369,opChain=uk.gov.gchq.gaffer.operation.OperationChain@17e23aa8[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@272193ee, uk.gov.gchq.gaffer.operation.impl.add.AddElements@51d38c91]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@17480386[jobId=0bd92f41-7c67-4ce2-9baf-ae4b07225a2e,userId=UNKNOWN,status=FINISHED,startTime=1495049139120,endTime=1495049139121,opChain=uk.gov.gchq.gaffer.operation.OperationChain@19369afb[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@63925c05, uk.gov.gchq.gaffer.operation.impl.add.AddElements@3a7fd90a]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5c2943f6[jobId=fd409fa1-3bfc-47db-aa94-d89cbedf4f17,userId=user01,status=FINISHED,startTime=1495049134773,endTime=1495049134777,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3e134896[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@72ba28ee]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1bb8d7a[jobId=e9c68fe5-1e30-48fc-a5cd-7b88bf3f7692,userId=user01,status=FINISHED,startTime=1495049127080,endTime=1495049127084,opChain=uk.gov.gchq.gaffer.operation.OperationChain@388526fb[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@21a21c64]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@36c3baac[jobId=975c3ea5-2ee6-401e-91bc-e8f372c9d84a,userId=UNKNOWN,status=FINISHED,startTime=1495049141636,endTime=1495049141637,opChain=uk.gov.gchq.gaffer.operation.OperationChain@179d0438[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@87ffc8f, uk.gov.gchq.gaffer.operation.impl.add.AddElements@12252194]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@356e12d6[jobId=57db527c-e143-493f-92cc-445fb104b6ab,userId=user01,status=FINISHED,startTime=1495049146323,endTime=1495049146324,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7920248b[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects@162dda14]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2f1593b5[jobId=c0d3e4d1-27ff-459c-8cdd-576906eb6f98,userId=user01,status=FINISHED,startTime=1495049145493,endTime=1495049145495,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4b91aa21[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@22b694f4, uk.gov.gchq.gaffer.operation.impl.CountGroups@27f9d896]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@75dc76d3[jobId=4cc6c10d-88ef-4790-b964-f5f1e932f5e0,userId=UNKNOWN,status=FINISHED,startTime=1495049140006,endTime=1495049140007,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4270d80f[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@4046e87d, uk.gov.gchq.gaffer.operation.impl.add.AddElements@34b30bad]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@78b850b2[jobId=0196c63b-2ca4-4f60-8824-c99da3d3f195,userId=user01,status=FINISHED,startTime=1495049126564,endTime=1495049126565,opChain=uk.gov.gchq.gaffer.operation.OperationChain@9573584[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@3370f42]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@41f77bd4[jobId=436a3b07-735f-4e31-98c3-3c4251eb68c3,userId=user01,status=FINISHED,startTime=1495049134919,endTime=1495049134945,opChain=uk.gov.gchq.gaffer.operation.OperationChain@2b9b7f1f[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@264c5d07, uk.gov.gchq.gaffer.operation.impl.add.AddElements@847f3e7]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@79b31871[jobId=01325289-527d-4d7f-a6c4-761086cf2c21,userId=UNKNOWN,status=FINISHED,startTime=1495049139214,endTime=1495049139215,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7f182c24[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@44b9f6c9, uk.gov.gchq.gaffer.operation.impl.add.AddElements@3df3a9f8]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@772268d3[jobId=eb887f94-1ff6-42c5-81a6-bcf493b56256,userId=UNKNOWN,status=FINISHED,startTime=1495049146120,endTime=1495049146121,opChain=uk.gov.gchq.gaffer.operation.OperationChain@72109dac[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@1302e125, uk.gov.gchq.gaffer.operation.impl.add.AddElements@3b282978]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@cf3c1d4[jobId=abbf76f4-ef91-45b9-9756-95c1eca1b0b0,userId=UNKNOWN,status=FINISHED,startTime=1495049140103,endTime=1495049140104,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5140f549[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@4407991d, uk.gov.gchq.gaffer.operation.impl.add.AddElements@741a0b56]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1ddc0fa2[jobId=9a96eae0-2d57-4036-8553-ffc2684546a1,userId=UNKNOWN,status=FINISHED,startTime=1495049146225,endTime=1495049146226,opChain=uk.gov.gchq.gaffer.operation.OperationChain@52270d9d[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@31a6b78c, uk.gov.gchq.gaffer.operation.impl.add.AddElements@393774c9]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@69a151a3[jobId=cfabc6d5-fa14-4a91-8fa3-4793cfae8103,userId=UNKNOWN,status=FINISHED,startTime=1495049140282,endTime=1495049140283,opChain=uk.gov.gchq.gaffer.operation.OperationChain@531d59a9[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@6f2b9d66, uk.gov.gchq.gaffer.operation.impl.add.AddElements@3b9b658f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@49e3e475[jobId=ea64d382-d960-4b17-a9e4-3a1c13f9c182,userId=user01,status=FINISHED,startTime=1495049146131,endTime=1495049146135,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4b165c64[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@1ed091be, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@30c2ef0f, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@1c3a448f, uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@6536de10, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@7f71ee69, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@586ccc1f, uk.gov.gchq.gaffer.operation.impl.export.GetExports@163cf5a1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@57d7a6ef[jobId=aa3605bc-8890-4c86-81cf-549c8d17681e,userId=user01,status=FINISHED,startTime=1495049134179,endTime=1495049134273,opChain=uk.gov.gchq.gaffer.operation.OperationChain@10289886[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@5c86dbc5, uk.gov.gchq.gaffer.operation.impl.add.AddElements@461ad730]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7fcd525c[jobId=62bfaec6-930d-4c1e-a4a9-563f909665b7,userId=user01,status=RUNNING,startTime=1495049146655,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@72421f6a[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@12a68791]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@a5a3132[jobId=3e8efe03-33b9-4d76-b6e8-2918a81ec990,userId=user01,status=FINISHED,startTime=1495049126368,endTime=1495049126383,opChain=uk.gov.gchq.gaffer.operation.OperationChain@1a5b6f42[operations=[uk.gov.gchq.gaffer.operation.impl.add.AddElements@5038d0b5]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@30dddd0b[jobId=9e53556e-181d-4b62-8446-47b016215b47,userId=user01,status=FINISHED,startTime=1495049132702,endTime=1495049132799,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@585ff152[jobId=fd22f92a-9a4d-406b-93a4-4532496cddda,userId=user01,status=FINISHED,startTime=1495049145460,endTime=1495049145491,opChain=uk.gov.gchq.gaffer.operation.OperationChain@472f46db[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@2ebf875d, uk.gov.gchq.gaffer.operation.impl.CountGroups@67549058]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@60c12b3e[jobId=60093080-acaf-4355-b14a-dae6cf3e96a4,userId=user01,status=FINISHED,startTime=1495049145843,endTime=1495049145921,opChain=uk.gov.gchq.gaffer.operation.OperationChain@c56126e[operations=[uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport@42f505b]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5b67223f[jobId=4397e07d-cad3-423e-9b8e-75425a3610bf,userId=UNKNOWN,status=FINISHED,startTime=1495049146654,endTime=1495049146654,opChain=uk.gov.gchq.gaffer.operation.OperationChain@59757da0[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@5e3328e, uk.gov.gchq.gaffer.operation.impl.add.AddElements@68511aa1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2a6d1c35[jobId=b09a863d-182d-4d7a-935c-85516cbdde2e,userId=UNKNOWN,status=FINISHED,startTime=1495049139305,endTime=1495049139307,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7cb70671[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@55bc4134, uk.gov.gchq.gaffer.operation.impl.add.AddElements@290f5bf1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4a8e291f[jobId=b26a5e55-0eac-4815-ae58-4f8633d143b1,userId=user01,status=FINISHED,startTime=1495049126930,endTime=1495049126932,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7a1234bf[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@2f62ea70, uk.gov.gchq.gaffer.operation.impl.get.GetElements@24ba9639, uk.gov.gchq.gaffer.operation.impl.generate.GenerateObjects@38aa816f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@20041e7f[jobId=234abac6-300d-47dc-85bb-623833715318,userId=user01,status=FINISHED,startTime=1495049127059,endTime=1495049127064,opChain=uk.gov.gchq.gaffer.operation.OperationChain@42039326[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@33308786, uk.gov.gchq.gaffer.operation.impl.add.AddElements@4f9a2c08]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7b8c68ec[jobId=79176e12-c45a-45a7-9477-502ad5ba5de9,userId=user01,status=FINISHED,startTime=1495049127073,endTime=1495049127074,opChain=uk.gov.gchq.gaffer.operation.OperationChain@53de625d[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@535779e4]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2567d713[jobId=05fe455b-d6d5-42fb-bebb-673821e828a8,userId=user01,status=FINISHED,startTime=1495049134971,endTime=1495049134972,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4339e0de[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@153cd6bb]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@4c318425[jobId=691c4ca4-fbdb-47a9-b1d7-e50371a75c86,userId=user01,status=FINISHED,startTime=1495049146470,endTime=1495049146471,opChain=uk.gov.gchq.gaffer.operation.OperationChain@53ed7e81[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@9866ce0]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@716989a3[jobId=32376d63-4908-4f50-aef3-d3383792832f,userId=user01,status=FINISHED,startTime=1495049146565,endTime=1495049146566,opChain=uk.gov.gchq.gaffer.operation.OperationChain@67ccede8[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@64435a28]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1e9ad471[jobId=ac6fd254-21ae-4d8e-8f53-7c17026880ae,userId=user01,status=FINISHED,startTime=1495049134945,endTime=1495049134946,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7a904f32[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@2b59501e]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6126c813[jobId=ac0715b0-c517-49d1-92f6-3635c581a277,userId=user01,status=FINISHED,startTime=1495049146123,endTime=1495049146126,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4804bf97[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@329d2c06, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@bbb8e85, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@1c80973c, uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport@71957b3c]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1e6dd63b[jobId=7ea317a2-8817-49ea-87c1-ceab5c277206,userId=user01,status=FINISHED,startTime=1495049126703,endTime=1495049126705,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6711dd05[jobId=e5e31197-00e6-407b-876b-abf9ebef2144,userId=UNKNOWN,status=FINISHED,startTime=1495049141407,endTime=1495049141408,opChain=uk.gov.gchq.gaffer.operation.OperationChain@20b9dc53[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@2935c968, uk.gov.gchq.gaffer.operation.impl.add.AddElements@7b0b55ad]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@75163d1[jobId=ee0cffe9-4147-4832-9cac-c5dd796b2ff0,userId=UNKNOWN,status=FINISHED,startTime=1495049145451,endTime=1495049145452,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7eeb64c2[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@50c49acc, uk.gov.gchq.gaffer.operation.impl.add.AddElements@208328e3]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@530d235d[jobId=72bc78cb-b9ff-41d1-9eb1-6a4a00c3c8ae,userId=UNKNOWN,status=FINISHED,startTime=1495049141298,endTime=1495049141299,opChain=uk.gov.gchq.gaffer.operation.OperationChain@638c2bd9[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@60d1bf43, uk.gov.gchq.gaffer.operation.impl.add.AddElements@3209e3de]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@78aba3c2[jobId=263a0ec2-5847-49bd-b1f7-5e2e96864507,userId=UNKNOWN,status=FINISHED,startTime=1495049140965,endTime=1495049140966,opChain=uk.gov.gchq.gaffer.operation.OperationChain@1a3e48ed[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@5c536b2e, uk.gov.gchq.gaffer.operation.impl.add.AddElements@357d5c80]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6be0612[jobId=5ab3d08d-f1ce-4653-ad16-dd77da12b680,userId=privateUser,status=FINISHED,startTime=1495049132419,endTime=1495049132420,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7674b62c[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@19e7a160]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1dfa8699[jobId=a1702010-1ef2-499b-b495-f513d3827bad,userId=user01,status=FINISHED,startTime=1495049134349,endTime=1495049134350,opChain=uk.gov.gchq.gaffer.operation.OperationChain@2c7b5824[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@302a07d]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@558be00b[jobId=a06f9610-c8d5-4d1a-9e59-871266dd6c1f,userId=user01,status=FINISHED,startTime=1495049132703,endTime=1495049132703,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3697186[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@1583741e]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@25a7388f[jobId=c44b0f23-9ce1-4c75-a076-c8e007906f8b,userId=user01,status=FINISHED,startTime=1495049134731,endTime=1495049134732,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3fbfa96[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@6569dded]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@27373ab5[jobId=5d8dff8f-3b91-4a8b-b54d-8dbfed85ef48,userId=user01,status=FINISHED,startTime=1495049145751,endTime=1495049145841,opChain=uk.gov.gchq.gaffer.operation.OperationChain@39e82dbd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@445b6cbd, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@60af576d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6af8cbf4, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@128596d3]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@535f34bf[jobId=f3b816c7-fc9d-4016-b161-9b8bbcd662f1,userId=user01,status=FINISHED,startTime=1495049127431,endTime=1495049127455,opChain=uk.gov.gchq.gaffer.operation.OperationChain@fc258b1[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ff65192, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@2dd80673, uk.gov.gchq.gaffer.operation.impl.output.ToVertices@4af0df05, uk.gov.gchq.gaffer.operation.impl.output.ToEntitySeeds@57ea113a, uk.gov.gchq.gaffer.operation.impl.get.GetElements@acdb094, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@674bd420, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@2b0f373b, uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport@2ceb80a1]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1a58ae03[jobId=3ff0adae-eb65-4d2a-a484-6e333cc0237c,userId=user01,status=FINISHED,startTime=1495049134659,endTime=1495049134731,opChain=uk.gov.gchq.gaffer.operation.OperationChain@1133ec6e[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@355e34c7, uk.gov.gchq.gaffer.operation.impl.add.AddElements@54709809]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@52ebc79[jobId=bc59e9aa-e9e1-406e-aade-551667f58526,userId=UNKNOWN,status=FINISHED,startTime=1495049141074,endTime=1495049141075,opChain=uk.gov.gchq.gaffer.operation.OperationChain@585670a5[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@704d01a8, uk.gov.gchq.gaffer.operation.impl.add.AddElements@747af665]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3d2fb83[jobId=72956dc0-14bb-4998-b87e-019b2a34a0ec,userId=UNKNOWN,status=FINISHED,startTime=1495049140740,endTime=1495049140741,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6d58674f[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@18a740b6, uk.gov.gchq.gaffer.operation.impl.add.AddElements@5483015]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@10d99efb[jobId=952cae0c-dedc-47a1-b109-4d2c805281b6,userId=user01,status=FINISHED,startTime=1495049134979,endTime=1495049134979,opChain=uk.gov.gchq.gaffer.operation.OperationChain@21ac5eb4[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@52d6cd34]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@6cd0edc[jobId=54cc0429-493f-433c-adc1-6971cf43c881,userId=UNKNOWN,status=FINISHED,startTime=1495049146456,endTime=1495049146456,opChain=uk.gov.gchq.gaffer.operation.OperationChain@3552013e[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@6eab3422, uk.gov.gchq.gaffer.operation.impl.add.AddElements@31d731d4]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@c26bf2f[jobId=cc90c5b8-eae5-4491-8746-7d68746dc6a0,userId=UNKNOWN,status=FINISHED,startTime=1495049138974,endTime=1495049139001,opChain=uk.gov.gchq.gaffer.operation.OperationChain@cd0c71e[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@201c808d, uk.gov.gchq.gaffer.operation.impl.add.AddElements@67e8b62f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1f0c4001[jobId=a4e60689-0db2-4bb1-bda4-22c4a85e7fea,userId=user01,status=FINISHED,startTime=1495049146561,endTime=1495049146561,opChain=uk.gov.gchq.gaffer.operation.OperationChain@421be437[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@416d8dfd]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@ad29989[jobId=8f7473e2-cfc5-4adc-8392-d9c1ab63692c,userId=user01,status=FINISHED,startTime=1495049146128,endTime=1495049146130,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4050889a[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@30d569d9, uk.gov.gchq.gaffer.operation.impl.export.set.ExportToSet@14bc276c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@7cc6551b, uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport@38960641]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@26f698d8[jobId=ff1a9102-f3a1-4916-875a-60a60ed85d99,userId=UNKNOWN,status=FINISHED,startTime=1495049139810,endTime=1495049139811,opChain=uk.gov.gchq.gaffer.operation.OperationChain@10163670[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@451ee4a1, uk.gov.gchq.gaffer.operation.impl.add.AddElements@30d3e6da]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@790112b3[jobId=794543db-3c9b-4833-a37d-7b8d1fdb9d80,userId=user01,status=FINISHED,startTime=1495049126926,endTime=1495049126929,opChain=uk.gov.gchq.gaffer.operation.OperationChain@ab7395e[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@50d13246, uk.gov.gchq.gaffer.operation.impl.add.AddElements@2bd08376]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@25f3752e[jobId=b36c70d4-b00d-489e-bd9a-caf28bb5a794,userId=user01,status=FINISHED,startTime=1495049126811,endTime=1495049126814,opChain=uk.gov.gchq.gaffer.operation.OperationChain@74589991[operations=[uk.gov.gchq.gaffer.operation.impl.add.AddElements@146dfe6]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@1c957978[jobId=9037e699-f912-4ed8-bee2-6d22afb4ba04,userId=user01,status=FINISHED,startTime=1495049132915,endTime=1495049132915,opChain=uk.gov.gchq.gaffer.operation.OperationChain@481ba2cf[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@46b61c56]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@eb7126a[jobId=96cad9c5-8ce2-48d9-982e-14f4a533ab76,userId=user01,status=FINISHED,startTime=1495049127294,endTime=1495049127295,opChain=uk.gov.gchq.gaffer.operation.OperationChain@758705fa[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@ebaa6cb]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7f520d85[jobId=71e99072-4c15-41e1-82e4-308219a142de,userId=UNKNOWN,status=FINISHED,startTime=1495049139502,endTime=1495049139504,opChain=uk.gov.gchq.gaffer.operation.OperationChain@4fe38779[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@13a7d728, uk.gov.gchq.gaffer.operation.impl.add.AddElements@4578b8cb]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@41365d44[jobId=21cd2180-caa2-4831-ba25-1af2d5fc3316,userId=user01,status=FINISHED,startTime=1495049146231,endTime=1495049146231,opChain=uk.gov.gchq.gaffer.operation.OperationChain@25dff0f8[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@1b67461f]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@76dfb2a3[jobId=02193c55-917b-4561-ad7e-54f81e0ef1e1,userId=UNKNOWN,status=FINISHED,startTime=1495049145344,endTime=1495049145344,opChain=uk.gov.gchq.gaffer.operation.OperationChain@60cf7e65[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@76158d34, uk.gov.gchq.gaffer.operation.impl.add.AddElements@7548e075]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@404dca50[jobId=df0218cc-a6b2-4a39-970a-7df6f3fb4c79,userId=UNKNOWN,status=FINISHED,startTime=1495049141187,endTime=1495049141188,opChain=uk.gov.gchq.gaffer.operation.OperationChain@451ec36d[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@32d5f0be, uk.gov.gchq.gaffer.operation.impl.add.AddElements@5c431a04]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2f9cd9f9[jobId=f52681ed-6e92-43b1-9bce-7d2c719fac3a,userId=UNKNOWN,status=FINISHED,startTime=1495049141533,endTime=1495049141533,opChain=uk.gov.gchq.gaffer.operation.OperationChain@649d9cc5[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@51474bb1, uk.gov.gchq.gaffer.operation.impl.add.AddElements@76f099c0]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@5cb36d33[jobId=bc4888a2-7fd4-4b55-98a9-550f7f50d6f9,userId=user01,status=FINISHED,startTime=1495049126696,endTime=1495049126698,opChain=uk.gov.gchq.gaffer.operation.OperationChain@7922d892[operations=[uk.gov.gchq.gaffer.operation.impl.add.AddElements@457c9034]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@57f286ac[jobId=eae727d4-080b-4862-93e9-bea20e651980,userId=user01,status=FINISHED,startTime=1495049134760,endTime=1495049134760,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6a74d228[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@349d0836]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@79c3d948[jobId=ba8fff72-ffba-460f-9211-c46f7ab583f0,userId=user01,status=FINISHED,startTime=1495049129928,endTime=1495049129974,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5f5ab1ad[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@4d99d7ac, uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@23358a67, uk.gov.gchq.gaffer.operation.impl.output.ToSet@5ed84d6d, uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds@548548c2, uk.gov.gchq.gaffer.operation.impl.get.GetElements@5722c149, uk.gov.gchq.gaffer.operation.impl.output.ToCsv@58cb1f78]],description=<null>]
 ```
 -----------------------------------------------
 
@@ -1481,14 +1486,14 @@ As JSON:
 Result:
 
 ```
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@554ee600[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@79eaba47[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@1f07a5d8[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1d76726d[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@3faaf925[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@13be4415[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@31350adf[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1ffee38e[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@77f54285[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@168a2e82[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@ff0bd7e[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@677acd9d[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@3ac64a9d[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7d7f8d79[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@77eed4e5[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4649f9a0[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -1576,10 +1581,10 @@ As JSON:
 Result:
 
 ```
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Edge@6c7a6146[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@536175b5[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@e317b19[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4ef3e940[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@713cd189[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@29a8cec6[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@2cc49159[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7d2cd468[count=<java.lang.Integer>2]]
 ```
 -----------------------------------------------
 
@@ -1622,11 +1627,11 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@d7cd813[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1668d240[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@2340c75a[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7054eb79[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@1b830920[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4b2932c2[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6e7646ea[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@392e777e[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@3a67a372[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@385a39de[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -1671,9 +1676,9 @@ As JSON:
 Result:
 
 ```
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@29633dda[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@409e65e1[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@1fcfd2ea[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7280d4fc[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@423dba9b[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@713f6e50[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -1758,8 +1763,8 @@ As JSON:
 Result:
 
 ```
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@64271a1f[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2de58edf[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@7fc1e1db[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1a43cf8d[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -1817,17 +1822,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@4f8c084d[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@742050b7[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@53639342[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4d15d17e[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@62f466f1[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@142737f0[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@5b115fb5[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@38eceb88[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@796ec18a[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@545be1e0[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@566e029[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5a89fba6[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@55e403ec[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5ebbbc51[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@6cee7807[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@79afeaf7[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@c217d4d[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@ffb11ac[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@10ca6e14[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1634d6a8[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@11f81a36[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@46d90fd4[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -1877,7 +1882,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@743e997a[jobId=2ea847e9-aa53-4d09-b9ec-c7ae7103fcbf,userId=user01,status=RUNNING,startTime=1493990856242,endTime=<null>,opChain=OperationChain[GetAllElements->ExportToGafferResultCache->DiscardOutput->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@7e427afd[jobId=445efa9d-ef2e-4beb-b50e-fdc9c809a98c,userId=user01,status=RUNNING,startTime=1495049146959,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@5a063d5[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@3511745f, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@6469f161, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6ac0f597, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@6c788dd1]],description=<null>]
 ```
 -----------------------------------------------
 
@@ -1913,7 +1918,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "2ea847e9-aa53-4d09-b9ec-c7ae7103fcbf",
+    "jobId" : "445efa9d-ef2e-4beb-b50e-fdc9c809a98c",
     "key" : "ALL"
   } ]
 }
@@ -1922,17 +1927,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@1c7cac83[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@16dc75c[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@4d356e60[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3b5b341d[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@42ba8f41[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2d82f76d[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@4ba2dad3[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@293bf466[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@3f6db687[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@56e0798[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@584721a4[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2e29660e[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@7c2234c2[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@985be19[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@682ef48c[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@d52e691[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@603b57dd[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@446a58b5[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@5b7f4e20[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@41035db0[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@7b3c7ff2[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6d852fd0[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2012,29 +2017,29 @@ Result:
 
 ```
 uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport: edges:
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@d5799a6[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@16f9a24c[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@486eedbe[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1f579ff4[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@2efcaf11[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@75cc8340[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@4af0835a[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@69fb0dcf[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@22b4a3c6[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@33f3e253[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@7d575d24[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4c73b234[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@4bde92ef[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@679310bd[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Entity@20eadf16[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@71593b2d[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@4e2f8603[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@31c67183[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@47220ac2[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7f9ac158[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@4d375f36[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4f7f757a[count=<java.lang.Integer>3]]
 uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport: entities:
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@465ca7fa[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@723cdeee[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@a0af49e[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1772e838[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@34b2fe5b[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@206d8d8d[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@7d1e331a[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7dad27a9[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@5ece5e61[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1203a1d0[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@1e09c669[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@a0d2a6e[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@269c4018[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@299e783a[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Entity@7974d9ee[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1a49d2f4[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@5e91cd25[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4943165[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@5bf023b0[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@f7a9448[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Entity@5f529867[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7ae895f1[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2088,7 +2093,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2819f6b9[jobId=c838d344-6889-4b0a-afab-c96516c53f30,userId=user01,status=RUNNING,startTime=1493990856625,endTime=<null>,opChain=OperationChain[GetAllElements->DiscardOutput->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2df6a2cb[jobId=fdc3a49e-6f6b-4b75-9898-99e8bef71306,userId=user01,status=RUNNING,startTime=1495049147327,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@75d43cf0[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@4b9bb8f5, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@206ee00d, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@10233b0f]],description=<null>]
 ```
 -----------------------------------------------
 
@@ -2121,14 +2126,14 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails",
-  "jobId" : "c838d344-6889-4b0a-afab-c96516c53f30"
+  "jobId" : "fdc3a49e-6f6b-4b75-9898-99e8bef71306"
 }
 ```
 
 Result:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@31c5e561[jobId=c838d344-6889-4b0a-afab-c96516c53f30,userId=user01,status=FINISHED,startTime=1493990856625,endTime=1493990856625,opChain=OperationChain[GetAllElements->DiscardOutput->GetJobDetails],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2e457bcd[jobId=fdc3a49e-6f6b-4b75-9898-99e8bef71306,userId=user01,status=FINISHED,startTime=1495049147327,endTime=1495049147327,opChain=uk.gov.gchq.gaffer.operation.OperationChain@75d43cf0[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@4b9bb8f5, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@206ee00d, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@10233b0f]],description=<null>]
 ```
 -----------------------------------------------
 
@@ -2168,24 +2173,24 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobResults",
-  "jobId" : "8a593ec8-f079-42e8-8354-a640dc15ac54"
+  "jobId" : "735da9ae-be31-47d6-9523-27bef11f8b93"
 }
 ```
 
 Result:
 
 ```
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@175b5905[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@207a6aab[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@2d116257[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@56e6f4be[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@1bb80c16[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@686412f8[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@4ec1d679[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2f63981b[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@7460e95d[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3c5bc6fb[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@7c69bd17[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4f7941c1[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@3c206372[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5e2e1613[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@6f1e99c4[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6aecbaaf[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@55e87f73[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7b586553[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@60930345[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6fa5f43a[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@79a00d5a[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@416a8dc0[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2243,17 +2248,17 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@257db5c6[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5889d4f0[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@1c0a4967[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@18288ad0[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@5033df96[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@468bbf34[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@88487f3[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@54a6f239[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@1a275854[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@14e363b[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@2dd992fe[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4e8d9a46[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6e488e3b[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1ec79227[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@7f68bd63[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5d155762[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@770623ad[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5572c1c0[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@6f4bfda8[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@18921964[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@5e4f4a90[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1d70ec58[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2308,8 +2313,8 @@ As JSON:
 Result:
 
 ```
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Edge@5b917239[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@43dc1e42[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@18fa1f09[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6ba72860[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -2391,29 +2396,29 @@ Result:
 
 ```
 uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport: edges:
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@70ce8ce0[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2a27d2e1[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@464df252[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@300c6f60[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@34a14c0d[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@208520a2[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@9f38982[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5ad790b3[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@64287ec0[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6d21c2d7[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@780bf968[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1ebfacd2[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@39461fbb[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5a92453e[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@7d7537bd[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1ecfddfd[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@17fda258[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5f8ebe2c[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@b92a2bf[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@6bd2a605[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@11473645[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3b12859f[count=<java.lang.Integer>3]]
 uk.gov.gchq.gaffer.operation.impl.export.set.GetSetExport: entities:
-    Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-    Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-    Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=3, group='entity', properties={count=<java.lang.Integer>2}} 
-    Edge{source=3, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>4}} 
-    Entity{vertex=4, group='entity', properties={count=<java.lang.Integer>1}} 
-    Entity{vertex=5, group='entity', properties={count=<java.lang.Integer>3}} 
+    uk.gov.gchq.gaffer.data.element.Entity@258b4f18[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5b173722[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@734ac71b[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5c5b8a90[count=<java.lang.Integer>3]]
+    uk.gov.gchq.gaffer.data.element.Edge@2357fd8c[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@419b60e3[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@64cc15d4[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@64430cd7[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@78e4264e[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6262cdc9[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@668416e4[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1add9b57[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Edge@43520814[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@372a9932[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@71df8a05[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7aea04a[count=<java.lang.Integer>2]]
+    uk.gov.gchq.gaffer.data.element.Edge@54ef1a03[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@37effaa5[count=<java.lang.Integer>4]]
+    uk.gov.gchq.gaffer.data.element.Entity@3aedc1ff[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@48339a18[count=<java.lang.Integer>1]]
+    uk.gov.gchq.gaffer.data.element.Entity@6420ae1f[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2cd24aec[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2465,9 +2470,401 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Entity@3e331d6f[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@cc3bfa9[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@7b26f43b[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@10a1644d[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@365fdb53[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@277014c6[count=<java.lang.Integer>1]]
+```
+-----------------------------------------------
+
+
+
+
+Max example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.compare.Max](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/compare/Max.html).
+
+#### Max count
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Element> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .build())
+        .then(new Max.Builder()
+                .comparators(new ElementPropertyComparator.Builder()
+                        .groups("entity", "edge")
+                        .property("count")
+                        .build())
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Max",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ]
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@345210e6[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@35df3081[count=<java.lang.Integer>3]]
+```
+-----------------------------------------------
+
+#### Max count and transient property
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Element> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .view(new View.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("VERTEX", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .edge("edge", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("DESTINATION", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .build())
+                .build())
+        .then(new Max.Builder()
+                .comparators(
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("count")
+                                .reverse(false)
+                                .build(),
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("score")
+                                .reverse(false)
+                                .build()
+                )
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "view" : {
+      "edges" : {
+        "edge" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "DESTINATION", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      },
+      "entities" : {
+        "entity" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "VERTEX", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      }
+    },
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Max",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    }, {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "score",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ]
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@318ff98[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7f9cf0de[score=<java.lang.Integer>6,count=<java.lang.Integer>3]]
+```
+-----------------------------------------------
+
+
+
+
+Min example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.compare.Min](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/compare/Min.html).
+
+#### Min count
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Element> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .build())
+        .then(new Min.Builder()
+                .comparators(new ElementPropertyComparator.Builder()
+                        .groups("entity", "edge")
+                        .property("count")
+                        .build())
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Min",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ]
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Entity@2347fa36[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@42ccb41e[count=<java.lang.Integer>1]]
+```
+-----------------------------------------------
+
+#### Min count and transient property
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Element> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .view(new View.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("VERTEX", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .edge("edge", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("DESTINATION", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .build())
+                .build())
+        .then(new Min.Builder()
+                .comparators(
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("count")
+                                .reverse(false)
+                                .build(),
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("score")
+                                .reverse(false)
+                                .build()
+                )
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "view" : {
+      "edges" : {
+        "edge" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "DESTINATION", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      },
+      "entities" : {
+        "entity" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "VERTEX", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      }
+    },
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Min",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    }, {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "score",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ]
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Entity@2c45235d[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@53176167[score=<java.lang.Integer>2,count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -2559,7 +2956,7 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.named.operation.NamedOperationDetail@5d42fd02[creatorId=user01,creatorId={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds","includeIncomingOutGoing":"OUTGOING"},{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds","includeIncomingOutGoing":"OUTGOING"}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
+uk.gov.gchq.gaffer.named.operation.NamedOperationDetail@763a8d7[creatorId=user01,creatorId={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds","includeIncomingOutGoing":"OUTGOING"},{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetAdjacentIds","includeIncomingOutGoing":"OUTGOING"}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
 ```
 -----------------------------------------------
 
@@ -2606,7 +3003,7 @@ As JSON:
 Result:
 
 ```
-EntityId{vertex=4}
+uk.gov.gchq.gaffer.operation.data.EntitySeed@614fff7b[vertex4]
 ```
 -----------------------------------------------
 
@@ -2631,6 +3028,211 @@ As JSON:
 }
 ```
 
+-----------------------------------------------
+
+
+
+
+Sort example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.operation.impl.compare.Sort](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/compare/Sort.html).
+
+#### Sort on count
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .build())
+        .then(new Sort.Builder()
+                .comparators(new ElementPropertyComparator.Builder()
+                        .groups("entity", "edge")
+                        .property("count")
+                        .reverse(false)
+                        .build())
+                .resultLimit(10)
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Sort",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ],
+    "resultLimit" : 10
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Entity@43df289d[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@458430d2[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@25c2270a[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5073d8d2[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@6ad29981[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@e3426a9[count=<java.lang.Integer>3]]
+```
+-----------------------------------------------
+
+#### Sort on count and transient property
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .view(new View.Builder()
+                        .entity("entity", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("VERTEX", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .edge("edge", new ViewElementDefinition.Builder()
+                                .transientProperty("score", Integer.class)
+                                .transformer(new ElementTransformer.Builder()
+                                        .select("DESTINATION", "count")
+                                        .execute(new ExampleScoreFunction())
+                                        .project("score")
+                                        .build())
+                                .build())
+                        .build())
+                .build())
+        .then(new Sort.Builder()
+                .comparators(
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("count")
+                                .reverse(false)
+                                .build(),
+                        new ElementPropertyComparator.Builder()
+                                .groups("entity", "edge")
+                                .property("score")
+                                .reverse(false)
+                                .build()
+                )
+                .resultLimit(4)
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "view" : {
+      "edges" : {
+        "edge" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "DESTINATION", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      },
+      "entities" : {
+        "entity" : {
+          "transientProperties" : {
+            "score" : "java.lang.Integer"
+          },
+          "transformFunctions" : [ {
+            "function" : {
+              "class" : "uk.gov.gchq.gaffer.doc.operation.function.ExampleScoreFunction"
+            },
+            "selection" : [ "VERTEX", "count" ],
+            "projection" : [ "score" ]
+          } ]
+        }
+      }
+    },
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Sort",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    }, {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "score",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ],
+    "resultLimit" : 4
+  } ]
+}
+```
+
+Result:
+
+```
+uk.gov.gchq.gaffer.data.element.Entity@773a2f13[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@590a6a02[score=<java.lang.Integer>2,count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@f8cf061[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4ab4a52a[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6c5059d8[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6600642a[score=<java.lang.Integer>5,count=<java.lang.Integer>1]]
+```
 -----------------------------------------------
 
 
@@ -2690,14 +3292,14 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@175c1f73[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@835da8d[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@29a43aa8[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7e9e67a4[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@94e5883[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2f091a95[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@27f014a6[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2a5ee4bb[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@512f3b33[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@36955e31[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@11e72961[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4cc16cda[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@641f30d2[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@78e78eb6[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@50631cea[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@17831d80[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -2778,14 +3380,14 @@ Result:
 
 ```
 Edge group,vertex,source,total count
-entity,1,3
-edge,1,3
-edge,1,1
 entity,2,1
 edge,2,2
 edge,2,1
 edge,2,1
 edge,1,3
+entity,1,3
+edge,1,3
+edge,1,1
 ```
 -----------------------------------------------
 
@@ -2845,14 +3447,14 @@ As JSON:
 Result:
 
 ```
-EntityId{vertex=Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} }
-EntityId{vertex=Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} }
-EntityId{vertex=Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} }
-EntityId{vertex=Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} }
-EntityId{vertex=Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} }
-EntityId{vertex=Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} }
-EntityId{vertex=Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} }
-EntityId{vertex=Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} }
+uk.gov.gchq.gaffer.operation.data.EntitySeed@42febbdb[vertexuk.gov.gchq.gaffer.data.element.Entity@5a82ee7f[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1a74ba4[count=<java.lang.Integer>1]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@673b2465[vertexuk.gov.gchq.gaffer.data.element.Edge@50ac7b3a[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1d909646[count=<java.lang.Integer>2]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@2651143b[vertexuk.gov.gchq.gaffer.data.element.Edge@18771498[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2b31d907[count=<java.lang.Integer>1]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@320a4881[vertexuk.gov.gchq.gaffer.data.element.Edge@1cd46237[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3c2776e1[count=<java.lang.Integer>1]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@19fb7983[vertexuk.gov.gchq.gaffer.data.element.Edge@7955647d[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@46af74ba[count=<java.lang.Integer>3]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@41b892f0[vertexuk.gov.gchq.gaffer.data.element.Entity@3cddc25[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@516936ad[count=<java.lang.Integer>3]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@6c5e929e[vertexuk.gov.gchq.gaffer.data.element.Edge@6974a2f7[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4b57708[count=<java.lang.Integer>3]]]
+uk.gov.gchq.gaffer.operation.data.EntitySeed@1c71e56d[vertexuk.gov.gchq.gaffer.data.element.Edge@4235e1f[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@488c2776[count=<java.lang.Integer>1]]]
 ```
 -----------------------------------------------
 
@@ -2913,14 +3515,14 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@37f004f4[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@66c198ba[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@32b25f29[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@38c59bba[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@fa5fff2[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@654bb2f4[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@45a0f263[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@512ca926[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@7156869e[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@49325652[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@b4386fd[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3f927b2a[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@7ab57830[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@21ee21f2[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@368d3f5c[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1aea598c[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -2997,14 +3599,14 @@ As JSON:
 Result:
 
 ```
-{group=entity, vertex=1, total count=3}
-{group=edge, source=1, total count=3}
-{group=edge, source=1, total count=1}
 {group=entity, vertex=2, total count=1}
 {group=edge, source=2, total count=2}
 {group=edge, source=2, total count=1}
 {group=edge, source=2, total count=1}
 {group=edge, source=1, total count=3}
+{group=entity, vertex=1, total count=3}
+{group=edge, source=1, total count=3}
+{group=edge, source=1, total count=1}
 ```
 -----------------------------------------------
 
@@ -3058,14 +3660,14 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@442a61b0[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@212f374e[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@64e7aae2[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@76c301ba[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@61f3c933[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@393e1704[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@60571a7b[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@ef7191a[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@71b2e3a6[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@38fd5ca3[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@60210d05[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5628e7d2[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@30618162[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@622bdb89[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@a8abbec[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1b0dcb18[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -3118,13 +3720,13 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
+uk.gov.gchq.gaffer.data.element.Entity@4e3f638b[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4fceb046[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@1a477bcb[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@23c4b3bf[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@1652af77[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2ca4717b[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@d9cce07[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@bc3cd40[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@8e9e258[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7c97597[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@6c4e7f9f[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7972069b[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@3e4ed0cf[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@72e76f5c[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -3185,14 +3787,14 @@ As JSON:
 Result:
 
 ```
-Entity{vertex=1, group='entity', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
-Edge{source=1, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Entity{vertex=2, group='entity', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=3, directed=true, group='edge', properties={count=<java.lang.Integer>2}} 
-Edge{source=2, destination=4, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=2, destination=5, directed=true, group='edge', properties={count=<java.lang.Integer>1}} 
-Edge{source=1, destination=2, directed=true, group='edge', properties={count=<java.lang.Integer>3}} 
+uk.gov.gchq.gaffer.data.element.Entity@6287595c[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@1e657254[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@668c9ed0[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@23e8aac9[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@7b7d5a51[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4e3f60b8[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@4cc70db1[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2a1f4802[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@3ba120c2[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@e2eadae[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@7a70835f[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2a7f9b4b[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@186a19f6[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@63528488[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@1d4699c6[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4bb5fce6[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -3254,8 +3856,8 @@ As JSON:
 Result:
 
 ```
-1
 2
+1
 ```
 -----------------------------------------------
 

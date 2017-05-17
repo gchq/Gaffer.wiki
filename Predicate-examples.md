@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-_This page has been generated from code. To make any changes please update the example doc in the [doc](https://github.com/gchq/Gaffer/tree/master/doc/dev-doc/src/main/java/uk/gov/gchq/gaffer/doc) module, run it and replace the content of this page with the output._
+_This page has been generated from code. To make any changes please update the example doc in the [doc](https://github.com/gchq/Gaffer/tree/master/doc/src/main/java/uk/gov/gchq/gaffer/doc) module, run it and replace the content of this page with the output._
 
 
 1. [AgeOff](#ageoff-example)
@@ -74,10 +74,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
-<tr><td>java.lang.Long</td><td>1494405909187</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1494405809187</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1494406009187</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1494405909187</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
+<tr><td>java.lang.Long</td><td>1495049156399</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1495049056399</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1495049256399</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1495049156399</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
 </table>
 
 -----------------------------------------------
@@ -95,10 +95,10 @@ As Java:
 
 
 ```java
-final And function = new And<>(Arrays.asList(
+final And function = new And<>(
         new IsLessThan(3),
         new IsMoreThan(0)
-));
+);
 ```
 
 As JSON:
@@ -122,7 +122,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
@@ -138,16 +138,18 @@ Example inputs:
 
 -----------------------------------------------
 
-#### Property 1 is less than 2 and property 2 is more than 2
+#### First item is less than 2 and second item is more than 5
 
 As Java:
 
 
 ```java
-final And function = new And<>(Arrays.asList(
-        new TupleAdaptedPredicate<>(new IsLessThan(2), 0),
-        new TupleAdaptedPredicate<>(new IsMoreThan(2), 0)
-));
+final And function = new And.Builder()
+        .select(0)
+        .execute(new IsLessThan(2))
+        .select(1)
+        .execute(new IsMoreThan(5))
+        .build();
 ```
 
 As JSON:
@@ -157,7 +159,7 @@ As JSON:
 {
   "class" : "uk.gov.gchq.koryphe.impl.predicate.And",
   "predicates" : [ {
-    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.IntegerTupleAdaptedPredicate",
     "predicate" : {
       "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
       "orEqualTo" : false,
@@ -165,13 +167,13 @@ As JSON:
     },
     "selection" : [ 0 ]
   }, {
-    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.IntegerTupleAdaptedPredicate",
     "predicate" : {
       "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
       "orEqualTo" : false,
-      "value" : 2
+      "value" : 5
     },
-    "selection" : [ 0 ]
+    "selection" : [ 1 ]
   } ]
 }
 ```
@@ -179,17 +181,17 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 3]</td><td>false</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 10]</td><td>true</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 1]</td><td>false</td></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 3]</td><td>false</td></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 1]</td><td>false</td></tr>
-<tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 3]</td><td>false</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[10, 10]</td><td>false</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[10, 1]</td><td>false</td></tr>
+<tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 10]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer]</td><td>[1]</td><td>false</td></tr>
 </table>
 
@@ -402,9 +404,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1da58e77</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@26bb47b8</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65d4df13</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6bd86c79</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2fb3e325</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@50d2621e</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -438,9 +440,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1da58e77</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@26bb47b8</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65d4df13</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6bd86c79</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2fb3e325</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@50d2621e</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1094,8 +1096,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@6122a553</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@f74ccb6</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@1e60a0f7</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@5de1e3b7</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1417,7 +1419,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Wed May 10 09:45:09 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Wed May 17 20:25:56 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1503,7 +1505,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
@@ -1541,7 +1543,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
@@ -1563,16 +1565,17 @@ Or example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/predicate/Or.html).
 
-#### Is less than 2 or is more than 2
+#### Is less than 2 equal to 5 or is more than 10
 
 As Java:
 
 
 ```java
-final Or function = new Or<>(Arrays.asList(
+final Or function = new Or<>(
         new IsLessThan(2),
-        new IsMoreThan(2)
-));
+        new IsEqual(5),
+        new IsMoreThan(10)
+);
 ```
 
 As JSON:
@@ -1586,9 +1589,12 @@ As JSON:
     "orEqualTo" : false,
     "value" : 2
   }, {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsEqual",
+    "value" : 5
+  }, {
     "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
     "orEqualTo" : false,
-    "value" : 2
+    "value" : 10
   } ]
 }
 ```
@@ -1596,7 +1602,7 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
@@ -1604,23 +1610,27 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.Integer</td><td>1</td><td>true</td></tr>
 <tr><td>java.lang.Integer</td><td>2</td><td>false</td></tr>
-<tr><td>java.lang.Integer</td><td>3</td><td>true</td></tr>
+<tr><td>java.lang.Integer</td><td>3</td><td>false</td></tr>
+<tr><td>java.lang.Integer</td><td>5</td><td>true</td></tr>
+<tr><td>java.lang.Integer</td><td>15</td><td>true</td></tr>
 <tr><td>java.lang.Long</td><td>1</td><td>false</td></tr>
 <tr><td>java.lang.Long</td><td>3</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>5</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
 
-#### Property 1 is less than 2 or property 2 is more than 2
+#### Is less than 2 equal to 5 or is more than 10
 
 As Java:
 
 
 ```java
-final Or function = new Or<>(Arrays.asList(
-        new TupleAdaptedPredicate<>(new IsLessThan(2), 0),
-        new TupleAdaptedPredicate<>(new IsMoreThan(2), 1)
-));
+final Or function = new Or<>(
+        new IsLessThan(2),
+        new IsEqual(5),
+        new IsMoreThan(10)
+);
 ```
 
 As JSON:
@@ -1630,7 +1640,63 @@ As JSON:
 {
   "class" : "uk.gov.gchq.koryphe.impl.predicate.Or",
   "predicates" : [ {
-    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
+    "orEqualTo" : false,
+    "value" : 2
+  }, {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsEqual",
+    "value" : 5
+  }, {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+    "orEqualTo" : false,
+    "value" : 10
+  } ]
+}
+```
+
+Input type:
+
+```
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>java.lang.Integer</td><td>1</td><td>true</td></tr>
+<tr><td>java.lang.Integer</td><td>2</td><td>false</td></tr>
+<tr><td>java.lang.Integer</td><td>3</td><td>false</td></tr>
+<tr><td>java.lang.Integer</td><td>5</td><td>true</td></tr>
+<tr><td>java.lang.Integer</td><td>15</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>3</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>5</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+#### First item is less than 2 or second item is more than 10
+
+As Java:
+
+
+```java
+final Or function = new Or.Builder()
+        .select(0)
+        .execute(new IsLessThan(2))
+        .select(1)
+        .execute(new IsMoreThan(10))
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.Or",
+  "predicates" : [ {
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.IntegerTupleAdaptedPredicate",
     "predicate" : {
       "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
       "orEqualTo" : false,
@@ -1638,11 +1704,11 @@ As JSON:
     },
     "selection" : [ 0 ]
   }, {
-    "class" : "uk.gov.gchq.koryphe.tuple.predicate.TupleAdaptedPredicate",
+    "class" : "uk.gov.gchq.koryphe.tuple.predicate.IntegerTupleAdaptedPredicate",
     "predicate" : {
       "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
       "orEqualTo" : false,
-      "value" : 2
+      "value" : 10
     },
     "selection" : [ 1 ]
   } ]
@@ -1652,17 +1718,17 @@ As JSON:
 Input type:
 
 ```
-java.lang.Object
+uk.gov.gchq.koryphe.signature.Signature$UnknownGenericType
 ```
 
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 3]</td><td>true</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 15]</td><td>true</td></tr>
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[1, 1]</td><td>true</td></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 3]</td><td>true</td></tr>
-<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[3, 1]</td><td>false</td></tr>
-<tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 3]</td><td>false</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[15, 15]</td><td>true</td></tr>
+<tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[15, 1]</td><td>false</td></tr>
+<tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 15]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer]</td><td>[1]</td><td>true</td></tr>
 </table>
 
@@ -1715,4 +1781,7 @@ Example inputs:
 </table>
 
 -----------------------------------------------
+
+
+
 

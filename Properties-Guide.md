@@ -114,7 +114,7 @@ Here we have added in the serialiser and aggregator for the DoublesUnion object.
 Only one edge is in the graph. This was added 1000 times, and each time it had the 'doublesUnion' property containing a randomly generated double from the normal distribution with mean 0 and standard distribution 1. The sketch does not retain all the distinct occurrences of these double values, but allows one to estimate the quantiles of the distribution of these values. Here is the Edge:
 
 ```
-Edge{source=A, destination=B, directed=false, group='red', properties={doublesUnion=<com.yahoo.sketches.quantiles.DoublesUnionImpl>
+uk.gov.gchq.gaffer.data.element.Edge@616fe72b[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@37efd131[doublesUnion=<com.yahoo.sketches.quantiles.DoublesUnionImpl>
 ### Quantiles DoublesUnionImpl
    maxK                         : 128
 ### Quantiles HeapUpdateDoublesSketch SUMMARY: 
@@ -134,7 +134,7 @@ Edge{source=A, destination=B, directed=false, group='red', properties={doublesUn
    Min Value                    : -3.148
    Max Value                    : 3.112
 ### END SKETCH SUMMARY
-}} 
+]]
 
 ```
 
@@ -156,7 +156,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.009776218111167738, 75th percentile: 0.6206882987330576
+Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.009776218111167738, 75th percentile: 0.6412871980097263
 
 ```
 
@@ -178,7 +178,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.507, at 1: 0.842, at 2: 0.984
+Edge A-B with CDF values at 0: 0.509, at 1: 0.843, at 2: 0.986
 
 ```
 
@@ -259,7 +259,7 @@ Here we have added in the serialiser and aggregator for the LongsSketch object. 
 Only one edge is in the graph. This was added 1000 times, and each time it had the 'longs.sketch' property containing a randomly generated long between 0 and 9 (inclusive). The sketch does not retain all the distinct occurrences of these long values, but allows one to estimate the number of occurrences of the different values. Here is the Edge:
 
 ```
-Edge{source=A, destination=B, directed=false, group='red', properties={longsSketch=<com.yahoo.sketches.frequencies.LongsSketch>FrequentLongsSketch:
+uk.gov.gchq.gaffer.data.element.Edge@b91d8c4[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@4b6166aa[longsSketch=<com.yahoo.sketches.frequencies.LongsSketch>FrequentLongsSketch:
   Stream Length    : 1000
   Max Error Offset : 0
 ReversePurgeLongHashMap:
@@ -268,13 +268,13 @@ ReversePurgeLongHashMap:
              3:          1                  96 6
              5:          1                  92 4
              6:          2                  98 9
-             7:          1                  91 2
-             8:          2                  98 8
+             7:          1                  98 8
+             8:          2                  91 2
              9:          5                 103 5
             12:          1                 106 1
             13:          1                  99 7
             14:          1                 105 3
-}} 
+]]
 
 ```
 
@@ -432,8 +432,8 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
 
 Here is the Entity for the different days:
 ```
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@1d3e6d34, endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017, startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017}} 
-Entity{vertex=graph, group='size', properties={size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@26a94fa5, endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017, startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017}} 
+uk.gov.gchq.gaffer.data.element.Entity@65327f5[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@2adddc06[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@2d7e1102,endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017,startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017]]
+uk.gov.gchq.gaffer.data.element.Entity@72458efc[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@36bc415e[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@6d367020,endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017,startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017]]
 
 ```
 
@@ -586,7 +586,7 @@ Here we have added in the serialiser and aggregator for the ReservoirItemsUnion 
 
 An edge A-B of group "red" was added to the graph 1000 times. Each time it had the stringsSample property containing a randomly generated string. Here is the edge:
 ```
-Edge{source=A, destination=B, directed=false, group='red', properties={stringsSample=<com.yahoo.sketches.sampling.ReservoirItemsUnion>
+uk.gov.gchq.gaffer.data.element.Edge@57c47a9e[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@642505c7[stringsSample=<com.yahoo.sketches.sampling.ReservoirItemsUnion>
 ### ReservoirItemsUnion SUMMARY: 
    Max k: 20
    Gadget summary: 
@@ -597,7 +597,7 @@ Edge{source=A, destination=B, directed=false, group='red', properties={stringsSa
    Resize factor: X8
 ### END SKETCH SUMMARY
 ### END UNION SUMMARY
-}} 
+]]
 
 ```
 
@@ -623,7 +623,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: JGEIGGEGBI, HHHCAGHDCG, CHDFFCIIED, JEDBFHIHJB, FFHEJJHAJI, CHCFGCGHAA, BBCADEBGIB, GCGBACAJJE, BHFHIFCHEH, BFEDGCACAA
+10 samples: GFAEAIFFFI, IIEHEDCGDE, BJFGFEHDIH, JCADGDBDDE, EHAGDDFEEF, EDBAAAEDAC, JAFHAAJGIE, ADFBABJAEE, FAAGEGCAIA, IAIGGCIFJG
 
 ```
 
@@ -651,7 +651,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y475, Y424, Y103, Y127, Y224, Y388, Y56, Y247, Y133, Y41
+10 samples: Y192, Y98, Y188, Y254, Y100, Y92, Y194, Y167, Y130, Y335
 
 ```
 
