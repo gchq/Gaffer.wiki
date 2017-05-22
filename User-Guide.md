@@ -49,7 +49,7 @@ Gaffer allows you to take data, convert it into a graph, store it in a database 
 
 To do this you need to do a few things:
  - Choose a database - called the Gaffer [Store](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/Store.html). We've provided a few for you and in the following examples we'll be using the [MockAccumuloStore](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/MockAccumuloStore.html). The MockAccumuloStore behaves the same as the full [AccumuloStore](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/AccumuloStore.html) but means that you can run the code on your local machine in memory without having to have a full Accumulo cluster.
- - Write a [Schema](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/schema/Schema.html). This is a json document that describes your graph and is made up of 3 parts:
+ - Write a [Schema](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/schema/Schema.html). This is a JSON document that describes your graph and is made up of 3 parts:
    - DataSchema - the Elements (Edges and Entities) in your Graph; what classes represent your vertices (nodes), what [Properties](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/element/Properties.html) your Elements have and so on.
    - DataTypes - list of all the data types that are used in your data schema. For each type it defines the java class and a list of validation functions.
    - StoreTypes - describes how your data types are mapped into your Store, how they are aggregated and how they are serialised.
@@ -162,7 +162,7 @@ Splitting the schema up into these 3 files helps to illustrate the different rol
 
 ##### The DataSchema
 
-The DataSchema is a json document that describes the Elements (Edges and Entities) in the Graph. We will start by using this very basic schema:
+The DataSchema is a JSON document that describes the Elements (Edges and Entities) in the Graph. We will start by using this very basic schema:
 
 
 ```json
@@ -191,7 +191,7 @@ These types are defined in the DataType file.
 
 ##### The DataTypes
 
-The DataTypes is a json document that describes the types of objects used by Elements
+The DataTypes is a JSON document that describes the types of objects used by Elements
 
 
 ```json
@@ -440,7 +440,7 @@ In the data schema we need to define the new Road Edge:
 ```
 
 
-Here we have used a new 'road' type so we also have to define that in our data schema. It is defined to be a simple java String.  
+Here we have used a new 'road' type so we also have to define that in our data schema. It is defined to be a simple java String.
 
 #### Element Generator
 

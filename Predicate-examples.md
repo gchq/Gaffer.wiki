@@ -74,10 +74,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
-<tr><td>java.lang.Long</td><td>1495049156399</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1495049056399</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1495049256399</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1495049156399</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
+<tr><td>java.lang.Long</td><td>1495467782760</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1495467682760</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1495467882760</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1495467782760</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1419,7 +1419,7 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Wed May 17 20:25:56 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{Mon May 22 16:43:02 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
