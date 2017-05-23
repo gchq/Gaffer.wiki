@@ -499,16 +499,16 @@ Once the schema has been loaded into a graph the parent elements are merged into
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
       "directed" : "true",
-      "source" : "junction",
-      "destination" : "junction"
+      "destination" : "junction",
+      "source" : "junction"
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
       "directed" : "true",
-      "source" : "road",
-      "destination" : "junction"
+      "destination" : "junction",
+      "source" : "road"
     }
   },
   "entities" : {
@@ -745,7 +745,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@299c56c7[jobId=7c2c365e-df78-49c9-86b9-20bcdc2b62e4,userId=user01,status=RUNNING,startTime=1495467758321,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@24338d35[jobId=662e0c0c-d78b-47ff-bcba-fca121bedb95,userId=user01,status=RUNNING,startTime=1495548083462,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
 
 ```
 
@@ -763,7 +763,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@420c131e[jobId=7c2c365e-df78-49c9-86b9-20bcdc2b62e4,userId=user01,status=FINISHED,startTime=1495467758321,endTime=1495467758428,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@2edcee4[jobId=662e0c0c-d78b-47ff-bcba-fca121bedb95,userId=user01,status=FINISHED,startTime=1495548083462,endTime=1495548083567,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
 
 ```
 

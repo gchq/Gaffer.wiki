@@ -156,7 +156,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6620862943419391, 50th percentile: -0.00909139704812932, 75th percentile: 0.6442045186697297
+Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.009261398929964838, 75th percentile: 0.6412871980097263
 
 ```
 
@@ -178,7 +178,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.505, at 1: 0.843, at 2: 0.985
+Edge A-B with CDF values at 0: 0.507, at 1: 0.845, at 2: 0.987
 
 ```
 
@@ -623,7 +623,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: ACFCJGHJBI, EGDIBIAAFH, FJCDEEEHJE, HFAFGJGEEG, CBEHHBBBED, BJFAJAIJCH, AFCHGGJEAF, CGEGEGCDEA, AEHGCEDFGJ, HCHJJEJFJI
+10 samples: AIFEFDIGDA, FHGDDJGGBC, HIFCGJEJHC, EBGCHIJIHI, DAGHJHCJBG, HFDBDHAJIB, HEJCEDBDJG, BFEBGCIEIG, HAAGGAIJHA, FEGFCCIGAC
 
 ```
 
@@ -651,7 +651,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y201, Y462, Y129, Y136, Y390, Y238, Y23, Y341, Y468, Y74
+10 samples: Y36, Y311, Y70, Y206, Y481, Y316, Y383, Y164, Y128, Y297
 
 ```
 
