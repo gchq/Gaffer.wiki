@@ -1610,7 +1610,7 @@ Here are the updated schema files:
 
 
 #### Example complex query
-Now we have a the full schema we can load in our [Road Traffic Sample ](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/road-traffic-demo/src/main/java/resources/roadTrafficSampleData.csv) data and run a more complex query.
+Now we have a the full schema we can load in our [Road Traffic Sample ](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/road-traffic-demo/src/main/resources/roadTrafficSampleData.csv) data and run a more complex query.
 
 For this example, the question we want to ask is: "In the year 2000, which junctions in the South West were heavily used by buses".
 
