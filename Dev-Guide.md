@@ -234,8 +234,8 @@ final CloseableIterable<? extends Element> publicResults = graph.execute(getPubl
 If we rerun the query with a public user, we just get back the `public` edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@4e31276e[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@1a72a540[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@5be49b60[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@2931522b[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+uk.gov.gchq.gaffer.data.element.Edge@327bcebd[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@19c65cdc[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+uk.gov.gchq.gaffer.data.element.Edge@1339e7aa[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@1fb669c3[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
@@ -261,9 +261,9 @@ final CloseableIterable<? extends Element> privateResults = graph.execute(getPri
 If we rerun the query as the private user, we get back all of the edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@6cb6decd[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@c7045b9[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
-uk.gov.gchq.gaffer.data.element.Edge@f99f5e0[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6aa61224[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@30bce90b[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3e6f3f28[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+uk.gov.gchq.gaffer.data.element.Edge@7164ca4c[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4f3bbf68[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
+uk.gov.gchq.gaffer.data.element.Edge@5be46f9d[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3f91b517[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+uk.gov.gchq.gaffer.data.element.Edge@68702e03[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7a220c9a[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
@@ -309,6 +309,7 @@ Edges and Entities can optionally have the following fields:
 - validateFunctions - an array of predicates to be applied to the element as a whole. This allows you to validate based on multiple properties at once - like check a timestamp property together with a time to live property to check if the element should be aged off. Individual property validation is best done as a validateFunction in the property type definition in Data Types.
 - visibilityProperty - if you are using visibility properties in your graph, then ensure the sensitive elements have a visibility property and then set this visibilityProperty field to that property name so Gaffer knows to restrict access to this element.
 - timestampProperty - if you are using timestamp property in your graph, then set this timestampProperty field to that property name so Gaffer knows to treat that property specially.
+- aggregate - this is true by default. If you would like to disable aggregation for this element group set this to false.
 
 Here is an example of a Data Schema
 
@@ -499,16 +500,16 @@ Once the schema has been loaded into a graph the parent elements are merged into
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
       "directed" : "true",
-      "destination" : "junction",
-      "source" : "junction"
+      "source" : "junction",
+      "destination" : "junction"
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
       "directed" : "true",
-      "destination" : "junction",
-      "source" : "road"
+      "source" : "road",
+      "destination" : "junction"
     }
   },
   "entities" : {
@@ -745,7 +746,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@24338d35[jobId=662e0c0c-d78b-47ff-bcba-fca121bedb95,userId=user01,status=RUNNING,startTime=1495548083462,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@706c61df[jobId=816d575e-42c5-4d08-b197-c34c65306e3d,userId=user01,status=RUNNING,startTime=1497347233181,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@528c868[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@466276d8, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@5ce8d869]],description=<null>]
 
 ```
 
@@ -763,7 +764,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@2edcee4[jobId=662e0c0c-d78b-47ff-bcba-fca121bedb95,userId=user01,status=FINISHED,startTime=1495548083462,endTime=1495548083567,opChain=uk.gov.gchq.gaffer.operation.OperationChain@6bc407fd[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@291f18, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@17d88132]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@3e111fc5[jobId=816d575e-42c5-4d08-b197-c34c65306e3d,userId=user01,status=FINISHED,startTime=1497347233181,endTime=1497347233285,opChain=uk.gov.gchq.gaffer.operation.OperationChain@528c868[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@466276d8, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@5ce8d869]],description=<null>]
 
 ```
 
@@ -786,9 +787,9 @@ final CloseableIterable<?> jobResults = graph.execute(new GetJobResults.Builder(
 and the results were:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@13ad5cd3[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@1c33c17b[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@1e097d59[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@673be18f[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@6581dc0a[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@39de3d36[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@6e4566f1[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4b6e2263[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@1b7c473a[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5e4bd84a[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@648c94da[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@2a62b5bc[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
 
 ```
 
