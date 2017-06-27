@@ -25,6 +25,10 @@ GetElementsBetweenSets example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsBetweenSets](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsBetweenSets.html).
 
+### Required fields
+No required fields
+
+
 #### Get elements within set of vertices 1 and 2 and 4
 
 Using this simple directed graph:
@@ -72,9 +76,9 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@1048059b[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@25813399[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@764b13e6[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3f166e03[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@4716e743[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4a97554c[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@509547fe[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@ce3aca0[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@69eff89d[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@620c693[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@42c82a05[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7c620b6f[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -165,8 +169,8 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@510bd0f7[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@8f495ed[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@319a7c3f[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@6c3aba61[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@7e9d7744[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4ddaacb1[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@4fbbc2ac[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3708e83e[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -176,6 +180,10 @@ uk.gov.gchq.gaffer.data.element.Edge@319a7c3f[source=1,destination=2,directed=tr
 GetElementsInRanges example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsInRanges](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsInRanges.html).
+
+### Required fields
+No required fields
+
 
 #### Get all elements in the range from entity 1 to entity 4
 
@@ -227,21 +235,21 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@2c99972d[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@75657289[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@762ef883[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@29a02d25[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@4960f7c3[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@17cf255c[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Entity@16a43dc6[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3e45f332[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@7055c5d6[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1e5efb45[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Edge@2923bf45[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@38ee0530[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@66cb0c8e[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@fa657c1[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@3b4b08e7[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@73c45d3b[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Entity@4d5590b1[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@70f0ce85[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Edge@131ffc4c[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@42e34691[count=<java.lang.Integer>4]]
-uk.gov.gchq.gaffer.data.element.Edge@23528664[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5520e06d[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Entity@39b19b19[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@613e9570[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@56e84e95[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@419efad[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@3145c564[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@24c55329[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@304d3dc2[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7b62c8e1[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@51977ed4[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3ee4783b[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@18a5afcd[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@13afe6e4[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@79244b9b[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@641cc124[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Entity@51f2d1ad[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3d8685b1[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@66a57909[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@64329118[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@238a5b8a[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2aa8e947[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6708b02a[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@17424782[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@66e518eb[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@b6a37a1[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@29414f06[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2c3a63fb[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Edge@62d604d7[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@38dbf013[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Edge@1bc1b171[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@641b2c49[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@36b97ca1[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5105590d[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@47592065[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7a1d35a3[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@73c1235[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7c8aeeee[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@725eb312[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@617d30d7[count=<java.lang.Integer>4]]
 ```
 -----------------------------------------------
 
@@ -297,11 +305,11 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@397b936c[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@194b68fc[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@79acfb4b[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@e010887[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@6b840ad8[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@294a93dc[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@37a2431d[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3161205e[count=<java.lang.Integer>4]]
-uk.gov.gchq.gaffer.data.element.Entity@7a783e60[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@7d18680[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@7f00912e[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@79f3d49b[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@36536973[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5a6b2ad1[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@21195953[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@46a906e7[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@6b1cf7b0[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@68a265a0[count=<java.lang.Integer>4]]
+uk.gov.gchq.gaffer.data.element.Entity@39a6a26[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@d8aca8c[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -311,6 +319,10 @@ uk.gov.gchq.gaffer.data.element.Entity@7a783e60[vertex=5,group=entity,properties
 GetElementsWithinSet example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.accumulostore.operation.impl.GetElementsWithinSet](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/operation/impl/GetElementsWithinSet.html).
+
+### Required fields
+No required fields
+
 
 #### Get elements within set of vertices 1 and 2 and 3
 
@@ -357,11 +369,11 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@cdd234a[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5ea38308[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@2da7f9b[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@c9de998[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Entity@693f5c32[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2b4629de[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Entity@7a31bd8a[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@19035a7d[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@a4e4ba3[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@10dc8bed[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@41a3a7b1[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2bffbf34[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@26a30947[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4b269165[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@1764399f[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@41342258[count=<java.lang.Integer>2]]
+uk.gov.gchq.gaffer.data.element.Entity@7fe3f208[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@b1e928[count=<java.lang.Integer>1]]
+uk.gov.gchq.gaffer.data.element.Edge@362f9060[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@56e9421f[count=<java.lang.Integer>2]]
 ```
 -----------------------------------------------
 
@@ -450,8 +462,8 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@7b92f141[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4d298ca9[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@86a1ee2[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@1699412d[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Entity@639b34f4[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@443e4970[count=<java.lang.Integer>3]]
+uk.gov.gchq.gaffer.data.element.Edge@447dfac0[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@37c71eb1[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 

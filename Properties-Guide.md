@@ -21,6 +21,8 @@ _This page has been generated from code. To make any changes please update the w
    2. [Using LongsSketch to estimate the frequency of longs seen on an Element](#using-longssketch-to-estimate-the-frequency-of-longs-seen-on-an-element)
    3. [Using Union to estimate the size of the graph](#using-union-to-estimate-the-size-of-the-graph)
    4. [Using ReservoirItemsUnion to store a random sample of strings seen on an Element](#using-reservoiritemsunion-to-store-a-random-sample-of-strings-seen-on-an-element)
+   5. [Using a TimestampSet to record the set of timestamps an element was active](#using-a-timestampset-to-record-the-set-of-timestamps-an-element-was-active)
+   6. [Using a BoundedTimestampSet to record a sample of the set of timestamps an element was active](#using-a-boundedtimestampset-to-record-a-sample-of-the-set-of-timestamps-an-element-was-active)
 
 
 ## Introduction 
@@ -104,7 +106,9 @@ Here we have added in the serialiser and aggregator for the DoublesUnion object.
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.binaryoperator.DoublesUnionAggregator"
       },
-      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser"
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser"
+      }
     }
   }
 }
@@ -114,7 +118,7 @@ Here we have added in the serialiser and aggregator for the DoublesUnion object.
 Only one edge is in the graph. This was added 1000 times, and each time it had the 'doublesUnion' property containing a randomly generated double from the normal distribution with mean 0 and standard distribution 1. The sketch does not retain all the distinct occurrences of these double values, but allows one to estimate the quantiles of the distribution of these values. Here is the Edge:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@4bc28c33[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@4409e975[doublesUnion=<com.yahoo.sketches.quantiles.DoublesUnionImpl>
+uk.gov.gchq.gaffer.data.element.Edge@53d1b9b3[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@2cae1042[doublesUnion=<com.yahoo.sketches.quantiles.DoublesUnionImpl>
 ### Quantiles DoublesUnionImpl
    maxK                         : 128
 ### Quantiles HeapUpdateDoublesSketch SUMMARY: 
@@ -156,7 +160,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6622310432085671, 50th percentile: -0.00909139704812932, 75th percentile: 0.6311663168517678
+Edge A-B with percentiles of double property - 25th percentile: -0.6686014507247612, 50th percentile: -0.009261398929964838, 75th percentile: 0.6442045186697297
 
 ```
 
@@ -178,7 +182,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.507, at 1: 0.838, at 2: 0.982
+Edge A-B with CDF values at 0: 0.509, at 1: 0.843, at 2: 0.989
 
 ```
 
@@ -249,7 +253,9 @@ Here we have added in the serialiser and aggregator for the LongsSketch object. 
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.binaryoperator.LongsSketchAggregator"
       },
-      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser"
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser"
+      }
     }
   }
 }
@@ -259,18 +265,18 @@ Here we have added in the serialiser and aggregator for the LongsSketch object. 
 Only one edge is in the graph. This was added 1000 times, and each time it had the 'longs.sketch' property containing a randomly generated long between 0 and 9 (inclusive). The sketch does not retain all the distinct occurrences of these long values, but allows one to estimate the number of occurrences of the different values. Here is the Edge:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@617fe9e1[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@6970140a[longsSketch=<com.yahoo.sketches.frequencies.LongsSketch>FrequentLongsSketch:
+uk.gov.gchq.gaffer.data.element.Edge@3676ac27[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@62f87c44[longsSketch=<com.yahoo.sketches.frequencies.LongsSketch>FrequentLongsSketch:
   Stream Length    : 1000
   Max Error Offset : 0
 ReversePurgeLongHashMap:
          Index:     States              Values Keys
              0:          1                 112 0
              3:          1                  96 6
-             5:          1                 103 5
+             5:          1                  92 4
              6:          2                  98 9
              7:          1                  98 8
-             8:          4                  92 4
-             9:          3                  91 2
+             8:          2                  91 2
+             9:          5                 103 5
             12:          1                 106 1
             13:          1                  99 7
             14:          1                 105 3
@@ -406,7 +412,9 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.binaryoperator.UnionAggregator"
       },
-      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser"
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser"
+      }
     },
     "date.earliest": {
       "aggregateFunction": {
@@ -432,8 +440,8 @@ Here we have added in the serialiser and aggregator for the Union object. Gaffer
 
 Here is the Entity for the different days:
 ```
-uk.gov.gchq.gaffer.data.element.Entity@1e63d216[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@62ddd21b[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@6edaa77a,endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017,startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017]]
-uk.gov.gchq.gaffer.data.element.Entity@2d6aca33[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@21ab988f[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@2d195ee4,endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017,startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017]]
+uk.gov.gchq.gaffer.data.element.Entity@2787de58[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@659a2455[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@b9dfc5a,endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017,startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017]]
+uk.gov.gchq.gaffer.data.element.Entity@5b022357[vertex=graph,group=size,properties=uk.gov.gchq.gaffer.data.element.Properties@6f8e0cee[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@426e505c,endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017,startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017]]
 
 ```
 
@@ -577,7 +585,9 @@ Here we have added in the serialiser and aggregator for the ReservoirItemsUnion 
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.binaryoperator.ReservoirItemsUnionAggregator"
       },
-      "serialiserClass": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser"
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser"
+      }
     }
   }
 }
@@ -586,7 +596,7 @@ Here we have added in the serialiser and aggregator for the ReservoirItemsUnion 
 
 An edge A-B of group "red" was added to the graph 1000 times. Each time it had the stringsSample property containing a randomly generated string. Here is the edge:
 ```
-uk.gov.gchq.gaffer.data.element.Edge@53a9fcfd[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@21f459fc[stringsSample=<com.yahoo.sketches.sampling.ReservoirItemsUnion>
+uk.gov.gchq.gaffer.data.element.Edge@6fc29daa[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@2f66f0d0[stringsSample=<com.yahoo.sketches.sampling.ReservoirItemsUnion>
 ### ReservoirItemsUnion SUMMARY: 
    Max k: 20
    Gadget summary: 
@@ -623,7 +633,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: DJIGJFGJAF, FHAJGGHGBE, EAHIFFAICE, GFIDFFIGEE, BAFGCFEEGD, EBFDFJFICD, DEHCADCEHB, BACJHHJJFH, AJBAAEDJHD, AABFIDBAJF
+10 samples: DHBCDHGAFH, JGIGEEFEHD, GAJHCBEIAH, CGBBIEDBJB, HECDCDGIIC, EIECDIBCIH, JJJCCIIHJF, IJBDBFGCJH, BHIHCAJEDJ, CIGJIBGGJJ
 
 ```
 
@@ -651,9 +661,187 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y480, Y463, Y406, Y96, Y58, Y6, Y156, Y19, Y111, Y245
+10 samples: Y381, Y292, Y90, Y53, Y76, Y490, Y248, Y427, Y202, Y402
 
 ```
+
+
+
+### Using a TimestampSet to record the set of timestamps an element was active
+
+The code for this example is [TimestampSet](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/TimestampSet.java).
+
+This example demonstrates how the TimestampSet property can be used to maintain a set of the timestamps at which an element was seen active. In this example we record the timestamps to minute level accuracy, i.e. the seconds are ignored.
+
+##### Data schema
+This is our new data schema. The edge has a property called 'timestampSet'. This will store the TimestampSet object, which is actually a 'RBMBackedTimestampSet'.
+
+```json
+{
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "timestampSet": "timestamp.set"
+      }
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'timestamp.set'. This is a uk.gov.gchq.gaffer.time.RBMBackedTimestampSet object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        }
+      ]
+    },
+    "timestamp.set": {
+      "class": "uk.gov.gchq.gaffer.time.RBMBackedTimestampSet"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "class": "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the RBMBackedTimestampSet object. Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active.
+
+```json
+{
+  "types": {
+    "timestamp.set": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.time.binaryoperator.RBMBackedTimestampSetAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.time.serialisation.RBMBackedTimestampSetSerialiser"
+      }
+    }
+  }
+}
+```
+
+
+Only one edge is in the graph. This was added 25 times, and each time it had the 'timestampSet' property containing a randomly generated timestamp from 2017. Here is the Edge:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@7fd26ad8[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@1894593a[timestampSet=<uk.gov.gchq.gaffer.time.RBMBackedTimestampSet>uk.gov.gchq.gaffer.time.RBMBackedTimestampSet@14b0e127[timeBucket=MINUTE,timestamps=2017-01-08T07:29:00Z,2017-01-18T10:41:00Z,2017-01-19T01:36:00Z,2017-01-31T16:16:00Z,2017-02-02T08:06:00Z,2017-02-12T14:21:00Z,2017-02-15T22:01:00Z,2017-03-06T09:03:00Z,2017-03-21T18:09:00Z,2017-05-08T15:34:00Z,2017-05-10T19:39:00Z,2017-05-16T10:44:00Z,2017-05-23T10:02:00Z,2017-05-28T01:52:00Z,2017-06-24T23:50:00Z,2017-07-27T09:34:00Z,2017-08-05T02:11:00Z,2017-09-07T07:35:00Z,2017-10-01T12:52:00Z,2017-10-23T22:02:00Z,2017-10-27T04:12:00Z,2017-11-01T02:45:00Z,2017-12-11T16:38:00Z,2017-12-22T14:40:00Z,2017-12-24T08:00:00Z]]]
+
+```
+
+You can see the list of timestamps on the edge. We can also get just the earliest, latest and total number of timestamps using methods on the TimestampSet object to get the following results:
+
+```
+Edge A-B was first seen at 2017-01-08T07:29:00Z, last seen at 2017-12-24T08:00:00Z, and there were 25 timestamps it was active.
+
+```
+
+
+
+
+### Using a BoundedTimestampSet to record a sample of the set of timestamps an element was active
+
+The code for this example is [BoundedTimestampSet](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/BoundedTimestampSet.java).
+
+This example demonstrates how the BoundedTimestampSet property can be used to maintain a set of the timestamps at which an element was seen active. If this set becomes larger than a size specified by the user then a uniform random sample of the timestamps is maintained. In this example we record the timestamps to minute level accuracy, i.e. the seconds are ignored, and specify that at most 25 timestamps should be retained.
+
+##### Data schema
+This is our new data schema. The edge has a property called 'boundedTimestampSet'. This will store the BoundedTimestampSet object, which is actually a 'BoundedTimestampSet'.
+
+```json
+{
+  "edges": {
+    "red": {
+      "source": "vertex.string",
+      "destination": "vertex.string",
+      "directed": "false",
+      "properties": {
+        "boundedTimestampSet": "bounded.timestamp.set"
+      }
+    }
+  }
+}
+```
+
+
+##### Data types
+We have added a new data type - 'bounded.timestamp.set'. This is a uk.gov.gchq.gaffer.time.BoundedTimestampSet object.
+
+```json
+{
+  "types": {
+    "vertex.string": {
+      "class": "java.lang.String",
+      "validateFunctions": [
+        {
+          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        }
+      ]
+    },
+    "bounded.timestamp.set": {
+      "class": "uk.gov.gchq.gaffer.time.BoundedTimestampSet"
+    },
+    "false": {
+      "class": "java.lang.Boolean",
+      "validateFunctions": [
+        {
+          "class": "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
+        }
+      ]
+    }
+  }
+}
+```
+
+
+##### Store types
+Here we have added in the serialiser and aggregator for the BoundedTimestampSet object. Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active. Once the size of the set becomes larger than 25 then a uniform random sample of size at most 25 of the timestamps is maintained.
+
+```json
+{
+  "types": {
+    "bounded.timestamp.set": {
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.time.binaryoperator.BoundedTimestampSetAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.time.serialisation.BoundedTimestampSetSerialiser"
+      }
+    }
+  }
+}
+```
+
+
+There are two edges in the graph. Edge A-B was added 3 times, and each time it had the 'boundedTimestampSet' property containing a randomly generated timestamp from 2017. Edge A-C was added 1000 times, and each time it also had the 'boundedTimestampSet' property containing a randomly generated timestamp from 2017. Here are the edges:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@17d32e9b[source=A,destination=B,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@66f0548d[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>uk.gov.gchq.gaffer.time.BoundedTimestampSet@2e6f610d[timeBucket=MINUTE,state=NOT_FULL,maxSize=25,timestamps=2017-02-12T14:21:00Z,2017-03-21T18:09:00Z,2017-12-24T08:00:00Z]]]
+uk.gov.gchq.gaffer.data.element.Edge@10afe71a[source=A,destination=C,directed=false,group=red,properties=uk.gov.gchq.gaffer.data.element.Properties@741f8dbe[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>uk.gov.gchq.gaffer.time.BoundedTimestampSet@212dfd39[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-02-09T18:42:00Z,2017-03-15T10:54:00Z,2017-03-18T07:51:00Z,2017-03-28T12:34:00Z,2017-04-19T10:59:00Z,2017-05-27T03:33:00Z,2017-06-06T18:46:00Z,2017-06-07T06:31:00Z,2017-06-10T02:01:00Z,2017-06-20T10:57:00Z,2017-06-24T13:14:00Z,2017-06-29T03:09:00Z,2017-07-11T22:24:00Z,2017-07-13T01:04:00Z,2017-07-31T23:53:00Z,2017-08-09T23:01:00Z,2017-08-21T21:47:00Z,2017-09-04T05:01:00Z,2017-09-18T20:29:00Z,2017-10-07T19:04:00Z,2017-10-12T14:45:00Z,2017-11-25T21:14:00Z,2017-11-26T14:08:00Z,2017-12-14T21:09:00Z,2017-12-31T15:46:00Z]]]
+
+```
+
+You can see that edge A-B has the full list of timestamps on the edge, but edge A-C has a sample of the timestamps.
+
 
 
 

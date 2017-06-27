@@ -20,6 +20,7 @@ _This page has been generated from code. To make any changes please update the w
    1. [Visibilities](#visibilities)
    2. [Schemas](#schemas)
    3. [Jobs](#jobs)
+   4. [NamedOperations](#namedoperations)
 
 
 ## Introduction 
@@ -149,7 +150,9 @@ We've also updated the StoreTypes and specified that the visibility property is 
       }
     },
     "visibility": {
-      "serialiserClass": "uk.gov.gchq.gaffer.doc.dev.serialiser.VisibilitySerialiser",
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.doc.dev.serialiser.VisibilitySerialiser"
+      },
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.doc.dev.aggregator.VisibilityAggregator"
       }
@@ -234,8 +237,8 @@ final CloseableIterable<? extends Element> publicResults = graph.execute(getPubl
 If we rerun the query with a public user, we just get back the `public` edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@327bcebd[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@19c65cdc[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@1339e7aa[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@1fb669c3[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+uk.gov.gchq.gaffer.data.element.Edge@5a755cc1[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7ae42ce3[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+uk.gov.gchq.gaffer.data.element.Edge@63fbfaeb[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@602e0143[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
@@ -261,9 +264,9 @@ final CloseableIterable<? extends Element> privateResults = graph.execute(getPri
 If we rerun the query as the private user, we get back all of the edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@7164ca4c[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4f3bbf68[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
-uk.gov.gchq.gaffer.data.element.Edge@5be46f9d[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3f91b517[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@68702e03[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7a220c9a[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+uk.gov.gchq.gaffer.data.element.Edge@2c4d1ac[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7f0d96f2[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
+uk.gov.gchq.gaffer.data.element.Edge@545b995e[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@76a2ddf3[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+uk.gov.gchq.gaffer.data.element.Edge@524f3b3a[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@41e68d87[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
@@ -445,7 +448,7 @@ Here are some example Data Types
 ##### Store Types
 These fields are optional:
 
-- serialiserClass - the java class of the serialiser to use. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple Java types.
+- serialiser - an object that contains a field class which represents the java class of the serialiser to use, and potentially arguments depending on the serialiser. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple Java types.
 - aggregateFunction - the aggregate binary operator to use to aggregate/summarise/merge property values of the same type together.
 
 Here are some example Store Types
@@ -477,7 +480,9 @@ Here are some example Store Types
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
-      "serialiserClass": "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+      }
     }
   }
 }
@@ -499,17 +504,17 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
-      "directed" : "true",
+      "destination" : "junction",
       "source" : "junction",
-      "destination" : "junction"
+      "directed" : "true"
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
-      "directed" : "true",
+      "destination" : "junction",
       "source" : "road",
-      "destination" : "junction"
+      "directed" : "true"
     }
   },
   "entities" : {
@@ -525,18 +530,6 @@ Once the schema has been loaded into a graph the parent elements are merged into
     }
   },
   "types" : {
-    "junction" : {
-      "description" : "A road junction represented by a String.",
-      "class" : "java.lang.String"
-    },
-    "road" : {
-      "description" : "A road represented by a String.",
-      "class" : "java.lang.String"
-    },
-    "anyVertex" : {
-      "description" : "An String vertex - used for cardinalities",
-      "class" : "java.lang.String"
-    },
     "count.long" : {
       "validateFunctions" : [ {
         "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
@@ -550,13 +543,6 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "description" : "A long count that must be greater than or equal to 0.",
       "class" : "java.lang.Long"
-    },
-    "true" : {
-      "validateFunctions" : [ {
-        "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
-      } ],
-      "description" : "A simple boolean that must always be true.",
-      "class" : "java.lang.Boolean"
     },
     "date.earliest" : {
       "validateFunctions" : [ {
@@ -585,11 +571,32 @@ Once the schema has been loaded into a graph the parent elements are merged into
       "class" : "java.util.TreeSet"
     },
     "hllp" : {
+      "serialiser" : {
+        "class" : "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+      },
       "aggregateFunction" : {
         "class" : "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
-      "serialiserClass" : "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser",
       "class" : "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
+    },
+    "junction" : {
+      "description" : "A road junction represented by a String.",
+      "class" : "java.lang.String"
+    },
+    "road" : {
+      "description" : "A road represented by a String.",
+      "class" : "java.lang.String"
+    },
+    "anyVertex" : {
+      "description" : "An String vertex - used for cardinalities",
+      "class" : "java.lang.String"
+    },
+    "true" : {
+      "validateFunctions" : [ {
+        "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
+      } ],
+      "description" : "A simple boolean that must always be true.",
+      "class" : "java.lang.Boolean"
     }
   }
 }
@@ -746,7 +753,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@706c61df[jobId=816d575e-42c5-4d08-b197-c34c65306e3d,userId=user01,status=RUNNING,startTime=1497347233181,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@528c868[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@466276d8, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@5ce8d869]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@49e21a0c[jobId=0ae0a56f-2a73-4a3c-8d11-2d8f3f7ccc2b,userId=user01,status=RUNNING,startTime=1498573270208,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@503ecb24[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4c51cf28, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@6995bf68]],description=<null>]
 
 ```
 
@@ -764,7 +771,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@3e111fc5[jobId=816d575e-42c5-4d08-b197-c34c65306e3d,userId=user01,status=FINISHED,startTime=1497347233181,endTime=1497347233285,opChain=uk.gov.gchq.gaffer.operation.OperationChain@528c868[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@466276d8, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@5ce8d869]],description=<null>]
+uk.gov.gchq.gaffer.jobtracker.JobDetail@8e56e5e[jobId=0ae0a56f-2a73-4a3c-8d11-2d8f3f7ccc2b,userId=user01,status=FINISHED,startTime=1498573270208,endTime=1498573270303,opChain=uk.gov.gchq.gaffer.operation.OperationChain@503ecb24[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4c51cf28, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@6995bf68]],description=<null>]
 
 ```
 
@@ -787,11 +794,261 @@ final CloseableIterable<?> jobResults = graph.execute(new GetJobResults.Builder(
 and the results were:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@6e4566f1[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4b6e2263[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@1b7c473a[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5e4bd84a[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@648c94da[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@2a62b5bc[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@331acdad[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@41d426b5[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@f316aeb[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6aa3a905[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@a22cb6a[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5dd1c9f2[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
 
 ```
+
+
+
+
+### NamedOperations
+
+The code for this example is [NamedOperations](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/NamedOperations.java).
+
+This example explains how to configure your Gaffer Graph to allow named operations to be executed. Named operations enable encapsulation of
+an OperationChain into a new single NamedOperation. The NamedOperation can be added to OperationChains and executed, just like
+any other Operation. When run it executes the encapsulated OperationChain. There are various possible uses for NamedOperations:
+    * Making it simpler to run frequently used OperationChains
+    * In a controlled way, allowing specific OperationChains to be run by a user that would not normally have permission to run them.
+
+In addition to the NamedOperation there are a set of operations which manage named operations (AddNamedOperation, GetAllNamedOperations, DeleteNamedOperation).
+
+#### Configuration
+
+The Named operation management operations need to be registered by providing an Operations Declarations JSON file in your store.properties file.
+The Named operations declarations JSON file would need to look something like:
+
+
+```json
+{
+  "operations": [
+    {
+      "operation": "uk.gov.gchq.gaffer.named.operation.AddNamedOperation",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.named.operation.handler.AddNamedOperationHandler"
+      }
+    },
+    {
+      "operation": "uk.gov.gchq.gaffer.named.operation.NamedOperation",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.named.operation.handler.NamedOperationHandler"
+      }
+    },
+    {
+      "operation": "uk.gov.gchq.gaffer.named.operation.DeleteNamedOperation",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.named.operation.handler.DeleteNamedOperationHandler"
+      }
+    },
+    {
+      "operation": "uk.gov.gchq.gaffer.named.operation.GetAllNamedOperations",
+      "handler": {
+        "class": "uk.gov.gchq.gaffer.named.operation.handler.GetAllNamedOperationsHandler"
+      }
+    }
+  ]
+}
+```
+
+
+Then to register this file in your store.properties file you will need to add the following:
+
+```
+gaffer.store.operation.declarations=/path/to/NamedOperationDeclarations.json
+```
+
+If you are also adding Job handlers and need operations to export to and retrieve from a GafferResultCache you can just supply a comma separated list of operation declaration files:
+
+```
+gaffer.store.operation.declarations=/path/to/NamedOperationDeclarations,/path/to/ResultCacheExportOperations.json
+```
+
+The JSON files can either be placed on your file system or bundled as a resource in your JAR or WAR archive.
+
+You will also need to configure what cache to use for storing NamedOperations. The same cache is used for named operations and the job tracker.
+For example, to use the JCS cache service, add a dependency on the jcs-cache-service and set these store.properties:
+
+```xml
+<dependency>
+    <groupId>uk.gov.gchq.gaffer</groupId>
+    <artifactId>jcs-cache-service</artifactId>
+    <version>[gaffer.version]</version>
+</dependency>
+```
+
+```
+gaffer.cache.service.class=uk.gov.gchq.gaffer.cache.impl.JcsCacheService
+
+# Optionally provide custom cache properties
+gaffer.cache.config.file=/path/to/config/file
+```
+
+
+#### Using Named Operations
+OK, now for some examples of using NamedOperations.
+
+We will use the same basic schema and data from the first developer walkthrough.
+
+Start by creating your user instance and graph as you will have done previously:
+
+
+```java
+final User user = new User("user01");
+```
+
+
+```java
+final Graph graph = new Graph.Builder()
+        .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
+        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
+        .build();
+```
+
+Then add a named operation to the cache with the AddNamedOperation operation:
+
+
+```java
+final AddNamedOperation addOperation = new AddNamedOperation.Builder()
+        .operationChain(new OperationChain.Builder()
+                .first(new GetElements.Builder()
+                        .view(new View.Builder()
+                                .edge("RoadUse")
+                                .build())
+                        .build())
+                .then(new Limit.Builder<>().resultLimit(10).build())
+                .build())
+        .description("named operation limit query")
+        .name("2-limit")
+        .readAccessRoles("read-user")
+        .writeAccessRoles("write-user")
+        .overwrite()
+        .build();
+
+graph.execute(addOperation, user);
+```
+
+Then create a NamedOperation and execute it
+
+
+```java
+final NamedOperation<EntityId, CloseableIterable<? extends Element>> operation =
+        new NamedOperation.Builder<EntityId, CloseableIterable<? extends Element>>()
+                .name("2-limit")
+                .input(new EntitySeed("10"))
+                .build();
+```
+
+
+```java
+final CloseableIterable<? extends Element> results = graph.execute(operation, user);
+```
+
+The results are:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@1199fe66[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@614df0a4[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@1fdf1c5[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@2d96543c[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@73a2e526[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7d64e326[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+
+```
+
+NamedOperations can take parameters, to allow the OperationChain executed to be configured. The parameter could be as
+simple as specifying the resultLimit on a Limit operation, but specify a custom view to use in an operation, or the input to an operation.
+When adding a NamedOperation with parameters the operation chain must be specified as a JSON string, with
+parameter names enclosed '${' and '}'. For each parameter, a ParameterDetail object must be created which gives a description, a class type
+and an optional default for the Parameter, and also indicates whether the parameter must be provided (ie. there is no default).
+
+The following code adds a NamedOperation with a 'limitParam' parameter that allows the result limit for the OperationChain to be set:
+
+
+```java
+String opChainString = "{" +
+        "  \"operations\" : [ {" +
+        "    \"class\" : \"uk.gov.gchq.gaffer.operation.impl.get.GetElements\"," +
+        "    \"view\" : {" +
+        "      \"edges\" : {" +
+        "        \"RoadUse\" : { }" +
+        "      }," +
+        "      \"entities\" : { }" +
+        "    }" +
+        "  }, {" +
+        "    \"class\" : \"uk.gov.gchq.gaffer.operation.impl.Limit\"," +
+        "    \"resultLimit\" : \"${limitParam}\"" +
+        "  } ]" +
+        "}";
+
+ParameterDetail param = new ParameterDetail.Builder()
+        .defaultValue(1L)
+        .description("Limit param")
+        .valueClass(Long.class)
+        .build();
+Map<String, ParameterDetail> paramDetailMap = Maps.newHashMap();
+paramDetailMap.put("limitParam", param);
+
+final AddNamedOperation addOperationWithParams = new AddNamedOperation.Builder()
+        .operationChain(opChainString)
+        .description("named operation limit query")
+        .name("custom-limit")
+        .readAccessRoles("read-user")
+        .writeAccessRoles("write-user")
+        .parameters(paramDetailMap)
+        .overwrite()
+        .build();
+
+graph.execute(addOperationWithParams, user);
+```
+
+A NamedOperation can then be created, with a value provided for the 'limitParam' parameter:
+
+
+```java
+Map<String, Object> paramMap = Maps.newHashMap();
+paramMap.put("limitParam", 3L);
+
+final NamedOperation<EntityId, CloseableIterable<? extends Element>> operationWithParams =
+        new NamedOperation.Builder<EntityId, CloseableIterable<? extends Element>>()
+                .name("custom-limit")
+                .input(new EntitySeed("10"))
+                .parameters(paramMap)
+                .build();
+```
+
+and executed:
+
+
+```java
+final CloseableIterable<? extends Element> namedOperationResults = graph.execute(operationWithParams, user);
+```
+
+giving these results:
+
+```
+uk.gov.gchq.gaffer.data.element.Edge@5fe1ce85[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@604c5de8[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@37091312[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@66fdec9[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+uk.gov.gchq.gaffer.data.element.Edge@57abad67[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@550a1967[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+
+```
+
+Details of all available NamedOperations can be fetched using the GetAllNamedOperations operation:
+
+
+```java
+final CloseableIterable<NamedOperationDetail> details = graph.execute(new GetAllNamedOperations(), user);
+```
+
+That gives the following results:
+
+uk.gov.gchq.gaffer.named.operation.NamedOperationDetail@4e08cad6[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10}]},readAccessRoles=[read-user],writeAccessRoles=[write-user],parameters=<null>]
+
+
+
+
+
+
+
+
 
 
 
