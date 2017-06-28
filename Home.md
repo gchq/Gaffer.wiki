@@ -8,7 +8,7 @@
   * [Proxy Store](https://github.com/gchq/Gaffer/wiki/Proxy-Store-User-Guide)
 * Core Components
   * [Serialisation](https://github.com/gchq/Gaffer/wiki/Serialisation)
-  * [Data](https://github.com/gchq/Gaffer/wiki/Data)
+  * [Data (Functions and Predicates)](https://github.com/gchq/Gaffer/wiki/Data)
   * [Operations](https://github.com/gchq/Gaffer/wiki/Operations)
   * [Store](https://github.com/gchq/Gaffer/wiki/Store)
   * [Graph](https://github.com/gchq/Gaffer/wiki/Graph)
