@@ -117,7 +117,7 @@ You need to provide a View to override the groupBy fields for all the element gr
 #### My queries are returning duplicate results - why and how can I deduplicate them?
 For example, if you have a Graph containing the Edge A-B and you do a GetElements with a large number of seeds, with the first seed A and the last seed B, then you will get the Edge A-B back twice. This is because Gaffer stores lazily return the results for your query to avoid loading all the results into memory so it will not realise the A-B has been queried for twice.
 
-You can deduplicate your results in memory using the [ToSet](https://github.com/gchq/Gaffer/wiki/Operation-examples#toset-example) operation. But, be careful not only use this when you have a small number of results. It might be worth also using the [Limit](https://github.com/gchq/Gaffer/wiki/Operation-examples#limit-example) operation prior to ToSet to ensure you don't run out of memory.
+You can deduplicate your results in memory using the [ToSet](https://github.com/gchq/Gaffer/wiki/Operation-examples#toset-example) operation. But, be careful to only use this when you have a small number of results. It might be worth also using the [Limit](https://github.com/gchq/Gaffer/wiki/Operation-examples#limit-example) operation prior to ToSet to ensure you don't run out of memory.
 
 e.g: 
 
