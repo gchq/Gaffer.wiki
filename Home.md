@@ -11,6 +11,7 @@
   * [Data](https://github.com/gchq/Gaffer/wiki/Data)
   * [Operations](https://github.com/gchq/Gaffer/wiki/Operations)
   * [Store](https://github.com/gchq/Gaffer/wiki/Store)
+  * [Graph](https://github.com/gchq/Gaffer/wiki/Graph)
   * [Road Traffic Example](https://github.com/gchq/Gaffer/wiki/Road-Traffic-Example)
 * [Ways of Working](https://github.com/gchq/Gaffer/wiki/Ways-of-Working)
 * [Javadoc](http://gchq.github.io/Gaffer)
