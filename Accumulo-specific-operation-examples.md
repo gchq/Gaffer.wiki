@@ -76,9 +76,9 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@509547fe[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@ce3aca0[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@69eff89d[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@620c693[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@42c82a05[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7c620b6f[count=<java.lang.Integer>1]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -169,8 +169,8 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@7e9d7744[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@4ddaacb1[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@4fbbc2ac[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@3708e83e[count=<java.lang.Integer>3]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -235,21 +235,21 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@51977ed4[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3ee4783b[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@18a5afcd[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@13afe6e4[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@79244b9b[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@641cc124[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Entity@51f2d1ad[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@3d8685b1[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@66a57909[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@64329118[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Edge@238a5b8a[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@2aa8e947[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@6708b02a[source=2,destination=5,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@17424782[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@66e518eb[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@b6a37a1[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Entity@29414f06[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2c3a63fb[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Edge@62d604d7[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@38dbf013[count=<java.lang.Integer>4]]
-uk.gov.gchq.gaffer.data.element.Edge@1bc1b171[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@641b2c49[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Entity@36b97ca1[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@5105590d[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@47592065[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7a1d35a3[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@73c1235[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@7c8aeeee[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@725eb312[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@617d30d7[count=<java.lang.Integer>4]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
+Edge[source=3,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>4]]
+Edge[source=2,destination=3,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>2]]
+Entity[vertex=4,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=3,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>4]]
 ```
 -----------------------------------------------
 
@@ -295,6 +295,7 @@ As JSON:
         "source" : 4,
         "destination" : 5,
         "directedType" : "EITHER",
+        "matchedVertex" : "SOURCE",
         "class" : "uk.gov.gchq.gaffer.operation.data.EdgeSeed"
       }
     }
@@ -305,11 +306,11 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@7f00912e[vertex=4,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@79f3d49b[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@36536973[source=1,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@5a6b2ad1[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@21195953[source=2,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@46a906e7[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@6b1cf7b0[source=3,destination=4,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@68a265a0[count=<java.lang.Integer>4]]
-uk.gov.gchq.gaffer.data.element.Entity@39a6a26[vertex=5,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@d8aca8c[count=<java.lang.Integer>3]]
+Entity[vertex=4,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=3,destination=4,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>4]]
+Entity[vertex=5,group=entity,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -369,11 +370,11 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@41a3a7b1[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@2bffbf34[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@26a30947[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@4b269165[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Entity@1764399f[vertex=3,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@41342258[count=<java.lang.Integer>2]]
-uk.gov.gchq.gaffer.data.element.Entity@7fe3f208[vertex=2,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@b1e928[count=<java.lang.Integer>1]]
-uk.gov.gchq.gaffer.data.element.Edge@362f9060[source=2,destination=3,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@56e9421f[count=<java.lang.Integer>2]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
+Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 ```
 -----------------------------------------------
 
@@ -462,11 +463,9 @@ As JSON:
 Result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@639b34f4[vertex=1,group=entity,properties=uk.gov.gchq.gaffer.data.element.Properties@443e4970[count=<java.lang.Integer>3]]
-uk.gov.gchq.gaffer.data.element.Edge@447dfac0[source=1,destination=2,directed=true,group=edge,properties=uk.gov.gchq.gaffer.data.element.Properties@37c71eb1[count=<java.lang.Integer>3]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
-
-
 
 

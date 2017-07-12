@@ -237,8 +237,8 @@ final CloseableIterable<? extends Element> publicResults = graph.execute(getPubl
 If we rerun the query with a public user, we just get back the `public` edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@5a755cc1[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7ae42ce3[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@63fbfaeb[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@602e0143[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
@@ -264,13 +264,47 @@ final CloseableIterable<? extends Element> privateResults = graph.execute(getPri
 If we rerun the query as the private user, we get back all of the edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@2c4d1ac[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7f0d96f2[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
-uk.gov.gchq.gaffer.data.element.Edge@545b995e[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@76a2ddf3[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@524f3b3a[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@41e68d87[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
+Edge[source=23,destination=24,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[visibility=<java.lang.String>private,count=<java.lang.Long>2]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[visibility=<java.lang.String>public,count=<java.lang.Long>3]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[visibility=<java.lang.String>public,count=<java.lang.Long>1]]
 
 ```
 
+
 Here we performed a query with just 2 seeds. You can provide as many seeds here as you like and the Gaffer store will handle it for you, batching them up if required.
+
+The visibility property as defined by the visibilityProperty field in the Schema is special case of a groupBy property.
+- When ingest aggregation is carried out the visibilityProperty is treated as groupBy property.
+- When query aggregation is carried out the visibilityProperty is no longer treated as a groupBy property.
+
+
+To further demonstrate this here is another example:
+
+You add these Edges:
+```
+1 -> 2   count = 1, visibility = "public"
+1 -> 2   count = 2, visibility = "public"
+1 -> 2   count = 10, visibility = "private"
+1 -> 2   count = 20, visibility = "private"
+```
+
+These are persisted keeping the Edges with different visibilities separate, you can see the counts have been aggregated as they are not a groupBy property:
+```
+1 -> 2   count = 3, visibility = "public"
+1 -> 2   count = 30, visibility = "private"
+```
+
+Then if a user with just "public" access to the system does a query they will just get back:
+```
+1 -> 2   count = 3, visibility = "public"
+```
+
+A user with "private" access, who by definition can also see "public" data, will get back both edges aggregated together:
+```
+1 -> 2   count = 33, visibility = "private"
+```
+
+
 
 
 
@@ -332,6 +366,17 @@ Here is an example of a Data Schema
       "groupBy": [
         "startDate",
         "endDate"
+      ],
+      "validateFunctions": [
+        {
+          "selection": [
+            "startDate",
+            "endDate"
+          ],
+          "predicate": {
+            "class": "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          }
+        }
       ]
     },
     "RoadHasJunction": {
@@ -504,16 +549,22 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
-      "destination" : "junction",
       "source" : "junction",
-      "directed" : "true"
+      "destination" : "junction",
+      "directed" : "true",
+      "validateFunctions" : [ {
+        "predicate" : {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+        },
+        "selection" : [ "startDate", "endDate" ]
+      } ]
     },
     "RoadHasJunction" : {
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
-      "destination" : "junction",
       "source" : "road",
+      "destination" : "junction",
       "directed" : "true"
     }
   },
@@ -530,6 +581,18 @@ Once the schema has been loaded into a graph the parent elements are merged into
     }
   },
   "types" : {
+    "junction" : {
+      "description" : "A road junction represented by a String.",
+      "class" : "java.lang.String"
+    },
+    "road" : {
+      "description" : "A road represented by a String.",
+      "class" : "java.lang.String"
+    },
+    "anyVertex" : {
+      "description" : "An String vertex - used for cardinalities",
+      "class" : "java.lang.String"
+    },
     "count.long" : {
       "validateFunctions" : [ {
         "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
@@ -543,6 +606,13 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "description" : "A long count that must be greater than or equal to 0.",
       "class" : "java.lang.Long"
+    },
+    "true" : {
+      "validateFunctions" : [ {
+        "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
+      } ],
+      "description" : "A simple boolean that must always be true.",
+      "class" : "java.lang.Boolean"
     },
     "date.earliest" : {
       "validateFunctions" : [ {
@@ -578,25 +648,6 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "class" : "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
       "class" : "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
-    },
-    "junction" : {
-      "description" : "A road junction represented by a String.",
-      "class" : "java.lang.String"
-    },
-    "road" : {
-      "description" : "A road represented by a String.",
-      "class" : "java.lang.String"
-    },
-    "anyVertex" : {
-      "description" : "An String vertex - used for cardinalities",
-      "class" : "java.lang.String"
-    },
-    "true" : {
-      "validateFunctions" : [ {
-        "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
-      } ],
-      "description" : "A simple boolean that must always be true.",
-      "class" : "java.lang.Boolean"
     }
   }
 }
@@ -657,6 +708,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations JSON 
       "operation": "uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache",
       "handler": {
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.ExportToGafferResultCacheHandler",
+        "graphId": "resultCacheGraph",
         "timeToLive": 86400000,
         "storePropertiesPath": "cache-store.properties",
         "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
@@ -666,6 +718,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations JSON 
       "operation": "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
       "handler": {
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.GetGafferResultCacheExportHandler",
+        "graphId": "resultCacheGraph",
         "timeToLive": 86400000,
         "storePropertiesPath": "cache-store.properties",
         "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
@@ -699,7 +752,6 @@ gaffer.store.class=uk.gov.gchq.gaffer.accumulostore.MockAccumuloStore
 gaffer.store.properties.class=uk.gov.gchq.gaffer.accumulostore.AccumuloProperties
 accumulo.instance=someInstanceName
 accumulo.zookeepers=aZookeeper
-accumulo.table=gafferResultCache
 accumulo.user=user01
 accumulo.password=password
 gaffer.store.job.executor.threads=1
@@ -723,6 +775,7 @@ final User user = new User("user01");
 
 ```java
 final Graph graph = new Graph.Builder()
+        .graphId("graph1")
         .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
@@ -753,7 +806,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@49e21a0c[jobId=0ae0a56f-2a73-4a3c-8d11-2d8f3f7ccc2b,userId=user01,status=RUNNING,startTime=1498573270208,endTime=<null>,opChain=uk.gov.gchq.gaffer.operation.OperationChain@503ecb24[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4c51cf28, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@6995bf68]],description=<null>]
+JobDetail[jobId=2da4b8fc-98c2-4328-b1d9-01e5ae2eddff,userId=user01,status=RUNNING,startTime=1499870784607,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -771,7 +824,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-uk.gov.gchq.gaffer.jobtracker.JobDetail@8e56e5e[jobId=0ae0a56f-2a73-4a3c-8d11-2d8f3f7ccc2b,userId=user01,status=FINISHED,startTime=1498573270208,endTime=1498573270303,opChain=uk.gov.gchq.gaffer.operation.OperationChain@503ecb24[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@4c51cf28, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@6995bf68]],description=<null>]
+JobDetail[jobId=2da4b8fc-98c2-4328-b1d9-01e5ae2eddff,userId=user01,status=FINISHED,startTime=1499870784607,endTime=1499870784801,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -794,9 +847,9 @@ final CloseableIterable<?> jobResults = graph.execute(new GetJobResults.Builder(
 and the results were:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@331acdad[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@41d426b5[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@f316aeb[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6aa3a905[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@a22cb6a[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5dd1c9f2[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
 
 ```
 
@@ -901,6 +954,7 @@ final User user = new User("user01");
 
 ```java
 final Graph graph = new Graph.Builder()
+        .graphId("graph1")
         .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
@@ -948,9 +1002,9 @@ final CloseableIterable<? extends Element> results = graph.execute(operation, us
 The results are:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@1199fe66[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@614df0a4[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@1fdf1c5[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@2d96543c[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@73a2e526[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7d64e326[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
 
 ```
 
@@ -1025,9 +1079,9 @@ final CloseableIterable<? extends Element> namedOperationResults = graph.execute
 giving these results:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@5fe1ce85[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@604c5de8[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@37091312[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@66fdec9[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@57abad67[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@550a1967[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
 
 ```
 
@@ -1040,16 +1094,7 @@ final CloseableIterable<NamedOperationDetail> details = graph.execute(new GetAll
 
 That gives the following results:
 
-uk.gov.gchq.gaffer.named.operation.NamedOperationDetail@4e08cad6[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10}]},readAccessRoles=[read-user],writeAccessRoles=[write-user],parameters=<null>]
-
-
-
-
-
-
-
-
-
+NamedOperationDetail[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
 
 
 

@@ -307,13 +307,13 @@ for (final String line : IOUtils.readLines(StreamUtil.openStream(getClass(), "Ro
 This produces these edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@75a1cd57[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3d012ddd[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@161cd475[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@532760d8[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@57fa26b7[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5f8ed237[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@2f410acf[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@47089e5f[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@4141d797[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@68f7aae2[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@4f47d241[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4c3e4790[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@38cccef[source=28,destination=27,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5679c6c6[count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
 
 ```
 
@@ -324,6 +324,7 @@ The next thing we do is create an instance of a Gaffer [Graph](http://gchq.githu
 
 ```java
 final Graph graph = new Graph.Builder()
+        .graphId("graph1")
         .addSchemas(StreamUtil.openStreams(getClass(), "RoadUse/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
@@ -337,12 +338,10 @@ Here is the StoreProperties file:
 
 
 ```properties
-
 gaffer.store.class=uk.gov.gchq.gaffer.accumulostore.SingleUseMockAccumuloStore
 gaffer.store.properties.class=uk.gov.gchq.gaffer.accumulostore.AccumuloProperties
 accumulo.instance=someInstanceName
 accumulo.zookeepers=aZookeeper
-accumulo.table=table1
 accumulo.user=user01
 accumulo.password=password
 gaffer.cache.service.class=uk.gov.gchq.gaffer.cache.impl.JcsCacheService
@@ -398,8 +397,8 @@ In this example we've taken some simple pairs of integers in a file and, using a
 Then we loaded the Edges into a Gaffer Graph backed by a MockAccumuloStore and returned only the Edges containing the Vertex `”10”`. In our DataSchema we specified that we should sum the "count" property on Edges of the same Group between the same pair of Vertices. We get the following Edges returned, with their "counts" summed:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@1869fbd2[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6af9fcb2[count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@6cce16f4[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7efaad5a[count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
 
 ```
 
@@ -486,27 +485,27 @@ public class RoadAndRoadUseElementGenerator implements OneToManyElementGenerator
 Here are the generated edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@a4add54[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@141e5bef[]]
-uk.gov.gchq.gaffer.data.element.Edge@5f9be66c[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@3abada5a[]]
-uk.gov.gchq.gaffer.data.element.Edge@66c61024[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@61fe30[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@c9d0d6[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@6ccdb29f[]]
-uk.gov.gchq.gaffer.data.element.Edge@3adcc812[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@35432107[]]
-uk.gov.gchq.gaffer.data.element.Edge@7b420819[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@7a1a14a4[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@265adfad[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@a3d9978[]]
-uk.gov.gchq.gaffer.data.element.Edge@61544ae6[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@4b41dd5c[]]
-uk.gov.gchq.gaffer.data.element.Edge@3b96c42e[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@5d066c7d[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@1e461e41[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@5ba88be8[]]
-uk.gov.gchq.gaffer.data.element.Edge@56928307[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@3899782c[]]
-uk.gov.gchq.gaffer.data.element.Edge@1603cd68[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@9ebe38b[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@4b23c30a[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@38089a5a[]]
-uk.gov.gchq.gaffer.data.element.Edge@30e868be[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@66c92293[]]
-uk.gov.gchq.gaffer.data.element.Edge@332796d3[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4f0100a7[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@3cdf2c61[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@13ad5cd3[]]
-uk.gov.gchq.gaffer.data.element.Edge@1c33c17b[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@5bf0fe62[]]
-uk.gov.gchq.gaffer.data.element.Edge@1e097d59[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@673be18f[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@6581dc0a[source=M5,destination=28,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@39de3d36[]]
-uk.gov.gchq.gaffer.data.element.Edge@6ce86ce1[source=M5,destination=27,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@54e7df6a[]]
-uk.gov.gchq.gaffer.data.element.Edge@3fed2870[source=28,destination=27,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@77128536[count=<java.lang.Long>1]]
+Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=28,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=27,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
 
 ```
 
@@ -519,9 +518,9 @@ This time we'll run 2 queries using [GetElements](http://gchq.github.io/Gaffer/u
 The first one is exactly the same as last time. We ask for all of the Edges containing the Vertex "10". The result is:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@13330ac6[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@539d019[count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@39a2bb97[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3ad2e17[count=<java.lang.Long>1]]
-uk.gov.gchq.gaffer.data.element.Edge@8c3619e[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@4331d187[]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
+Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
 
 ```
 
@@ -542,7 +541,7 @@ final CloseableIterable<? extends Element> redResults = graph.execute(getRelated
 and only get the "RoadHasJunction" Edges containing Vertex "10":
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@4b79ac84[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@53941c2f[]]
+Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
 
 ```
 
@@ -562,8 +561,8 @@ We will use the same schema and data as the previous example.
 If we query for the RoadUse Edges containing vertex `”10”` we get these Edges back with the counts aggregated:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@79517588[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3a0baae5[count=<java.lang.Long>3]]
-uk.gov.gchq.gaffer.data.element.Edge@7ac0e420[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@289710d9[count=<java.lang.Long>1]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[count=<java.lang.Long>1]]
 
 ```
 
@@ -593,7 +592,7 @@ Our ViewElementDefinition allows us to perform post Aggregation filtering using 
 If we run the query, we now get only those vertex `”10”` Edges where the `”count”` > 2:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@5143c662[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@77825085[count=<java.lang.Long>3]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3]]
 
 ```
 
@@ -645,8 +644,8 @@ final CloseableIterable<? extends Element> resultsWithDescription = graph.execut
 This produces the following result:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@6127a7e[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6bbe2511[count=<java.lang.Long>3,description=<java.lang.String>3 vehicles have travelled between junction 10 and junction 11]]
-uk.gov.gchq.gaffer.data.element.Edge@495fac5f[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@76012793[count=<java.lang.Long>1,description=<java.lang.String>1 vehicles have travelled between junction 11 and junction 10]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3,description=<java.lang.String>3 vehicles have travelled between junction 10 and junction 11]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[count=<java.lang.Long>1,description=<java.lang.String>1 vehicles have travelled between junction 11 and junction 10]]
 
 ```
 
@@ -904,11 +903,11 @@ final CloseableIterable<? extends Element> roadUseElements = graph.execute(getAl
 All edges:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@5911e990[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@31000e60[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@24d09c1[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@54c62d71[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@65045a87[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@47f4e407[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@2d1dee39[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@48d5f34e[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@fc258b1[source=28,destination=27,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@6ff65192[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
 
 ```
 
@@ -935,10 +934,10 @@ final CloseableIterable<? extends Element> edgesSummarised = graph.execute(edges
 The summarised edges are as follows:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@50ecde95[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@35a9782c[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>3,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@70a36a66[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@45815ffc[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@732f29af[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@d3957fe[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@6622fc65[source=28,destination=27,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@299321e2[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>3,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
 
 ```
 
@@ -968,7 +967,7 @@ final CloseableIterable<? extends Element> edgesSummarisedInTimeWindow = graph.e
 The time window summaries are:
 
 ```
-uk.gov.gchq.gaffer.data.element.Edge@71cf1b07[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@615091b8[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
 
 ```
 
@@ -1005,6 +1004,17 @@ This is our new data schema. You can we we have added a Cardinality Entity. This
       "groupBy": [
         "startDate",
         "endDate"
+      ],
+      "validateFunctions": [
+        {
+          "selection": [
+            "startDate",
+            "endDate"
+          ],
+          "predicate": {
+            "class": "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          }
+        }
       ]
     },
     "RoadHasJunction": {
@@ -1144,30 +1154,30 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
 Here are all the edges loaded into the graph (unfortunately the HyperLogLogPlus class we are using for the cardinaltity doesn't have a toString method, so just ignore that for now):
 
 ```
-uk.gov.gchq.gaffer.data.element.Entity@333dd51e[vertex=10,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@52d645b1[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7c1e2a2d,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@2cc3ad05[vertex=10,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@710b18a6[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2101b44a,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Edge@119020fb[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@3d9f6567[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@c055c54[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@25e2ab5a[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Entity@73173f63[vertex=11,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@55562aa9[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@35e5d0e5,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@7e276594[vertex=11,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@3401a114[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@655ef322,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Edge@5066d65f[source=11,destination=10,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@4233e892[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Entity@3ecd267f[vertex=23,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@58ffcbd7[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@77d2e85,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@6bb2d00b[vertex=23,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@3c9bfddc[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@555cf22,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Edge@1a9c38eb[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@319bc845[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Entity@2f4205be[vertex=24,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@54e22bdd[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4c5474f5,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@544820b7[vertex=24,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@6b98a075[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3bd418e4,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Entity@3569fc08[vertex=27,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@20b12f8a[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2e61d218,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@2e554a3b[vertex=27,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@54a67a45[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@e84a8e1,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Entity@56aaaecd[vertex=28,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@522a32b1[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7d42c224,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-uk.gov.gchq.gaffer.data.element.Entity@5e01a982[vertex=28,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@5ddea849[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@35390ee3,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Edge@5ee2b6f9[source=28,destination=27,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@23d1e5d0[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Entity@58fb7731[vertex=M5,group=Cardinality,properties=uk.gov.gchq.gaffer.data.element.Properties@13e547a9[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@704f1591,count=<java.lang.Long>14,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-uk.gov.gchq.gaffer.data.element.Edge@3fb6cf60[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@37ddb69a[]]
-uk.gov.gchq.gaffer.data.element.Edge@349c1daf[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@dfddc9a[]]
-uk.gov.gchq.gaffer.data.element.Edge@4b9df8a[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@5e8ac0e1[]]
-uk.gov.gchq.gaffer.data.element.Edge@aafcffa[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@6955cb39[]]
-uk.gov.gchq.gaffer.data.element.Edge@235a0c16[source=M5,destination=27,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@2b5f4d54[]]
-uk.gov.gchq.gaffer.data.element.Edge@5f7b97da[source=M5,destination=28,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@18b0930f[]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2002348,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5911e990,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@31000e60,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1d470d0,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@24d09c1,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@54c62d71,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65045a87,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@47f4e407,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2d1dee39,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@48d5f34e,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@fc258b1,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6ff65192,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Entity[vertex=M5,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2dd80673,count=<java.lang.Long>14,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=27,directed=true,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=28,directed=true,group=RoadHasJunction,properties=Properties[]]
 
 ```
 
@@ -1353,14 +1363,14 @@ The export operations will export the currently result and pass the result onto 
 The result is the full set of traversed Edges:
 
 ```csv
-uk.gov.gchq.gaffer.data.element.Edge@5e81e5ac[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@4189d70b[]]
-uk.gov.gchq.gaffer.data.element.Edge@3fa2213[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@3e7634b9[]]
-uk.gov.gchq.gaffer.data.element.Edge@6f0b0a5e[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@6035b93b[]]
-uk.gov.gchq.gaffer.data.element.Edge@320de594[source=M5,destination=24,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@3dd1dc90[]]
-uk.gov.gchq.gaffer.data.element.Edge@abf688e[source=M5,destination=27,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@478ee483[]]
-uk.gov.gchq.gaffer.data.element.Edge@1a7288a3[source=M5,destination=28,directed=true,group=RoadHasJunction,properties=uk.gov.gchq.gaffer.data.element.Properties@2974f221[]]
-uk.gov.gchq.gaffer.data.element.Edge@58fe0499[source=10,destination=11,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@686449f9[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
-uk.gov.gchq.gaffer.data.element.Edge@665df3c6[source=23,destination=24,directed=true,group=RoadUse,properties=uk.gov.gchq.gaffer.data.element.Properties@68b6f0d6[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
+Edge[source=M5,destination=10,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=11,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=23,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=24,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=27,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=M5,destination=28,directed=true,matchedVertex=SOURCE,group=RoadHasJunction,properties=Properties[]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=23,destination=24,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
 
 ```
 
@@ -1770,8 +1780,8 @@ This can also be written in JSON for performing the query via the REST API:
               "class" : "uk.gov.gchq.gaffer.function.FreqMapExtractor",
               "key" : "BUS"
             },
-            "selection" : [ "countByVehicleType" ],
-            "projection" : [ "busCount" ]
+            "projection" : [ "busCount" ],
+            "selection" : [ "countByVehicleType" ]
           } ]
         }
       },
@@ -1809,6 +1819,4 @@ M32:2,1411
 
 The full road traffic example project can be found in [Road Traffic Example](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/README.md). 
 At this point it might be a good idea to follow the documentation in that README to start up a Gaffer REST API and UI backed with the road traffic graph.
-
-
 
