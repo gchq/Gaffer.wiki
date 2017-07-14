@@ -578,7 +578,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=448ea575-c863-4e4f-8c7b-bc2d24852aac,userId=user01,status=RUNNING,startTime=1499870802490,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@42d094d7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@3a5682f4, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6c8826f7, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@70308c8a]]]
+JobDetail[jobId=1cc13e03-0164-45c6-9f05-cd889ec553d1,userId=user01,status=RUNNING,startTime=1500045828321,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@42d094d7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@3a5682f4, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6c8826f7, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@70308c8a]]]
 ```
 -----------------------------------------------
 
@@ -614,7 +614,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "448ea575-c863-4e4f-8c7b-bc2d24852aac",
+    "jobId" : "1cc13e03-0164-45c6-9f05-cd889ec553d1",
     "key" : "ALL"
   } ]
 }
@@ -1596,8 +1596,8 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=e772821d-10bf-40ab-a074-2ded377d31c4,userId=UNKNOWN,status=FINISHED,startTime=1499870803539,endTime=1499870803540,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@14fadf3b, uk.gov.gchq.gaffer.operation.impl.add.AddElements@167b0d35]]]
-JobDetail[jobId=670f106a-a412-4b8d-bc68-7edf0e2bd952,userId=user01,status=RUNNING,startTime=1499870803541,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@323e61d1]]]
+JobDetail[jobId=e5898aca-65ef-45e8-b7c9-72a5e1e416aa,userId=UNKNOWN,status=FINISHED,startTime=1500045829311,endTime=1500045829312,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@14fadf3b, uk.gov.gchq.gaffer.operation.impl.add.AddElements@167b0d35]]]
+JobDetail[jobId=f46a78a9-f774-41a6-b3be-6cd543aefd2f,userId=user01,status=RUNNING,startTime=1500045829315,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@323e61d1]]]
 ```
 -----------------------------------------------
 
@@ -2233,7 +2233,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=220a2653-476f-408e-a1fc-64924c371f81,userId=user01,status=RUNNING,startTime=1499870803889,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@21ee21f2, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@368d3f5c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@1aea598c, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4bcfd619]]]
+JobDetail[jobId=c1468cc4-7b52-49a5-a3d5-0e12cd2bc7e1,userId=user01,status=RUNNING,startTime=1500045829664,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@21ee21f2, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@368d3f5c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@1aea598c, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4bcfd619]]]
 ```
 -----------------------------------------------
 
@@ -2269,7 +2269,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "220a2653-476f-408e-a1fc-64924c371f81",
+    "jobId" : "c1468cc4-7b52-49a5-a3d5-0e12cd2bc7e1",
     "key" : "ALL"
   } ]
 }
@@ -2448,7 +2448,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=1ebe203f-6f77-453c-bdb9-37743f55a55f,userId=user01,status=RUNNING,startTime=1499870804312,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
+JobDetail[jobId=fa8dc210-e0fd-4ef7-81ad-f2a432251216,userId=user01,status=RUNNING,startTime=1500045830064,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
 ```
 -----------------------------------------------
 
@@ -2481,14 +2481,14 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails",
-  "jobId" : "1ebe203f-6f77-453c-bdb9-37743f55a55f"
+  "jobId" : "fa8dc210-e0fd-4ef7-81ad-f2a432251216"
 }
 ```
 
 Result:
 
 ```
-JobDetail[jobId=1ebe203f-6f77-453c-bdb9-37743f55a55f,userId=user01,status=FINISHED,startTime=1499870804312,endTime=1499870804312,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
+JobDetail[jobId=fa8dc210-e0fd-4ef7-81ad-f2a432251216,userId=user01,status=FINISHED,startTime=1500045830064,endTime=1500045830064,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
 ```
 -----------------------------------------------
 
@@ -2532,7 +2532,7 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobResults",
-  "jobId" : "ac0ceaff-ceea-4d3d-8200-bbfaeb184e4d"
+  "jobId" : "7ec372ef-4c9e-4f8d-9834-6ac847e20632"
 }
 ```
 
@@ -4725,4 +4725,7 @@ Result:
 5
 ```
 -----------------------------------------------
+
+
+
 

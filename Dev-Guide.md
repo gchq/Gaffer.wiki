@@ -549,9 +549,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       },
       "groupBy" : [ "startDate", "endDate" ],
       "description" : "A directed edge representing vehicles moving from junction A to junction B.",
+      "directed" : "true",
       "source" : "junction",
       "destination" : "junction",
-      "directed" : "true",
       "validateFunctions" : [ {
         "predicate" : {
           "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
@@ -563,9 +563,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
+      "directed" : "true",
       "source" : "road",
-      "destination" : "junction",
-      "directed" : "true"
+      "destination" : "junction"
     }
   },
   "entities" : {
@@ -806,7 +806,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-JobDetail[jobId=2da4b8fc-98c2-4328-b1d9-01e5ae2eddff,userId=user01,status=RUNNING,startTime=1499870784607,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=3feb89d4-8928-4ba5-8d3e-a03e5c3ece7a,userId=user01,status=RUNNING,startTime=1500045810552,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -824,7 +824,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-JobDetail[jobId=2da4b8fc-98c2-4328-b1d9-01e5ae2eddff,userId=user01,status=FINISHED,startTime=1499870784607,endTime=1499870784801,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=3feb89d4-8928-4ba5-8d3e-a03e5c3ece7a,userId=user01,status=FINISHED,startTime=1500045810552,endTime=1500045810673,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -1095,6 +1095,15 @@ final CloseableIterable<NamedOperationDetail> details = graph.execute(new GetAll
 That gives the following results:
 
 NamedOperationDetail[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
+
+
+
+
+
+
+
+
+
 
 
 

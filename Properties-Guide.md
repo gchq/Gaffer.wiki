@@ -160,7 +160,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6630847714290219, 50th percentile: -0.015982652435713205, 75th percentile: 0.6341803995604817
+Edge A-B with percentiles of double property - 25th percentile: -0.6655227671602622, 50th percentile: -0.009261398929964838, 75th percentile: 0.6442045186697297
 
 ```
 
@@ -182,7 +182,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.511, at 1: 0.844, at 2: 0.987
+Edge A-B with CDF values at 0: 0.507, at 1: 0.84, at 2: 0.985
 
 ```
 
@@ -633,7 +633,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: BFFAAEAGHG, JBBJFIJJGJ, EDJFGCICBC, FGHDFIIDAI, IAGEIJHJEE, IGDHEAHJIF, FHGDDJGGBC, AGBEDAJIDF, GGJCHDJIHE, FGHDEAHGJA
+10 samples: GDFABEFFAF, ICEAGEECFD, HHGBJHCFIE, BCIJCDCFGJ, JGBJIIJJGG, DEEGIGCBEG, HAEGIBFHDA, ECEHABGEID, CECEHFEJCI, JEHEECGIJI
 
 ```
 
@@ -661,7 +661,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y340, Y204, Y416, Y169, Y103, Y111, Y390, Y28, Y287, Y395
+10 samples: Y322, Y267, Y181, Y286, Y472, Y22, Y209, Y107, Y204, Y92
 
 ```
 
@@ -836,10 +836,12 @@ There are two edges in the graph. Edge A-B was added 3 times, and each time it h
 
 ```
 Edge[source=A,destination=B,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=NOT_FULL,maxSize=25,timestamps=2017-02-12T14:21:00Z,2017-03-21T18:09:00Z,2017-12-24T08:00:00Z]]]
-Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-15T04:54:00Z,2017-01-24T22:34:00Z,2017-01-27T22:51:00Z,2017-02-01T10:22:00Z,2017-02-21T09:10:00Z,2017-02-28T09:12:00Z,2017-03-01T07:48:00Z,2017-03-06T03:57:00Z,2017-03-18T06:33:00Z,2017-03-27T20:21:00Z,2017-03-28T12:34:00Z,2017-05-09T05:01:00Z,2017-06-01T16:44:00Z,2017-06-12T03:12:00Z,2017-06-24T23:50:00Z,2017-07-20T00:01:00Z,2017-07-26T18:45:00Z,2017-09-01T10:53:00Z,2017-09-08T00:00:00Z,2017-10-15T20:25:00Z,2017-10-23T22:10:00Z,2017-11-07T16:58:00Z,2017-12-16T08:11:00Z,2017-12-19T11:22:00Z,2017-12-30T22:34:00Z]]]
+Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-18T20:35:00Z,2017-01-19T01:57:00Z,2017-01-24T04:27:00Z,2017-02-08T09:55:00Z,2017-02-13T06:34:00Z,2017-02-23T01:50:00Z,2017-03-12T00:16:00Z,2017-04-06T13:29:00Z,2017-04-20T16:25:00Z,2017-05-24T19:41:00Z,2017-06-07T11:58:00Z,2017-06-07T18:21:00Z,2017-06-07T22:46:00Z,2017-06-24T00:41:00Z,2017-07-03T08:57:00Z,2017-07-26T10:39:00Z,2017-07-29T14:21:00Z,2017-08-05T04:32:00Z,2017-09-12T15:59:00Z,2017-09-29T22:02:00Z,2017-10-01T06:29:00Z,2017-10-19T20:44:00Z,2017-11-10T07:55:00Z,2017-12-12T06:03:00Z,2017-12-18T08:07:00Z]]]
 
 ```
 
 You can see that edge A-B has the full list of timestamps on the edge, but edge A-C has a sample of the timestamps.
+
+
 
 
