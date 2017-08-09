@@ -136,6 +136,8 @@ AddElementsFromFile example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.operation.impl.add.AddElementsFromFile](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/add/AddElementsFromFile.html).
 
+This is not a core operation. To enable it to be handled by Apache Flink, see [flink-library/README.md](https://github.com/gchq/Gaffer/blob/master/library/flink-library/README.md)
+
 ### Required fields
 The following fields are required: 
 - filename
@@ -268,6 +270,8 @@ AddElementsFromKafka example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.operation.impl.add.AddElementsFromKafka](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/add/AddElementsFromKafka.html).
 
+This is not a core operation. To enable it to be handled by Apache Flink, see [flink-library/README.md](https://github.com/gchq/Gaffer/blob/master/library/flink-library/README.md)
+
 ### Required fields
 The following fields are required: 
 - topic
@@ -317,6 +321,8 @@ As JSON:
 AddElementsFromSocket example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.operation.impl.add.AddElementsFromSocket](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/impl/add/AddElementsFromSocket.html).
+
+This is not a core operation. To enable it to be handled by Apache Flink, see [flink-library/README.md](https://github.com/gchq/Gaffer/blob/master/library/flink-library/README.md)
 
 ### Required fields
 The following fields are required: 
