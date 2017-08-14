@@ -50,9 +50,8 @@ Gaffer allows you to take data, convert it into a graph, store it in a database 
 To do this you need to do a few things:
  - Choose a database - called the Gaffer [Store](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/Store.html). We've provided a few for you and in the following examples we'll be using the [MockAccumuloStore](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/MockAccumuloStore.html). The MockAccumuloStore behaves the same as the full [AccumuloStore](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/accumulostore/AccumuloStore.html) but means that you can run the code on your local machine in memory without having to have a full Accumulo cluster.
  - Write a [Schema](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/store/schema/Schema.html). This is a JSON document that describes your graph and is made up of 3 parts:
-   - DataSchema - the Elements (Edges and Entities) in your Graph; what classes represent your vertices (nodes), what [Properties](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/element/Properties.html) your Elements have and so on.
-   - DataTypes - list of all the data types that are used in your data schema. For each type it defines the java class and a list of validation functions.
-   - StoreTypes - describes how your data types are mapped into your Store, how they are aggregated and how they are serialised.
+   - Elements Schema - the Elements (Edges and Entities) in your Graph; what classes represent your vertices (nodes), what [Properties](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/element/Properties.html) your Elements have and so on.
+   - Types Schema - list of all the types schema that are used in your elements schema. For each type it defines the java class and a list of validation functions, how they are aggregated and how they are serialised
  - Write an [ElementGenerator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/generator/ElementGenerator.html) to convert your data into Gaffer Graph [Element](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/data/element/Element.html). We've provided some interfaces for you.
  - Write a Store Properties file. This contains information and settings about the specific instance of your store, for example hostnames, ports and so on.
 
@@ -152,17 +151,16 @@ So the Graph will look something like this (sorry it is not particularly excitin
 27  <-1--  28
 ```
 
-The Schema file can be broken down into small parts, we encourage at least 3 files:
+The Schema file can be broken down into small parts, we encourage at least 2 files:
 
-- [dataSchema.json](https://github.com/gchq/Gaffer/blob/master/doc/src/main/resources/RoadUse/schema/dataSchema.json)
-- [dataTypes.json](https://github.com/gchq/Gaffer/blob/master/doc/src/main/resources/RoadUse/schema/dataTypes.json)
-- [storeTypes.json](https://github.com/gchq/Gaffer/blob/master/doc/src/main/resources/RoadUse/schema/storeTypes.json)
+- [elements.json](https://github.com/gchq/Gaffer/blob/master/doc/src/main/resources/RoadUse/schema/elements.json)
+- [types.json](https://github.com/gchq/Gaffer/blob/master/doc/src/main/resources/RoadUse/schema/types.json)
 
-Splitting the schema up into these 3 files helps to illustrate the different roles that the schemas fulfil.
+Splitting the schema up into these 2 files helps to illustrate the different roles that the schemas fulfil.
 
-##### The DataSchema
+##### The Elements Schema
 
-The DataSchema is a JSON document that describes the Elements (Edges and Entities) in the Graph. We will start by using this very basic schema:
+The Elements Schema is a JSON document that describes the Elements (Edges and Entities) in the Graph. We will start by using this very basic schema:
 
 
 ```json
@@ -189,9 +187,9 @@ This edge is a directed edge representing vehicles moving from junction A to jun
 You can see the `“RoadUse”` Edge has a source and a destination vertex of type `"junction"` and a single property called `"count"` of type `"count.long"`. 
 These types are defined in the DataType file.
 
-##### The DataTypes
+##### The Types Schema
 
-The DataTypes is a JSON document that describes the types of objects used by Elements
+The Types Schema is a JSON document that describes the types of objects used by Elements
 
 
 ```json
@@ -212,7 +210,10 @@ The DataTypes is a JSON document that describes the types of objects used by Ele
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -228,32 +229,13 @@ The DataTypes is a JSON document that describes the types of objects used by Ele
 ```
 
 
-First we'll look at `"junction"`, a road junction represented by a String. You can see it just has 2 fields, a description and the java class of the type.
+First we'll look at `"junction"`, a road junction represented by a String.
 
-The property `"count"` on the `"RoadUse"` Edges is of type `"count.long"`. The definition here says that any object of type `"count.long"` is a an long that must be greater than or equal to 0. This time we have added a validator that mandates that the count object's value must be greater than or equal to 0. If we have a `"RoadUse"` Edge with a count that's not a Long or is an Long but has a value less than 0 it will fail validation and won't be added to the Graph. 
+The property `"count"` on the `"RoadUse"` Edges is of type `"count.long"`. The definition here says that any object of type `"count.long"` is a an long that must be greater than or equal to 0.
+We have added a validator that mandates that the count object's value must be greater than or equal to 0. If we have a `"RoadUse"` Edge with a count that's not a Long or is an Long but has a value less than 0 it will fail validation and won't be added to the Graph.
 Gaffer validation is done using [Java Predicates](https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html)
 
-##### The StoreTypes
-
-The next file used to instantiate our Graph is StoreTypes. For this example it is quite simple:
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    }
-  }
-}
-```
-
-
-The StoreTypes file is specific to a particular Store. In our example we are using an in-memory 'Mock' Accumulo Store. In simple terms, data in Accumulo is stored in rows as keys and values where the key has multiple parts.
-It describes how the data types are mapped into the database that backs the Gaffer Store you've chosen.
-
-In our StoreTypes file we supply an [Sum](http://gchq.github.io/Gaffer/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html) [BinaryOperator](https://docs.oracle.com/javase/8/docs/api/java/util/function/BinaryOperator.html) to aggregate the count.long type. 
+We also supply an [Sum](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html) [BinaryOperator](https://docs.oracle.com/javase/8/docs/api/java/util/function/BinaryOperator.html) to aggregate the count.long type.
 Gaffer allows Edges of the same Group to be aggregated together. This means that when different vehicles travel from junction 10 to junction 11 the edges will be aggregated together and the count property will represent the total number of vehicles that have travelled between the 2 junctions. 
 
 
@@ -346,7 +328,7 @@ accumulo.user=user01
 accumulo.password=password
 gaffer.cache.service.class=uk.gov.gchq.gaffer.cache.impl.JcsCacheService
 gaffer.store.job.tracker.enabled=true
-gaffer.store.operation.declarations=NamedOperationDeclarations.json,ResultCacheExportOperations.json
+gaffer.store.operation.declarations=NamedOperationDeclarations.json,ResultCacheExportOperations.json,ExportToOtherGraphOperationDeclarations.json
 
 ```
 
@@ -394,7 +376,7 @@ final CloseableIterable<? extends Element> results = graph.execute(query, user);
 
 In this example we've taken some simple pairs of integers in a file and, using a ElementGenerator, converted them into Gaffer Graph Edges with a `”count”` property.
 
-Then we loaded the Edges into a Gaffer Graph backed by a MockAccumuloStore and returned only the Edges containing the Vertex `”10”`. In our DataSchema we specified that we should sum the "count" property on Edges of the same Group between the same pair of Vertices. We get the following Edges returned, with their "counts" summed:
+Then we loaded the Edges into a Gaffer Graph backed by a MockAccumuloStore and returned only the Edges containing the Vertex `”10”`. In our Schema we specified that we should sum the "count" property on Edges of the same Group between the same pair of Vertices. We get the following Edges returned, with their "counts" summed:
 
 ```
 Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[count=<java.lang.Long>3]]
@@ -414,7 +396,7 @@ This time we'll see at what happens when we have more than one Edge.
 
 We first need to add an additional Edge to our Schema. We will add a RoadHasJunction Edge. This will be a simple Edge from a new vertex 'Road' to the existing 'Junction' vertex. 
 
-In the data schema we need to define the new Road Edge:
+In the elements schema we need to define the new Road Edge:
 
 ```json
 {
@@ -439,7 +421,7 @@ In the data schema we need to define the new Road Edge:
 ```
 
 
-Here we have used a new 'road' type so we also have to define that in our data schema. It is defined to be a simple java String.
+Here we have used a new 'road' type so we also have to define that in our elements schema. It is defined to be a simple java String.
 
 #### Element Generator
 
@@ -772,7 +754,7 @@ These properties have been added to the groupBy field.
 Properties in the groupBy will be used to determine whether elements should be aggregated together at ingest. 
 Property values in the groupBy are required to be identical for Gaffer to aggregate them at ingest.
 
-##### Data schema
+##### Elements schema
 
 ```json
 {
@@ -804,7 +786,7 @@ Property values in the groupBy are required to be identical for Gaffer to aggreg
 ```
 
 
-##### Data types
+##### Types schema
 
 ```json
 {
@@ -828,7 +810,10 @@ Property values in the groupBy are required to be identical for Gaffer to aggreg
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -846,7 +831,10 @@ Property values in the groupBy are required to be identical for Gaffer to aggreg
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+      }
     },
     "date.latest": {
       "description": "A Date that when aggregated together will be the latest date.",
@@ -855,29 +843,7 @@ Property values in the groupBy are required to be identical for Gaffer to aggreg
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
-    }
-  }
-}
-```
-
-
-##### Store types
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    },
-    "date.earliest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
-      }
-    },
-    "date.latest": {
+      ],
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
       }
@@ -887,7 +853,7 @@ Property values in the groupBy are required to be identical for Gaffer to aggreg
 ```
 
 
-Once we have loaded the data into Gaffer, we can fetch all the edges using a GetAllElements operation. 
+Once we have loaded the data into Gaffer, we can fetch all the edges using a GetAllElements operation.
 Note this operation is not recommended for large Graphs as it will do a full scan of your database and could take a while to finish.
 
 ```java
@@ -971,9 +937,99 @@ Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[
 
 ```
 
-Now we have all the RoadUse edges that fall in the time window May 01 2000 to May 02 2000. This filtered out all edges apart from 2 occuring between junction 10 and 11. Therefore, the count is has been aggregated to just 2 (instead of 3 as seen previously).
+Now we have all the RoadUse edges that fall in the time window May 01 2000 to May 03 2000. This filtered out all edges apart from 2 occuring between junction 10 and 11. Therefore, the count is has been aggregated to just 2 (instead of 3 as seen previously).
 
 Aggregation also works nicely alongside visibilities. Data at different visibility levels is stored separately then at query time, the query time aggregation will summarise just the data that a given user can see.
+
+There is another more advanced feature to query time aggregation.
+When executing a query you can override the logic for how Gaffer aggregates properties together. 
+So by default the count property is aggregated with Sum. 
+At query time we could change that, to force the count property is aggregated with the Min aggregator, therefore finding the minimum daily count.
+This feature doesn't affect any of the persisted values and any store aggregation that has already occurred will not be modified.
+So in this example the Edges have been summarised into daily time buckets and the counts have been aggregated with Sum.
+Now at query time we are able to ask: What is the minimum daily count?
+
+Here is the java code:
+
+```java
+final GetAllElements edgesSummarisedInTimeWindowWithMinCountOperation = new GetAllElements.Builder()
+        .view(new View.Builder()
+                .edge("RoadUse", new ViewElementDefinition.Builder()
+                        .preAggregationFilter(new ElementFilter.Builder()
+                                .select("startDate")
+                                .execute(new IsMoreThan(MAY_01_2000, true))
+                                .select("endDate")
+                                .execute(new IsLessThan(MAY_03_2000, false))
+                                .build()
+                        )
+                        .groupBy() // set the group by properties to 'none'
+                        .aggregator(new ElementAggregator.Builder()
+                                .select("count")
+                                .execute(new Min())
+                                .build())
+                        .build())
+                .build())
+        .build();
+
+log("GET_ALL_EDGES_SUMMARISED_IN_TIME_WINDOW_RESULT_WITH_MIN_COUNT_JSON", StringUtil.toString(new JSONSerialiser().serialise(edgesSummarisedInTimeWindowWithMinCountOperation, true)));
+
+final CloseableIterable<? extends Element> edgesSummarisedInTimeWindowWithMinCount = graph.execute(edgesSummarisedInTimeWindowWithMinCountOperation, user);
+```
+
+So, you can see we have just added an extra 'aggregator' block to the Operation view.
+This can be written in json like this:
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+  "view" : {
+    "edges" : {
+      "RoadUse" : {
+        "aggregator" : {
+          "operators" : [ {
+            "binaryOperator" : {
+              "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+            },
+            "selection" : [ "count" ]
+          } ]
+        },
+        "groupBy" : [ ],
+        "preAggregationFilterFunctions" : [ {
+          "predicate" : {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+            "orEqualTo" : true,
+            "value" : {
+              "java.util.Date" : 957135600000
+            }
+          },
+          "selection" : [ "startDate" ]
+        }, {
+          "predicate" : {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsLessThan",
+            "orEqualTo" : false,
+            "value" : {
+              "java.util.Date" : 957308400000
+            }
+          },
+          "selection" : [ "endDate" ]
+        } ]
+      }
+    },
+    "entities" : { }
+  }
+}
+
+```
+ 
+We have increased the time window to 3 days just so there are multiple edges to demonstrate the query time aggregation.
+The result is:
+
+```
+Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+
+```
+ 
+
 
 
 
@@ -985,8 +1041,9 @@ This example demonstrates how storing a HyperLogLogPlus object on each vertex in
 
 To add properties to vertices we need to add an Entity to our schema. Entities are associated with a vertex and contain a set of properties about that vertex.
 
-##### Data schema
-This is our new data schema. You can we we have added a Cardinality Entity. This will be added to every vertex in the Graph. This Entity has a 'hllp' property that will hold the HyperLogLogPlus cardinality value.
+##### Elements schema
+This is our new elements schema. You can we we have added a Cardinality Entity. This will be added to every vertex in the Graph. This Entity has a 'hllp' property that will hold the HyperLogLogPlus cardinality value.
+
 
 ```json
 {
@@ -1042,8 +1099,10 @@ This is our new data schema. You can we we have added a Cardinality Entity. This
 ```
 
 
-##### Data types
-We have added a new data type - hllp. This is a HyperLogLogPlus object. The HyperLogLogPlus object will be used to estimate the cardinality of a vertex.
+##### Types schema
+We have added a new type - hllp. This is a HyperLogLogPlus object. The HyperLogLogPlus object will be used to estimate the cardinality of a vertex.
+We also added in the serialiser and aggregator for the HyperLogLogPlus object. Gaffer will automatically aggregate the cardinalities, using the provided aggregator, so they will keep up to date as new elements are added to the graph.
+
 
 ```json
 {
@@ -1071,7 +1130,10 @@ We have added a new data type - hllp. This is a HyperLogLogPlus object. The Hype
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -1089,7 +1151,10 @@ We have added a new data type - hllp. This is a HyperLogLogPlus object. The Hype
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+      }
     },
     "date.latest": {
       "description": "A Date that when aggregated together will be the latest date.",
@@ -1098,46 +1163,19 @@ We have added a new data type - hllp. This is a HyperLogLogPlus object. The Hype
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
-    },
-    "set": {
-      "class": "java.util.TreeSet"
-    },
-    "hllp": {
-      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
-    }
-  }
-}
-```
-
-
-##### Store types
-Here we have added in the serialiser and aggregator for the HyperLogLogPlus object. Gaffer will automatically aggregate the cardinalities, using the provided aggregator, so they will keep up to date as new elements are added to the graph.
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    },
-    "date.earliest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
-      }
-    },
-    "date.latest": {
+      ],
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
       }
     },
     "set": {
+      "class": "java.util.TreeSet",
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat"
       }
     },
     "hllp": {
+      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus",
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
@@ -1150,28 +1188,27 @@ Here we have added in the serialiser and aggregator for the HyperLogLogPlus obje
 ```
 
 
-
 Here are all the edges loaded into the graph (unfortunately the HyperLogLogPlus class we are using for the cardinaltity doesn't have a toString method, so just ignore that for now):
 
 ```
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2002348,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5911e990,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5911e990,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@31000e60,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
 Edge[source=10,destination=11,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
-Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@31000e60,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1d470d0,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@1d470d0,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=11,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@24d09c1,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 Edge[source=11,destination=10,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
-Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@24d09c1,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@54c62d71,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@54c62d71,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=23,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65045a87,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 Edge[source=23,destination=24,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@65045a87,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@47f4e407,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2d1dee39,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@48d5f34e,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
-Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@fc258b1,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6ff65192,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@47f4e407,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=24,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2d1dee39,count=<java.lang.Long>2,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@48d5f34e,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=27,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@fc258b1,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6ff65192,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=28,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2dd80673,count=<java.lang.Long>1,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 Edge[source=28,destination=27,directed=true,group=RoadUse,properties=Properties[endDate=<java.util.Date>Thu May 04 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Thu May 04 00:00:00 BST 2000]]
-Entity[vertex=M5,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2dd80673,count=<java.lang.Long>14,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=M5,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@4af0df05,count=<java.lang.Long>14,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 Edge[source=M5,destination=10,directed=true,group=RoadHasJunction,properties=Properties[]]
 Edge[source=M5,destination=11,directed=true,group=RoadHasJunction,properties=Properties[]]
 Edge[source=M5,destination=23,directed=true,group=RoadHasJunction,properties=Properties[]]
@@ -1391,7 +1428,7 @@ As we now have multiple roads in our sample data, we will include the name of th
 We have also add in a frequency map for the counts of each vehicle time. This will allow us to perform queries such as to find out which roads have a large number of buses. 
 Here are the updated schema files:
 
-##### Data Schema
+##### Elements schema
 
 ```json
 {
@@ -1470,7 +1507,7 @@ Here are the updated schema files:
 
 
 
-##### Data Types
+##### Types schema
 
 ```json
 {
@@ -1483,41 +1520,9 @@ Here are the updated schema files:
       "description": "A road represented by a String.",
       "class": "java.lang.String"
     },
-    "location": {
-      "description": "A location represented by a String.",
-      "class": "java.lang.String",
-      "validateFunctions": [
-        {
-          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
-        }
-      ]
-    },
     "anyVertex": {
       "description": "An String vertex - used for cardinalities",
-      "class": "java.lang.String",
-      "validateFunctions": [
-        {
-          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
-        }
-      ]
-    },
-    "coordinates": {
-      "description": "Coordinates represented by a String in the format 'Eastings,Northings'.",
-      "class": "java.lang.String",
-      "validateFunctions": [
-        {
-          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
-        }
-      ]
-    },
-    "region": {
-      "description": "A region represented by a String.",
-      "class": "java.lang.String",
-      "validateFunctions": [
-        {
-          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
-        }
-      ]
+      "class": "java.lang.String"
     },
     "count.long": {
       "description": "A long count that must be greater than or equal to 0.",
@@ -1530,7 +1535,10 @@ Here are the updated schema files:
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -1548,7 +1556,10 @@ Here are the updated schema files:
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+      }
     },
     "date.latest": {
       "description": "A Date that when aggregated together will be the latest date.",
@@ -1557,59 +1568,19 @@ Here are the updated schema files:
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
-    },
-    "set": {
-      "class": "java.util.TreeSet"
-    },
-    "hllp": {
-      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
-    },
-    "counts.freqmap": {
-      "class": "uk.gov.gchq.gaffer.types.FreqMap",
-      "validateFunctions": [
-        {
-          "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
-        }
-      ]
-    }
-  }
-}
-```
-
-
-
-##### Store Types
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    },
-    "counts.freqmap": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.binaryoperator.FreqMapAggregator"
-      }
-    },
-    "date.earliest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
-      }
-    },
-    "date.latest": {
+      ],
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
       }
     },
     "set": {
+      "class": "java.util.TreeSet",
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat"
       }
     },
     "hllp": {
+      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus",
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
@@ -1678,7 +1649,7 @@ final OperationChain<Iterable<? extends String>> opChain = new OperationChain.Bu
                                         .execute(new PredicateMap<>("BUS", new IsMoreThan(1000L)))
                                         .build())
 
-                                // Extract the bus count out of the frequency map and store in transient property "busCount"
+                                        // Extract the bus count out of the frequency map and store in transient property "busCount"
                                 .transientProperty("busCount", Long.class)
                                 .transformer(new ElementTransformer.Builder()
                                         .select("countByVehicleType")
@@ -1689,7 +1660,7 @@ final OperationChain<Iterable<? extends String>> opChain = new OperationChain.Bu
                         .build())
                 .inOutType(SeededGraphFilters.IncludeIncomingOutgoingType.OUTGOING)
                 .build())
-        // Convert the result entities to a simple CSV in format: Junction,busCount.
+                // Convert the result entities to a simple CSV in format: Junction,busCount.
         .then(new ToCsv.Builder()
                 .generator(new CsvGenerator.Builder()
                         .vertex("Junction")

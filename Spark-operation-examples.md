@@ -28,7 +28,7 @@ GetDataFrameOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.dataframe.GetDataFrameOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/dataframe/GetDataFrameOfElements.html).
 
 ### Required fields
-The following fields are required: 
+The following fields are required:
 - sqlContext
 
 
@@ -206,7 +206,7 @@ GetJavaRDDOfAllElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfAllElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfAllElements.html).
 
 ### Required fields
-The following fields are required: 
+The following fields are required:
 - sparkContext
 
 
@@ -308,7 +308,7 @@ GetJavaRDDOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfElements.html).
 
 ### Required fields
-The following fields are required: 
+The following fields are required:
 - sparkContext
 
 
@@ -447,7 +447,7 @@ GetRDDOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/scalardd/GetRDDOfElements.html).
 
 ### Required fields
-The following fields are required: 
+The following fields are required:
 - sparkContext
 
 
@@ -525,7 +525,7 @@ val operation = new GetRDDOfElements.Builder()
     .build()
 val rdd = graph.execute(operation, new User(\"user01\"))
 val elements = rdd.collect())
-      
+
 ```
 
 The results are:
@@ -534,6 +534,5 @@ The results are:
 Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 ```
-
 
 

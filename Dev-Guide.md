@@ -58,7 +58,7 @@ Let's assume that any road use information about junctions greater than 20 is pr
 
 We will use the same data as before but we need to modify the schema to add the new visibility property.
 
-Here is the new data schema:
+Here is the new elements schema:
 
 
 ```json
@@ -88,7 +88,10 @@ Here is the new data schema:
 
 We've added the new `"visibility"` property to the RoadUse edge. We have also told Gaffer that whenever it sees a property called 'visibility' that this is a special property and should be used for restricting a user's visibility of the data.
 
-We've defined a new `"visibility"` type in our DataTypes, which is a Java String and must be non-null in order for the related edge to be loaded into the Graph:
+We've defined a new `"visibility"` type in our Types, which is a Java String and must be non-null in order for the related edge to be loaded into the Graph.
+We also specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/serialiser/VisibilitySerialiser.java) and aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/aggregator/VisibilityAggregator.java) binary operator.
+In our example, the serialiser is responsible for writing the visibility property into the store. This includes the logic which determines any hierarchy associated with the visibility properties (for example, `public` edges may be viewed by users with the `public` or `private` visibility label).
+The aggregator is responsible for implementing the logic which ensures that edges maintain the correct visibility as they are combined (i.e that if a `public` edge is combined with a `private` edge, the result is also `private`).
 
 
 ```json
@@ -113,7 +116,10 @@ We've defined a new `"visibility"` type in our DataTypes, which is a Java String
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -131,25 +137,7 @@ We've defined a new `"visibility"` type in our DataTypes, which is a Java String
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
-    }
-  }
-}
-```
-
-
-We've also updated the StoreTypes and specified that the visibility property is serialised using the custom [VisibilitySerialiser](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/serialiser/VisibilitySerialiser.java) and aggregated using the [VisibilityAggregator](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/aggregator/VisibilityAggregator.java) binary operator. In our example, the serialiser is responsible for writing the visibility property into the store. This includes the logic which determines any hierarchy associated with the visibility properties (for example, `public` edges may be viewed by users with the `public` or `private` visibility label). The aggregator is responsible for implementing the logic which ensures that edges maintain the correct visibility as they are combined (i.e that if a `public` edge is combined with a `private` edge, the result is also `private`).
-
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    },
-    "visibility": {
+      ],
       "serialiser": {
         "class": "uk.gov.gchq.gaffer.doc.dev.serialiser.VisibilitySerialiser"
       },
@@ -312,17 +300,17 @@ A user with "private" access, who by definition can also see "public" data, will
 
 The code for this example is [Schemas](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/Schemas.java).
 
-This example delves into more detail on Schemas. As we have seen previously there are 3 main components to schemas: the Data Schema, Data Types and Store Types.
+This example delves into more detail on Schemas. As we have seen previously there are 2 main components to schemas: the Elements schema and the Types schema.
 
 It is worth remembering that your schema can be broken up further if required. 
-For example if you have a Graph that is made up of 5 different data sources, you may find it easier to develop and maintain by splitting your schema into multiple parts, for example 5 Data Schemas, 1 Data Types and 1 Store Types. 
+For example if you have a Graph that is made up of 5 different data sources, you may find it easier to develop and maintain by splitting your schema into multiple parts, for example 5 Element Schemas and 1 Types schema.
 When you construct your Gaffer graph you must provide all the Schema parts. These will then be merged together to form a 'master' schema for the Graph.
 
 We will talk through some more of the features you can add to your Schemas to make them more readable and to model your data more accurately.
 
 
-#### Data Schema
-The data schema is designed to be a high level document describing what information your Graph contains - like the different types of edges and entities and the list of properties associated with each.
+#### Elements schema
+The elements schema is designed to be a high level document describing what information your Graph contains - like the different types of edges and entities and the list of properties associated with each.
 Essentially this part of the schema should just be a list of all the entities and edges in the graph. 
 Edges describe the relationship between a source vertex and a destination vertex. 
 Entities describe a vertex. We use the term "element" to mean either and edge or and entity.
@@ -333,7 +321,7 @@ Groups must be completely unique and cannot be shared between edges and entities
 Edges must have the following:
 - source - this is the type of object that will be used as the source vertex in your graph. The value here is a string similar to a property type (it could be the same type as a property type).
 - destination - similar to source, it can either be the same or a different type.
-- directed - we need to tell Gaffer if the edge is directed or undirected. Currently, the easiest way to do this is to create a type called "true", "false" and define that type in the Data Type schema as being a boolean with a filter predicate to check the boolean is true or false
+- directed - we need to tell Gaffer if the edge is directed or undirected. Currently, the easiest way to do this is to create a type called "true", "false" and define that type in the Type schema as being a boolean with a filter predicate to check the boolean is true or false
 
 Entities must have a vertex field - this is similar to the source and destination fields on an edge.
 
@@ -341,14 +329,18 @@ Entities must have a vertex field - this is similar to the source and destinatio
 Edges and Entities can optionally have the following fields:
 - description - this is a simple string that should provide some context and explain what the element is.
 - parents - this should be an array of parent group names. Note - the parent groups must relate to the same element type as the child, for example an edge cannot have an entity as a parent. Elements can inherit any information from multiple parent elements - fields will be merged/overridden so the order that you defined your parents is important. Any fields that are defined in the child element will also merge or override information taken from the parents.
-- properties - Properties are be defined by a map of key-value pairs of property names to property types. The property type should be described in the Data Types and Store Types schema parts.
+- properties - Properties are be defined by a map of key-value pairs of property names to property types. The property type should be described in the Types schema.
 - groupBy - by default Gaffer will use the element group and it's vertices to group similar elements together in order to aggregate and summarise the elements. This groupBy field allows you to specify extra properties that should be used in addition to the element group and vertices to control when similar elements should be grouped together and summarised.
-- validateFunctions - an array of predicates to be applied to the element as a whole. This allows you to validate based on multiple properties at once - like check a timestamp property together with a time to live property to check if the element should be aged off. Individual property validation is best done as a validateFunction in the property type definition in Data Types.
 - visibilityProperty - if you are using visibility properties in your graph, then ensure the sensitive elements have a visibility property and then set this visibilityProperty field to that property name so Gaffer knows to restrict access to this element.
 - timestampProperty - if you are using timestamp property in your graph, then set this timestampProperty field to that property name so Gaffer knows to treat that property specially.
 - aggregate - this is true by default. If you would like to disable aggregation for this element group set this to false.
 
-Here is an example of a Data Schema
+These 2 optional fields are for advanced users. They can go in the Elements Schema however, we have split them out into separate Schema files Validation and Aggregation so the logic doesn't complicate the Elements schema.
+- validateFunctions - an array of selections and predicates to be applied to an element. This allows you to validate based on multiple properties at once - like check a timestamp property together with a time to live property to check if the element should be aged off. Individual property validation is best done as a validateFunction in the property type definition in Types schema.
+- aggregateFunctions - an array of selections and binary operators to be applied to an element. This allows you to aggregate based on multiple properties at once. It is important to note that types of properties (groupBy, non-groupBy, visibility) cannot be aggregated in the same aggregate function. The timestamp property is treated as a non-groupBy property. Individual property aggregation is best done as a aggregateFunction in the property type definition in the Types schema.
+
+Here is an example of an Elements schema
+
 
 ```json
 {
@@ -366,17 +358,6 @@ Here is an example of a Data Schema
       "groupBy": [
         "startDate",
         "endDate"
-      ],
-      "validateFunctions": [
-        {
-          "selection": [
-            "startDate",
-            "endDate"
-          ],
-          "predicate": {
-            "class": "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
-          }
-        }
       ]
     },
     "RoadHasJunction": {
@@ -404,15 +385,59 @@ Here is an example of a Data Schema
 ```
 
 
+Here is the Validation Schema. It contains advanced validation, that is applied to multiple properties within an Element group.
+
+
+```json
+{
+  "edges": {
+    "RoadUse": {
+      "validateFunctions": [
+        {
+          "selection": [
+            "startDate",
+            "endDate"
+          ],
+          "predicate": {
+            "class": "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+Here is the Aggregation Schema. It contains advanced aggregation, that is applied to multiple properties within an Element group.
+The multi property aggregate function defined here overrides the relevant single property aggregate functions defined in the Types schema.
+
+
+```json
+{
+  "edges": {
+    "RoadUse": {
+      "aggregateFunctions": [
+        {
+          "selection": [
+            "startDate",
+            "endDate"
+          ],
+          "binaryOperator": {
+            "class": "uk.gov.gchq.gaffer.doc.dev.aggregator.ExampleTuple2BinaryOperator"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
 
 #### Types
-All types used in the data schema must be defined in the types parts of the schema. We recommend splitting the types into 2 parts, Data Types and Store Types. These Types explain to Gaffer what types of properties to expect and how to deal with them.
-The Data Types is simply the Java class of the type and how the type should be validated - e.g. a count has to be more than or equal to 0.
+All types used in the elements schema must be defined in the types parts of the schema. These Types explain to Gaffer what types of properties to expect and how to deal with them.
 
-The Store Types contains all the information that the particular Gaffer Store implementation requires to be able to store the data and how to aggregate property values together. We suggest that this is kept separately so if you wish to use the same schema on multiple different Gaffer Stores you only need to write different Store Types files.
-
-
-##### Data Types
 For each type you must provide the following information:
 
 - class - this is the Java class of the type
@@ -421,8 +446,10 @@ You can optionally provide the following:
 
 - description - a string containing a description of the type
 - validateFunctions - an array of predicates that will be executed against every type value to validate it. To improve performance put quicker/low cost functions first in the array.
+- aggregateFunction - the aggregate binary operator to use to aggregate/summarise/merge property values of the same type together.
+- serialiser - an object that contains a field class which represents the java class of the serialiser to use, and potentially arguments depending on the serialiser. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple Java types.
 
-Here are some example Data Types
+Here are some example Types
 
 ```json
 {
@@ -450,7 +477,10 @@ Here are some example Data Types
             "java.lang.Long": 0
           }
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "true": {
       "description": "A simple boolean that must always be true.",
@@ -468,7 +498,10 @@ Here are some example Data Types
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+      }
     },
     "date.latest": {
       "description": "A Date that when aggregated together will be the latest date.",
@@ -477,51 +510,19 @@ Here are some example Data Types
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
-    },
-    "set": {
-      "class": "java.util.TreeSet"
-    },
-    "hllp": {
-      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
-    }
-  }
-}
-```
-
-
-##### Store Types
-These fields are optional:
-
-- serialiser - an object that contains a field class which represents the java class of the serialiser to use, and potentially arguments depending on the serialiser. If this is not provided Gaffer will attempt to select an appropriate one for you - this is only available for simple Java types.
-- aggregateFunction - the aggregate binary operator to use to aggregate/summarise/merge property values of the same type together.
-
-Here are some example Store Types
-
-```json
-{
-  "types": {
-    "count.long": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    },
-    "date.earliest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
-      }
-    },
-    "date.latest": {
+      ],
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
       }
     },
     "set": {
+      "class": "java.util.TreeSet",
       "aggregateFunction": {
         "class": "uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat"
       }
     },
     "hllp": {
+      "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus",
       "aggregateFunction": {
         "class": "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
       },
@@ -547,11 +548,16 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "endDate" : "date.latest",
         "count" : "count.long"
       },
-      "groupBy" : [ "startDate", "endDate" ],
-      "description" : "A directed edge representing vehicles moving from junction A to junction B.",
-      "directed" : "true",
+      "groupBy" : [ ],
       "source" : "junction",
       "destination" : "junction",
+      "directed" : "true",
+      "aggregateFunctions" : [ {
+        "binaryOperator" : {
+          "class" : "uk.gov.gchq.gaffer.doc.dev.aggregator.ExampleTuple2BinaryOperator"
+        },
+        "selection" : [ "startDate", "endDate" ]
+      } ],
       "validateFunctions" : [ {
         "predicate" : {
           "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
@@ -563,9 +569,9 @@ Once the schema has been loaded into a graph the parent elements are merged into
       "properties" : { },
       "groupBy" : [ ],
       "description" : "A directed edge from each road to all the junctions on that road.",
-      "directed" : "true",
       "source" : "road",
-      "destination" : "junction"
+      "destination" : "junction",
+      "directed" : "true"
     }
   },
   "entities" : {
@@ -806,7 +812,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-JobDetail[jobId=3feb89d4-8928-4ba5-8d3e-a03e5c3ece7a,userId=user01,status=RUNNING,startTime=1500045810552,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=6ff9fc4a-d07b-4c67-9cf7-8316c6e2b4ac,userId=user01,status=RUNNING,startTime=1502702986320,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -824,7 +830,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-JobDetail[jobId=3feb89d4-8928-4ba5-8d3e-a03e5c3ece7a,userId=user01,status=FINISHED,startTime=1500045810552,endTime=1500045810673,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=6ff9fc4a-d07b-4c67-9cf7-8316c6e2b4ac,userId=user01,status=FINISHED,startTime=1502702986320,endTime=1502702986742,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
 
 ```
 
@@ -1094,7 +1100,7 @@ final CloseableIterable<NamedOperationDetail> details = graph.execute(new GetAll
 
 That gives the following results:
 
-NamedOperationDetail[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
+NamedOperationDetail[creatorId=user01,operations={"operations":[{"class":"uk.gov.gchq.gaffer.operation.impl.get.GetElements","view":{"edges":{"RoadUse":{}},"entities":{}}},{"class":"uk.gov.gchq.gaffer.operation.impl.Limit","resultLimit":10,"truncate":true}]},readAccessRoles=[read-user],writeAccessRoles=[write-user]]
 
 
 

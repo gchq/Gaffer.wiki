@@ -17,12 +17,27 @@ _This page has been generated from code. To make any changes please update the w
 
 1. [Introduction](#introduction)
 2. [Walkthroughs](#walkthroughs)
-   1. [Using DoublesUnion to estimate the quantiles of doubles seen on an Element](#using-doublesunion-to-estimate-the-quantiles-of-doubles-seen-on-an-element)
-   2. [Using LongsSketch to estimate the frequency of longs seen on an Element](#using-longssketch-to-estimate-the-frequency-of-longs-seen-on-an-element)
-   3. [Using Union to estimate the size of the graph](#using-union-to-estimate-the-size-of-the-graph)
-   4. [Using ReservoirItemsUnion to store a random sample of strings seen on an Element](#using-reservoiritemsunion-to-store-a-random-sample-of-strings-seen-on-an-element)
-   5. [Using a TimestampSet to record the set of timestamps an element was active](#using-a-timestampset-to-record-the-set-of-timestamps-an-element-was-active)
-   6. [Using a BoundedTimestampSet to record a sample of the set of timestamps an element was active](#using-a-boundedtimestampset-to-record-a-sample-of-the-set-of-timestamps-an-element-was-active)
+   1. [String](#string)
+   2. [Long](#long)
+   3. [Integer](#integer)
+   4. [Double](#double)
+   5. [Float](#float)
+   6. [Byte[]](#byte[])
+   7. [Boolean](#boolean)
+   8. [Date](#date)
+   9. [TypeValue](#typevalue)
+   10. [TypeSubTypeValue](#typesubtypevalue)
+   11. [FreqMap](#freqmap)
+   12. [HashMap](#hashmap)
+   13. [TreeSet](#treeset)
+   14. [HyperLogLogPlus](#hyperloglogplus)
+   15. [RoaringBitmap](#roaringbitmap)
+   16. [DoublesUnion](#doublesunion)
+   17. [LongsSketch](#longssketch)
+   18. [Union](#union)
+   19. [ReservoirItemsUnion](#reservoiritemsunion)
+   20. [RBMBackedTimestampSet](#rbmbackedtimestampset)
+   21. [BoundedTimestampSet](#boundedtimestampset)
 
 
 ## Introduction 
@@ -41,14 +56,577 @@ Alternatively you can compile the code yourself by running a "mvn clean install 
 java -cp doc-jar-with-dependencies.jar uk.gov.gchq.gaffer.doc.properties.dev.walkthrough.DoublesUnion
 ```
 ## Walkthroughs
-### Using DoublesUnion to estimate the quantiles of doubles seen on an Element
+### String
+
+Properties class: java.lang.String
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.MultiRegex](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/MultiRegex.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Regex](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Regex.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.StringConcat](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/StringConcat.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.StringDeduplicateConcat](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/StringDeduplicateConcat.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.implementation.StringSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/StringSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.StringParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/StringParquetSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.tostring.StringToStringSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/tostring/StringToStringSerialiser.html)
+
+
+
+
+### Long
+
+Properties class: java.lang.Long
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.AgeOff](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/AgeOff.html)
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Product](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Product.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Sum](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.LongSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/LongSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.ordered.OrderedLongSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/ordered/OrderedLongSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.CompactRawLongSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/CompactRawLongSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.RawLongSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/RawLongSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.LongParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/LongParquetSerialiser.html)
+
+
+
+
+### Integer
+
+Properties class: java.lang.Integer
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Product](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Product.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Sum](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.IntegerSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/IntegerSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.ordered.OrderedIntegerSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/ordered/OrderedIntegerSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.CompactRawIntegerSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/CompactRawIntegerSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/RawIntegerSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.IntegerParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/IntegerParquetSerialiser.html)
+
+
+
+
+### Double
+
+Properties class: java.lang.Double
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Product](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Product.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Sum](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.DoubleSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/DoubleSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.ordered.OrderedDoubleSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/ordered/OrderedDoubleSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.RawDoubleSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/RawDoubleSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.DoubleParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/DoubleParquetSerialiser.html)
+
+
+
+
+### Float
+
+Properties class: java.lang.Float
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Product](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Product.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Sum](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Sum.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.FloatSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/FloatSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.ordered.OrderedFloatSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/ordered/OrderedFloatSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.RawFloatSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/RawFloatSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.FloatParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/FloatParquetSerialiser.html)
+
+
+
+
+### Byte[]
+
+Properties class: [Ljava.lang.Byte;
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.AvroSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/AvroSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.JavaSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/JavaSerialiser.html)
+
+
+
+
+### Boolean
+
+Properties class: java.lang.Boolean
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsFalse](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsFalse.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsTrue](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsTrue.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/And.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Or.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.implementation.BooleanSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/BooleanSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.BooleanParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/BooleanParquetSerialiser.html)
+
+
+
+
+### Date
+
+Properties class: java.util.Date
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.DateSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/DateSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.ordered.OrderedDateSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/ordered/OrderedDateSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.raw.RawDateSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/raw/RawDateSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.DateParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/DateParquetSerialiser.html)
+
+
+
+
+### TypeValue
+
+Properties class: uk.gov.gchq.gaffer.types.TypeValue
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.TypeValueSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/TypeValueSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.TypeValueParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/TypeValueParquetSerialiser.html)
+
+
+
+
+### TypeSubTypeValue
+
+Properties class: uk.gov.gchq.gaffer.types.TypeSubTypeValue
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Max](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Max.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.Min](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/Min.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.TypeSubTypeValueSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/TypeSubTypeValueSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.TypeSubTypeValueParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/TypeSubTypeValueParquetSerialiser.html)
+
+
+
+
+### FreqMap
+
+Properties class: uk.gov.gchq.gaffer.types.FreqMap
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.MapContains](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/MapContains.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+- [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/predicate/PredicateMap.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.binaryoperator.FreqMapAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/binaryoperator/FreqMapAggregator.html)
+- [uk.gov.gchq.koryphe.binaryoperator.BinaryOperatorMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/binaryoperator/BinaryOperatorMap.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.FreqMapSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/FreqMapSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.MapSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/MapSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.FreqMapParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/FreqMapParquetSerialiser.html)
+
+
+
+
+### HashMap
+
+Properties class: java.util.HashMap
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.MapContains](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/MapContains.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+- [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/predicate/PredicateMap.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.binaryoperator.BinaryOperatorMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/binaryoperator/BinaryOperatorMap.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.implementation.MapSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/MapSerialiser.html)
+
+
+
+
+### TreeSet
+
+Properties class: java.util.TreeSet
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.AreIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/AreIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.CollectionContains](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/CollectionContains.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsShorterThan](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsShorterThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/CollectionConcat.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.serialisation.implementation.SetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/SetSerialiser.html)
+- [uk.gov.gchq.gaffer.serialisation.implementation.TreeSetStringSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/serialisation/implementation/TreeSetStringSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.TreeSetStringParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/TreeSetStringParquetSerialiser.html)
+
+
+
+
+### HyperLogLogPlus
+
+Properties class: com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
+
+
+Predicates:
+
+- [uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/predicate/HyperLogLogPlusIsLessThan.html)
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/binaryoperator/HyperLogLogPlusAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/serialisation/HyperLogLogPlusSerialiser.html)
+
+Other Serialisers:
+
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.InLineHyperLogLogPlusParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/InLineHyperLogLogPlusParquetSerialiser.html)
+- [uk.gov.gchq.gaffer.parquetstore.serialisation.impl.NestedHyperLogLogPlusParquetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/parquetstore/serialisation/impl/NestedHyperLogLogPlusParquetSerialiser.html)
+
+
+
+
+### RoaringBitmap
+
+Properties class: org.roaringbitmap.RoaringBitmap
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.bitmap.function.aggregate.RoaringBitmapAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/bitmap/function/aggregate/RoaringBitmapAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.bitmap.serialisation.RoaringBitmapSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/bitmap/serialisation/RoaringBitmapSerialiser.html)
+
+
+
+
+### DoublesUnion
 
 The code for this example is [DoublesUnion](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/DoublesUnion.java).
 
 This example demonstrates how the DoublesUnion sketch from the Data Sketches library can be used to maintain estimates of the quantiles of a distribution of doubles. Suppose that every time an edge is observed, there is a double value associated with it, for example a value between 0 and 1 giving the score of the edge. Instead of storing a property that contains all the doubles observed, we can store a DoublesUnion which will allow us to estimate the median double, the 99th percentile, etc.
 
-##### Data schema
-This is our new data schema. The edge has a property called 'doublesUnion'. This will store the DoublesUnion object.
+Properties class: com.yahoo.sketches.quantiles.DoublesUnion
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.quantiles.binaryoperator.DoublesUnionAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/quantiles/binaryoperator/DoublesUnionAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/quantiles/serialisation/DoublesUnionSerialiser.html)
+
+
+##### Elements schema
+This is our new elements schema. The edge has a property called 'doublesUnion'. This will store the DoublesUnion object.
 
 ```json
 {
@@ -66,8 +644,10 @@ This is our new data schema. The edge has a property called 'doublesUnion'. This
 ```
 
 
-##### Data types
-We have added a new data type - 'doubles.union'. This is a com.yahoo.sketches.quantiles.DoublesUnion object.
+##### Types schema
+We have added a new type - 'doubles.union'. This is a com.yahoo.sketches.quantiles.DoublesUnion object.
+We also added in the serialiser and aggregator for the DoublesUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
 
 ```json
 {
@@ -81,7 +661,13 @@ We have added a new data type - 'doubles.union'. This is a com.yahoo.sketches.qu
       ]
     },
     "doubles.union": {
-      "class": "com.yahoo.sketches.quantiles.DoublesUnion"
+      "class": "com.yahoo.sketches.quantiles.DoublesUnion",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.binaryoperator.DoublesUnionAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -95,27 +681,6 @@ We have added a new data type - 'doubles.union'. This is a com.yahoo.sketches.qu
 }
 ```
 
-
-##### Store types
-Here we have added in the serialiser and aggregator for the DoublesUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
-
-```json
-{
-  "types": {
-    "doubles.union": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.binaryoperator.DoublesUnionAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.quantiles.serialisation.DoublesUnionSerialiser"
-      }
-    }
-  }
-}
-```
-
-
-Only one edge is in the graph. This was added 1000 times, and each time it had the 'doublesUnion' property containing a randomly generated double from the normal distribution with mean 0 and standard distribution 1. The sketch does not retain all the distinct occurrences of these double values, but allows one to estimate the quantiles of the distribution of these values. Here is the Edge:
 
 ```
 Edge[source=A,destination=B,directed=false,group=red,properties=Properties[doublesUnion=<com.yahoo.sketches.quantiles.DoublesUnionImpl>
@@ -160,7 +725,7 @@ final String quantilesEstimate = "Edge A-B with percentiles of double property -
 The results are as follows. This means that 25% of all the doubles on edge A-B had value less than -0.66, 50% had value less than -0.01 and 75% had value less than 0.64 (the results of the estimation are not deterministic so there may be small differences between the values below and those just quoted).
 
 ```
-Edge A-B with percentiles of double property - 25th percentile: -0.6655227671602622, 50th percentile: -0.009261398929964838, 75th percentile: 0.6442045186697297
+Edge A-B with percentiles of double property - 25th percentile: -0.6622310432085671, 50th percentile: -0.009261398929964838, 75th percentile: 0.6341803995604817
 
 ```
 
@@ -182,20 +747,46 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.507, at 1: 0.84, at 2: 0.985
+Edge A-B with CDF values at 0: 0.505, at 1: 0.842, at 2: 0.983
 
 ```
 
 
 
-### Using LongsSketch to estimate the frequency of longs seen on an Element
+### LongsSketch
 
 The code for this example is [LongsSketch](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/LongsSketch.java).
 
 This example demonstrates how the LongsSketch sketch from the Data Sketches library can be used to maintain estimates of the frequencies of longs stored on on vertices and edges. For example suppose every time an edge is observed there is a long value associated with it which specifies the size of the interaction. Storing all the different longs on the edge could be expensive in storage. Instead we can use a LongsSketch which will give us approximate counts of the number of times a particular long was observed.
 
-##### Data schema
-This is our new data schema. The edge has a property called 'longsSketch'. This will store the LongsSketch object.
+Properties class: com.yahoo.sketches.frequencies.LongsSketch
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.frequencies.binaryoperator.LongsSketchAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/frequencies/binaryoperator/LongsSketchAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/frequencies/serialisation/LongsSketchSerialiser.html)
+
+
+##### Elements schema
+This is our new elements schema. The edge has a property called 'longsSketch'. This will store the LongsSketch object.
+
 
 ```json
 {
@@ -213,8 +804,10 @@ This is our new data schema. The edge has a property called 'longsSketch'. This 
 ```
 
 
-##### Data types
-We have added a new data type - 'longs.sketch'. This is a com.yahoo.sketches.frequencies.LongsSketch object.
+##### Types schema
+We have added a new type - 'longs.sketch'. This is a com.yahoo.sketches.frequencies.LongsSketch object.
+We also added in the serialiser and aggregator for the LongsSketch object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
 
 ```json
 {
@@ -228,7 +821,13 @@ We have added a new data type - 'longs.sketch'. This is a com.yahoo.sketches.fre
       ]
     },
     "longs.sketch": {
-      "class": "com.yahoo.sketches.frequencies.LongsSketch"
+      "class": "com.yahoo.sketches.frequencies.LongsSketch",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.binaryoperator.LongsSketchAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -237,25 +836,6 @@ We have added a new data type - 'longs.sketch'. This is a com.yahoo.sketches.fre
           "class": "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
         }
       ]
-    }
-  }
-}
-```
-
-
-##### Store types
-Here we have added in the serialiser and aggregator for the LongsSketch object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
-
-```json
-{
-  "types": {
-    "longs.sketch": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.binaryoperator.LongsSketchAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.frequencies.serialisation.LongsSketchSerialiser"
-      }
     }
   }
 }
@@ -272,11 +852,11 @@ ReversePurgeLongHashMap:
          Index:     States              Values Keys
              0:          1                 112 0
              3:          1                  96 6
-             5:          1                 103 5
+             5:          1                  92 4
              6:          2                  98 9
-             7:          1                  98 8
-             8:          2                  91 2
-             9:          5                  92 4
+             7:          3                 103 5
+             8:          2                  98 8
+             9:          3                  91 2
             12:          1                 106 1
             13:          1                  99 7
             14:          1                 105 3
@@ -308,14 +888,40 @@ Edge A-B: 1L seen approximately 106 times, 9L seen approximately 98 times.
 
 
 
-### Using Union to estimate the size of the graph
+### Union
 
 The code for this example is [UnionSketch](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/UnionSketch.java).
 
 This example demonstrates how the Union sketch from the Data Sketches library can be used to maintain estimates of the cardinalities of sets. The Union sketch is similar to a HyperLogLogPlusPlus, but it can also be used to create the intersections of sets. We give an example of how this can be used to monitor the changes to the number of edges in the graph over time.
 
-##### Data schema
-This is our new data schema. The edge has properties called 'startDate' and 'endDate'. These will be set to the midnight before the time of the occurrence of the edge and to midnight after the time of the occurrence of the edge. There is also a size property which will be a Union. This property will be aggregated over the 'groupBy' properties of startDate and endDate.
+Properties class: com.yahoo.sketches.theta.Union
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.theta.binaryoperator.UnionAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/theta/binaryoperator/UnionAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/theta/serialisation/UnionSerialiser.html)
+
+
+##### Elements schema
+This is our new elements schema. The edge has properties called 'startDate' and 'endDate'. These will be set to the midnight before the time of the occurrence of the edge and to midnight after the time of the occurrence of the edge. There is also a size property which will be a Union. This property will be aggregated over the 'groupBy' properties of startDate and endDate.
+
 
 ```json
 {
@@ -353,8 +959,10 @@ This is our new data schema. The edge has properties called 'startDate' and 'end
 ```
 
 
-##### Data types
-We have added a new data type - 'union'. This is a com.yahoo.sketches.theta.Union object.
+##### Types schema
+We have added a new type - 'union'. This is a com.yahoo.sketches.theta.Union object.
+We also added in the serialiser and aggregator for the Union object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
 
 ```json
 {
@@ -373,7 +981,10 @@ We have added a new data type - 'union'. This is a com.yahoo.sketches.theta.Unio
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+      }
     },
     "date.latest": {
       "class": "java.util.Date",
@@ -381,13 +992,25 @@ We have added a new data type - 'union'. This is a com.yahoo.sketches.theta.Unio
         {
           "class": "uk.gov.gchq.koryphe.impl.predicate.Exists"
         }
-      ]
+      ],
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
+      }
     },
     "long.count": {
-      "class": "java.lang.Long"
+      "class": "java.lang.Long",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+      }
     },
     "union": {
-      "class": "com.yahoo.sketches.theta.Union"
+      "class": "com.yahoo.sketches.theta.Union",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.binaryoperator.UnionAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -402,46 +1025,12 @@ We have added a new data type - 'union'. This is a com.yahoo.sketches.theta.Unio
 ```
 
 
-##### Store types
-Here we have added in the serialiser and aggregator for the Union object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
-
-```json
-{
-  "types": {
-    "union": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.binaryoperator.UnionAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.theta.serialisation.UnionSerialiser"
-      }
-    },
-    "date.earliest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
-      }
-    },
-    "date.latest": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
-      }
-    },
-    "long.count": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
-      }
-    }
-  }
-}
-```
-
-
 1000 different edges were added to the graph for the day 09/01/2017 (i.e. the startDate was the midnight at the start of the 9th, and the endDate was the midnight at the end of the 9th). For each edge, an Entity was created, with a vertex called "graph". This contained a Union object to which a string consisting of the source and destination was added. 500 edges were added to the graph for the day 10/01/2017. Of these, 250 were the same as edges that had been added in the previous day, but 250 were new. Again, for each edge, an Entity was created for the vertex called "graph".
 
 Here is the Entity for the different days:
 ```
-Entity[vertex=graph,group=size,properties=Properties[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@27b71f50,endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017,startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017]]
-Entity[vertex=graph,group=size,properties=Properties[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@74971ed9,endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017,startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017]]
+Entity[vertex=graph,group=size,properties=Properties[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@216f80bb,endDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017,startDate=<java.util.Date>Mon Jan 09 00:00:00 GMT 2017]]
+Entity[vertex=graph,group=size,properties=Properties[size=<com.yahoo.sketches.theta.UnionImpl>com.yahoo.sketches.theta.UnionImpl@2cef653a,endDate=<java.util.Date>Wed Jan 11 00:00:00 GMT 2017,startDate=<java.util.Date>Tue Jan 10 00:00:00 GMT 2017]]
 
 ```
 
@@ -507,14 +1096,41 @@ The result is:
 
 
 
-### Using ReservoirItemsUnion to store a random sample of strings seen on an Element
+### ReservoirItemsUnion
 
 The code for this example is [ReservoirItemsUnion](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/ReservoirItemsUnion.java).
 
 This example demonstrates how the ReservoirItemsUnion<String> sketch from the Data Sketches library can be used to maintain estimates of properties on vertices and edges. The ReservoirItemsUnion<String> sketch allows a sample of a set of strings to be maintained. We give two examples of this. The first is if when an edge is observed there is a string property associated to it, and there are a lot of different values of that string. We may not want to store all the different values of the string, but we may want to see a random sample of them. The second example is to store on an Entity a sketch which gives a sample of the vertices that are connected to the vertex. Even if we are storing all the edges then producing a random sample of the vertices attached to a vertex may not be quick (for example if a vertex has degree 10,000 then producing a sample of a random 10 neighbours would require scanning all the edges - storing the sketch on the Entity means that the sample will be precomputed and can be returned without scanning the edges).
 
-##### Data schema
-This is our new data schema. The edge has a property called 'stringsSample'. This will store the ReservoirItemsUnion<String> object. The entity has a property called 'neighboursSample'. This will also store a ReservoirItemsUnion<String> object.
+Properties class: com.yahoo.sketches.sampling.ReservoirItemsUnion
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.sampling.binaryoperator.ReservoirItemsUnionAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/sampling/binaryoperator/ReservoirItemsUnionAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirNumbersUnionSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/sampling/serialisation/ReservoirNumbersUnionSerialiser.html)
+- [uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/datasketches/sampling/serialisation/ReservoirStringsUnionSerialiser.html)
+
+
+##### Elements schema
+This is our new elements schema. The edge has a property called 'stringsSample'. This will store the ReservoirItemsUnion<String> object. The entity has a property called 'neighboursSample'. This will also store a ReservoirItemsUnion<String> object.
+
 
 ```json
 {
@@ -545,8 +1161,10 @@ This is our new data schema. The edge has a property called 'stringsSample'. Thi
 ```
 
 
-##### Data types
-We have added a new data type - 'reservoir.strings.union'. This is a com.yahoo.sketches.sampling.ReservoirItemsUnion object.
+##### Types schema
+We have added a new type - 'reservoir.strings.union'. This is a com.yahoo.sketches.sampling.ReservoirItemsUnion object.
+We also added in the serialiser and aggregator for the ReservoirItemsUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
+
 
 ```json
 {
@@ -560,7 +1178,13 @@ We have added a new data type - 'reservoir.strings.union'. This is a com.yahoo.s
       ]
     },
     "reservoir.strings.union": {
-      "class": "com.yahoo.sketches.sampling.ReservoirItemsUnion"
+      "class": "com.yahoo.sketches.sampling.ReservoirItemsUnion",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.binaryoperator.ReservoirItemsUnionAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -569,25 +1193,6 @@ We have added a new data type - 'reservoir.strings.union'. This is a com.yahoo.s
           "class": "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
         }
       ]
-    }
-  }
-}
-```
-
-
-##### Store types
-Here we have added in the serialiser and aggregator for the ReservoirItemsUnion object. Gaffer will automatically aggregate these sketches, using the provided aggregator, so they will keep up to date as new edges are added to the graph.
-
-```json
-{
-  "types": {
-    "reservoir.strings.union": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.binaryoperator.ReservoirItemsUnionAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.sketches.datasketches.sampling.serialisation.ReservoirStringsUnionSerialiser"
-      }
     }
   }
 }
@@ -633,7 +1238,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: GDFABEFFAF, ICEAGEECFD, HHGBJHCFIE, BCIJCDCFGJ, JGBJIIJJGG, DEEGIGCBEG, HAEGIBFHDA, ECEHABGEID, CECEHFEJCI, JEHEECGIJI
+10 samples: HGDEDFFCBG, JBBJFIJJGJ, GAGABEAIJC, HCECEIEGGD, ACHCDCJFGE, EIAHFGGBBF, IHFIGAJHJI, BAFGCFEEGD, BEDIBBJIFB, BGIFIAEBBG
 
 ```
 
@@ -661,20 +1266,46 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y322, Y267, Y181, Y286, Y472, Y22, Y209, Y107, Y204, Y92
+10 samples: Y152, Y373, Y391, Y224, Y142, Y163, Y134, Y438, Y178, Y171
 
 ```
 
 
 
-### Using a TimestampSet to record the set of timestamps an element was active
+### RBMBackedTimestampSet
 
 The code for this example is [TimestampSet](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/TimestampSet.java).
 
 This example demonstrates how the TimestampSet property can be used to maintain a set of the timestamps at which an element was seen active. In this example we record the timestamps to minute level accuracy, i.e. the seconds are ignored.
 
-##### Data schema
-This is our new data schema. The edge has a property called 'timestampSet'. This will store the TimestampSet object, which is actually a 'RBMBackedTimestampSet'.
+Properties class: uk.gov.gchq.gaffer.time.RBMBackedTimestampSet
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.time.binaryoperator.RBMBackedTimestampSetAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/time/binaryoperator/RBMBackedTimestampSetAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.time.serialisation.RBMBackedTimestampSetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/time/serialisation/RBMBackedTimestampSetSerialiser.html)
+
+
+##### Elements schema
+This is our new elements schema. The edge has a property called 'timestampSet'. This will store the TimestampSet object, which is actually a 'RBMBackedTimestampSet'.
+
 
 ```json
 {
@@ -692,8 +1323,10 @@ This is our new data schema. The edge has a property called 'timestampSet'. This
 ```
 
 
-##### Data types
-We have added a new data type - 'timestamp.set'. This is a uk.gov.gchq.gaffer.time.RBMBackedTimestampSet object.
+##### Types schema
+We have added a new type - 'timestamp.set'. This is a uk.gov.gchq.gaffer.time.RBMBackedTimestampSet object.
+We also added in the serialiser and aggregator for the RBMBackedTimestampSet object. Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active.
+
 
 ```json
 {
@@ -707,7 +1340,13 @@ We have added a new data type - 'timestamp.set'. This is a uk.gov.gchq.gaffer.ti
       ]
     },
     "timestamp.set": {
-      "class": "uk.gov.gchq.gaffer.time.RBMBackedTimestampSet"
+      "class": "uk.gov.gchq.gaffer.time.RBMBackedTimestampSet",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.time.binaryoperator.RBMBackedTimestampSetAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.time.serialisation.RBMBackedTimestampSetSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -716,25 +1355,6 @@ We have added a new data type - 'timestamp.set'. This is a uk.gov.gchq.gaffer.ti
           "class": "uk.gov.gchq.koryphe.impl.predicate.IsFalse"
         }
       ]
-    }
-  }
-}
-```
-
-
-##### Store types
-Here we have added in the serialiser and aggregator for the RBMBackedTimestampSet object. Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active.
-
-```json
-{
-  "types": {
-    "timestamp.set": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.time.binaryoperator.RBMBackedTimestampSetAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.time.serialisation.RBMBackedTimestampSetSerialiser"
-      }
     }
   }
 }
@@ -758,14 +1378,39 @@ Edge A-B was first seen at 2017-01-08T07:29:00Z, last seen at 2017-12-24T08:00:0
 
 
 
-### Using a BoundedTimestampSet to record a sample of the set of timestamps an element was active
+### BoundedTimestampSet
 
 The code for this example is [BoundedTimestampSet](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/properties/walkthrough/BoundedTimestampSet.java).
 
 This example demonstrates how the BoundedTimestampSet property can be used to maintain a set of the timestamps at which an element was seen active. If this set becomes larger than a size specified by the user then a uniform random sample of the timestamps is maintained. In this example we record the timestamps to minute level accuracy, i.e. the seconds are ignored, and specify that at most 25 timestamps should be retained.
 
-##### Data schema
-This is our new data schema. The edge has a property called 'boundedTimestampSet'. This will store the BoundedTimestampSet object, which is actually a 'BoundedTimestampSet'.
+Properties class: uk.gov.gchq.gaffer.time.BoundedTimestampSet
+
+
+Predicates:
+
+- [uk.gov.gchq.koryphe.impl.predicate.And](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/And.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Exists](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Exists.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsA](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsA.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsEqual](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsEqual.html)
+- [uk.gov.gchq.koryphe.impl.predicate.IsIn](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/IsIn.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Not](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Not.html)
+- [uk.gov.gchq.koryphe.impl.predicate.Or](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/Or.html)
+
+
+Aggregators:
+
+- [uk.gov.gchq.gaffer.time.binaryoperator.BoundedTimestampSetAggregator](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/time/binaryoperator/BoundedTimestampSetAggregator.html)
+- [uk.gov.gchq.koryphe.impl.binaryoperator.First](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/binaryoperator/First.html)
+
+
+To Bytes Serialisers:
+
+- [uk.gov.gchq.gaffer.time.serialisation.BoundedTimestampSetSerialiser](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/time/serialisation/BoundedTimestampSetSerialiser.html)
+
+
+##### Elements schema
+This is our new schema. The edge has a property called 'boundedTimestampSet'. This will store the BoundedTimestampSet object, which is actually a 'BoundedTimestampSet'.
 
 ```json
 {
@@ -783,8 +1428,12 @@ This is our new data schema. The edge has a property called 'boundedTimestampSet
 ```
 
 
-##### Data types
-We have added a new data type - 'bounded.timestamp.set'. This is a uk.gov.gchq.gaffer.time.BoundedTimestampSet object.
+##### Types schema
+We have added a new type - 'bounded.timestamp.set'. This is a uk.gov.gchq.gaffer.time.BoundedTimestampSet object.
+We have added in the serialiser and aggregator for the BoundedTimestampSet object.
+Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active.
+Once the size of the set becomes larger than 25 then a uniform random sample of size at most 25 of the timestamps is maintained.
+
 
 ```json
 {
@@ -798,7 +1447,13 @@ We have added a new data type - 'bounded.timestamp.set'. This is a uk.gov.gchq.g
       ]
     },
     "bounded.timestamp.set": {
-      "class": "uk.gov.gchq.gaffer.time.BoundedTimestampSet"
+      "class": "uk.gov.gchq.gaffer.time.BoundedTimestampSet",
+      "aggregateFunction": {
+        "class": "uk.gov.gchq.gaffer.time.binaryoperator.BoundedTimestampSetAggregator"
+      },
+      "serialiser": {
+        "class": "uk.gov.gchq.gaffer.time.serialisation.BoundedTimestampSetSerialiser"
+      }
     },
     "false": {
       "class": "java.lang.Boolean",
@@ -813,30 +1468,11 @@ We have added a new data type - 'bounded.timestamp.set'. This is a uk.gov.gchq.g
 ```
 
 
-##### Store types
-Here we have added in the serialiser and aggregator for the BoundedTimestampSet object. Gaffer will automatically aggregate these sets together to maintain a set of all the times the element was active. Once the size of the set becomes larger than 25 then a uniform random sample of size at most 25 of the timestamps is maintained.
-
-```json
-{
-  "types": {
-    "bounded.timestamp.set": {
-      "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.time.binaryoperator.BoundedTimestampSetAggregator"
-      },
-      "serialiser": {
-        "class": "uk.gov.gchq.gaffer.time.serialisation.BoundedTimestampSetSerialiser"
-      }
-    }
-  }
-}
-```
-
-
 There are two edges in the graph. Edge A-B was added 3 times, and each time it had the 'boundedTimestampSet' property containing a randomly generated timestamp from 2017. Edge A-C was added 1000 times, and each time it also had the 'boundedTimestampSet' property containing a randomly generated timestamp from 2017. Here are the edges:
 
 ```
 Edge[source=A,destination=B,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=NOT_FULL,maxSize=25,timestamps=2017-02-12T14:21:00Z,2017-03-21T18:09:00Z,2017-12-24T08:00:00Z]]]
-Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-18T20:35:00Z,2017-01-19T01:57:00Z,2017-01-24T04:27:00Z,2017-02-08T09:55:00Z,2017-02-13T06:34:00Z,2017-02-23T01:50:00Z,2017-03-12T00:16:00Z,2017-04-06T13:29:00Z,2017-04-20T16:25:00Z,2017-05-24T19:41:00Z,2017-06-07T11:58:00Z,2017-06-07T18:21:00Z,2017-06-07T22:46:00Z,2017-06-24T00:41:00Z,2017-07-03T08:57:00Z,2017-07-26T10:39:00Z,2017-07-29T14:21:00Z,2017-08-05T04:32:00Z,2017-09-12T15:59:00Z,2017-09-29T22:02:00Z,2017-10-01T06:29:00Z,2017-10-19T20:44:00Z,2017-11-10T07:55:00Z,2017-12-12T06:03:00Z,2017-12-18T08:07:00Z]]]
+Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-23T04:59:00Z,2017-01-29T21:10:00Z,2017-02-06T19:43:00Z,2017-02-18T11:06:00Z,2017-03-06T06:45:00Z,2017-03-19T01:05:00Z,2017-03-26T18:01:00Z,2017-03-27T21:45:00Z,2017-03-29T11:57:00Z,2017-05-02T03:42:00Z,2017-05-08T15:32:00Z,2017-05-11T02:20:00Z,2017-05-26T06:33:00Z,2017-05-30T15:09:00Z,2017-06-01T05:27:00Z,2017-07-03T16:59:00Z,2017-07-26T02:05:00Z,2017-07-31T03:36:00Z,2017-08-16T14:37:00Z,2017-10-08T17:28:00Z,2017-10-30T05:31:00Z,2017-11-14T09:56:00Z,2017-11-26T12:20:00Z,2017-11-27T18:14:00Z,2017-12-31T15:46:00Z]]]
 
 ```
 

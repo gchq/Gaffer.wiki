@@ -23,30 +23,32 @@ _This page has been generated from code. To make any changes please update the e
 5. [AddElementsFromSocket](#addelementsfromsocket-example)
 6. [CountGroups](#countgroups-example)
 7. [ExportToGafferResultCache](#exporttogafferresultcache-example)
-8. [ExportToSet](#exporttoset-example)
-9. [GenerateElements](#generateelements-example)
-10. [GenerateObjects](#generateobjects-example)
-11. [GetAdjacentIds](#getadjacentids-example)
-12. [GetAllElements](#getallelements-example)
-13. [GetAllJobDetails](#getalljobdetails-example)
-14. [GetElements](#getelements-example)
-15. [GetGafferResultCacheExport](#getgafferresultcacheexport-example)
-16. [GetJobDetails](#getjobdetails-example)
-17. [GetJobResults](#getjobresults-example)
-18. [GetSetExport](#getsetexport-example)
-19. [Limit](#limit-example)
-20. [Max](#max-example)
-21. [Min](#min-example)
-22. [NamedOperation](#namedoperation-example)
-23. [Sort](#sort-example)
-24. [ToArray](#toarray-example)
-25. [ToCsv](#tocsv-example)
-26. [ToEntitySeeds](#toentityseeds-example)
-27. [ToList](#tolist-example)
-28. [ToMap](#tomap-example)
-29. [ToSet](#toset-example)
-30. [ToStream](#tostream-example)
-31. [ToVertices](#tovertices-example)
+8. [ExportToOtherAuthorisedGraph](#exporttootherauthorisedgraph-example)
+9. [ExportToOtherGraph](#exporttoothergraph-example)
+10. [ExportToSet](#exporttoset-example)
+11. [GenerateElements](#generateelements-example)
+12. [GenerateObjects](#generateobjects-example)
+13. [GetAdjacentIds](#getadjacentids-example)
+14. [GetAllElements](#getallelements-example)
+15. [GetAllJobDetails](#getalljobdetails-example)
+16. [GetElements](#getelements-example)
+17. [GetGafferResultCacheExport](#getgafferresultcacheexport-example)
+18. [GetJobDetails](#getjobdetails-example)
+19. [GetJobResults](#getjobresults-example)
+20. [GetSetExport](#getsetexport-example)
+21. [Limit](#limit-example)
+22. [Max](#max-example)
+23. [Min](#min-example)
+24. [NamedOperation](#namedoperation-example)
+25. [Sort](#sort-example)
+26. [ToArray](#toarray-example)
+27. [ToCsv](#tocsv-example)
+28. [ToEntitySeeds](#toentityseeds-example)
+29. [ToList](#tolist-example)
+30. [ToMap](#tomap-example)
+31. [ToSet](#toset-example)
+32. [ToStream](#tostream-example)
+33. [ToVertices](#tovertices-example)
 
 
 In addition to these core operations, stores can implement their own specific operations. See [Accumulo specific operation examples](https://github.com/gchq/Gaffer/wiki/Accumulo-specific-operation-examples).
@@ -584,7 +586,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=1cc13e03-0164-45c6-9f05-cd889ec553d1,userId=user01,status=RUNNING,startTime=1500045828321,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@42d094d7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@3a5682f4, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@6c8826f7, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@70308c8a]]]
+JobDetail[jobId=07596588-7600-49a8-b950-18daa2c51d62,userId=user01,status=RUNNING,startTime=1502703036125,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@4121592d, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@69c7e568, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@152b4186, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@3489a762]]]
 ```
 -----------------------------------------------
 
@@ -620,7 +622,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "1cc13e03-0164-45c6-9f05-cd889ec553d1",
+    "jobId" : "07596588-7600-49a8-b950-18daa2c51d62",
     "key" : "ALL"
   } ]
 }
@@ -743,6 +745,485 @@ uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport:
     Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
     Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
 ```
+-----------------------------------------------
+
+
+
+
+ExportToOtherAuthorisedGraph example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherAuthorisedGraph](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/export/graph/ExportToOtherAuthorisedGraph.html).
+
+These export examples export all edges in the example graph to another Gaffer instance using Operation Auths against the user. 
+
+To add this operation to your Gaffer graph you will need to write your own version of [ExportToOtherAuthorisedGraphOperationDeclarations.json](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/road-traffic-rest/src/main/resources/ExportToOtherAuthorisedGraphOperationDeclarations.json) containing the user auths, and then set this property: gaffer.store.operation.declarations=/path/to/ExportToOtherAuthorisedGraphOperationDeclarations.json
+
+
+### Required fields
+The following fields are required: 
+- graphId
+
+
+#### Export to preconfigured graph
+
+This example will export all Edges with group 'edge' to another Gaffer graph with ID 'graph2'. The graph will be loaded from the configured GraphLibrary, so it must already exist. In order to export to graph2 the user must have the required user authorisations that were configured for this operation.
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherAuthorisedGraph.Builder()
+                        .graphId("graph2")
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherAuthorisedGraph",
+    "graphId" : "graph2"
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Export to new graph using preconfigured schema and properties
+
+This example will export all Edges with group 'edge' to another Gaffer graph with new ID 'newGraphId'. The new graph will have a parent Schema and Store Properties within the graph library specifed by the ID's schemaId1 and storePropsId1. In order to export to newGraphId with storePropsId1 and schemaId1 the user must have the required user authorisations that were configured for this operation to use each of these 3 ids.
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherAuthorisedGraph.Builder()
+                        .graphId("newGraphId")
+                        .parentStorePropertiesId("storePropsId1")
+                        .parentSchemaIds("schemaId1")
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherAuthorisedGraph",
+    "graphId" : "newGraphId",
+    "parentSchemaIds" : [ "schemaId1" ],
+    "parentStorePropertiesId" : "storePropsId1"
+  } ]
+}
+```
+
+-----------------------------------------------
+
+
+
+
+ExportToOtherGraph example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/operation/export/graph/ExportToOtherGraph.html).
+
+These export examples export all edges in the example graph to another Gaffer instance. 
+
+To add this operation to your Gaffer graph you will need to include the ExportToOtherGraphOperationDeclarations.json in your store properties, i.e. set this property: gaffer.store.operation.declarations=ExportToOtherGraphOperationDeclarations.json
+
+
+### Required fields
+The following fields are required: 
+- graphId
+
+
+#### Simple export
+
+This example will export all Edges with group 'edge' to another Gaffer graph with new ID 'newGraphId'. The new graph will have the same schema and same store properties as the current graph. In this case it will just create another table in accumulo called 'newGraphId'.
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherGraph.Builder()
+                        .graphId("newGraphId")
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph",
+    "graphId" : "newGraphId"
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Simple export with custom graph
+
+This example will export all Edges with group 'edge' to another Gaffer graph with new ID 'newGraphId'. The new graph will have the custom provided schema (note it must contain the same Edge group 'edge' otherwise the exported edges will be invalid') and custom store properties. The store properties could be any store properties e.g. Accumulo, HBase, Map, Proxy store properties.
+
+As Java:
+
+
+```java
+final Schema schema = Schema.fromJson(StreamUtil.openStreams(getClass(), "operation/schema"));
+final StoreProperties storeProperties = StoreProperties.loadStoreProperties(StreamUtil.openStream(getClass(), "othermockaccumulostore.properties"));
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherGraph.Builder()
+                        .graphId("newGraphId")
+                        .schema(schema)
+                        .storeProperties(storeProperties)
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph",
+    "graphId" : "newGraphId",
+    "schema" : {
+      "edges" : {
+        "edge" : {
+          "properties" : {
+            "count" : "int"
+          },
+          "groupBy" : [ ],
+          "source" : "int",
+          "destination" : "int",
+          "directed" : "true"
+        }
+      },
+      "entities" : {
+        "entity" : {
+          "properties" : {
+            "count" : "int"
+          },
+          "groupBy" : [ ],
+          "vertex" : "int"
+        }
+      },
+      "vertexSerialiser" : {
+        "class" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser"
+      },
+      "types" : {
+        "int" : {
+          "serialiser" : {
+            "class" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.CompactRawIntegerSerialiser"
+          },
+          "aggregateFunction" : {
+            "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+          },
+          "class" : "java.lang.Integer"
+        },
+        "true" : {
+          "validateFunctions" : [ {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
+          } ],
+          "class" : "java.lang.Boolean"
+        }
+      }
+    },
+    "storeProperties" : {
+      "accumulo.instance" : "someInstanceName",
+      "gaffer.cache.service.class" : "uk.gov.gchq.gaffer.cache.impl.JcsCacheService",
+      "accumulo.password" : "password",
+      "accumulo.zookeepers" : "aZookeeper",
+      "gaffer.store.class" : "uk.gov.gchq.gaffer.accumulostore.MockAccumuloStore",
+      "gaffer.store.job.tracker.enabled" : "true",
+      "gaffer.store.operation.declarations" : "NamedOperationDeclarations.json,ResultCacheExportOperations.json,ExportToOtherGraphOperationDeclarations.json",
+      "gaffer.store.properties.class" : "uk.gov.gchq.gaffer.accumulostore.AccumuloProperties",
+      "accumulo.user" : "user01"
+    }
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Simple to other gaffer rest api
+
+This example will export all Edges with group 'edge' to another Gaffer REST API.To export to another Gaffer REST API, we go via a Gaffer Proxy Store. We just need to tell the proxy store the host, port and context root of the REST API.Note that you will need to include the proxy-store module as a maven dependency to do this.
+
+As Java:
+
+
+```java
+final ProxyProperties proxyProperties = new ProxyProperties();
+proxyProperties.setStoreClass(ProxyStore.class);
+proxyProperties.setStorePropertiesClass(ProxyProperties.class);
+proxyProperties.setGafferHost("localhost");
+proxyProperties.setGafferPort(8081);
+proxyProperties.setGafferContextRoot("/rest/v1");
+
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherGraph.Builder()
+                        .graphId("otherGafferRestApiGraphId")
+                        .storeProperties(proxyProperties)
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph",
+    "graphId" : "otherGafferRestApiGraphId",
+    "storeProperties" : {
+      "gaffer.host" : "localhost",
+      "gaffer.context-root" : "/rest/v1",
+      "gaffer.store.class" : "uk.gov.gchq.gaffer.proxystore.ProxyStore",
+      "gaffer.port" : "8081",
+      "gaffer.store.properties.class" : "uk.gov.gchq.gaffer.proxystore.ProxyProperties"
+    }
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Simple export using graph from graph library
+
+This example will export all Edges with group 'edge' to another existing graph 'exportGraphId' using a GraphLibrary.We demonstrate here that if we use a GraphLibrary, we can register a graph ID and reference it from the export operation. This means the user does not have to proxy all the schema and store properties when they configure the export operation, they can just provide the ID.
+
+As Java:
+
+
+```java
+// Setup the graphLibrary with an export graph
+final FileGraphLibrary graphLibrary = new FileGraphLibrary("target/ExportToOtherGraphGraphLibrary");
+
+final AccumuloProperties exportStoreProperties = new AccumuloProperties();
+exportStoreProperties.setId("exportStorePropertiesId");
+// set other store property config here.
+
+final Schema exportSchema = new Schema.Builder()
+        .id("exportSchemaId")
+        .edge("edge", new SchemaEdgeDefinition.Builder()
+                .source("int")
+                .destination("int")
+                .directed("true")
+                .property("count", "int")
+                .aggregate(false)
+                .build())
+        .type("int", Integer.class)
+        .type("true", new TypeDefinition.Builder()
+                .clazz(Boolean.class)
+                .validateFunctions(new IsTrue())
+                .build())
+        .build();
+
+graphLibrary.addOrUpdate("exportGraphId", exportSchema, exportStoreProperties);
+
+final Graph graph = new Graph.Builder()
+        .graphId("graph1")
+        .addSchemas(StreamUtil.openStreams(getClass(), "operation/schema"))
+        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
+        .library(graphLibrary)
+        .build();
+
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherGraph.Builder()
+                        .graphId("exportGraphId")
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph",
+    "graphId" : "exportGraphId"
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Export to new graph based on config from graph library
+
+Similar to the previous example, this example will export all Edges with group 'edge' to another graph using a GraphLibrary. But in this example we show that you can export to a new graph with id newGraphId by chosing any combination of schema and store properties registered in the GraphLibrary. This is useful as a system administrator could register various different store properties, of different Accumulo/HBase clusters and a user could them just select which one to use by referring to the relevant store properties ID.
+
+As Java:
+
+
+```java
+// Setup the graphLibrary with a schema and store properties for exporting
+final FileGraphLibrary graphLibrary = new FileGraphLibrary("target/ExportToOtherGraphGraphLibrary");
+
+final AccumuloProperties exportStoreProperties = new AccumuloProperties();
+exportStoreProperties.setId("exportStorePropertiesId");
+// set other store property config here.
+graphLibrary.addProperties("exportStorePropertiesId", exportStoreProperties);
+
+final Schema exportSchema = new Schema.Builder()
+        .id("exportSchemaId")
+        .edge("edge", new SchemaEdgeDefinition.Builder()
+                .source("int")
+                .destination("int")
+                .directed("true")
+                .property("count", "int")
+                .aggregate(false)
+                .build())
+        .type("int", Integer.class)
+        .type("true", new TypeDefinition.Builder()
+                .clazz(Boolean.class)
+                .validateFunctions(new IsTrue())
+                .build())
+        .build();
+graphLibrary.addSchema("exportSchemaId", exportSchema);
+
+final Graph graph = new Graph.Builder()
+        .graphId("graph1")
+        .addSchemas(StreamUtil.openStreams(getClass(), "operation/schema"))
+        .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
+        .library(graphLibrary)
+        .build();
+
+final OperationChain<Iterable<? extends Element>> opChain =
+        new OperationChain.Builder()
+                .first(new GetAllElements.Builder()
+                        .view(new View.Builder()
+                                .edge("edge")
+                                .build())
+                        .build())
+                .then(new ExportToOtherGraph.Builder()
+                        .graphId("newGraphId")
+                        .parentSchemaIds("exportSchemaId")
+                        .parentStorePropertiesId("exportStorePropertiesId")
+                        .build())
+                .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
+    "view" : {
+      "edges" : {
+        "edge" : { }
+      },
+      "entities" : { }
+    }
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.export.graph.ExportToOtherGraph",
+    "graphId" : "newGraphId",
+    "parentSchemaIds" : [ "exportSchemaId" ],
+    "parentStorePropertiesId" : "exportStorePropertiesId"
+  } ]
+}
+```
+
 -----------------------------------------------
 
 
@@ -1602,8 +2083,8 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=e5898aca-65ef-45e8-b7c9-72a5e1e416aa,userId=UNKNOWN,status=FINISHED,startTime=1500045829311,endTime=1500045829312,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@14fadf3b, uk.gov.gchq.gaffer.operation.impl.add.AddElements@167b0d35]]]
-JobDetail[jobId=f46a78a9-f774-41a6-b3be-6cd543aefd2f,userId=user01,status=RUNNING,startTime=1500045829315,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@323e61d1]]]
+JobDetail[jobId=ed56d039-8f29-4dae-ac46-901dabe3924e,userId=UNKNOWN,status=FINISHED,startTime=1502703039863,endTime=1502703039864,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@71153b79, uk.gov.gchq.gaffer.operation.impl.add.AddElements@50e83333]]]
+JobDetail[jobId=e006eebf-e93a-42ad-9d62-8772d22409f2,userId=user01,status=RUNNING,startTime=1502703039865,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@38b82362]]]
 ```
 -----------------------------------------------
 
@@ -2239,7 +2720,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=c1468cc4-7b52-49a5-a3d5-0e12cd2bc7e1,userId=user01,status=RUNNING,startTime=1500045829664,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@21ee21f2, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@368d3f5c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@1aea598c, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4bcfd619]]]
+JobDetail[jobId=67cd5705-f26e-48e7-90d4-c290001cff37,userId=user01,status=RUNNING,startTime=1502703040665,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@26ca3dfb, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@56a48892, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@47a1d1af, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@60d5059]]]
 ```
 -----------------------------------------------
 
@@ -2275,7 +2756,7 @@ As JSON:
 {
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "c1468cc4-7b52-49a5-a3d5-0e12cd2bc7e1",
+    "jobId" : "67cd5705-f26e-48e7-90d4-c290001cff37",
     "key" : "ALL"
   } ]
 }
@@ -2454,7 +2935,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=fa8dc210-e0fd-4ef7-81ad-f2a432251216,userId=user01,status=RUNNING,startTime=1500045830064,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
+JobDetail[jobId=1c505429-a890-43e4-86ab-c8a1c605d0bf,userId=user01,status=RUNNING,startTime=1502703041605,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@49c320fb, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@11add90a, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4604e9da]]]
 ```
 -----------------------------------------------
 
@@ -2487,14 +2968,14 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails",
-  "jobId" : "fa8dc210-e0fd-4ef7-81ad-f2a432251216"
+  "jobId" : "1c505429-a890-43e4-86ab-c8a1c605d0bf"
 }
 ```
 
 Result:
 
 ```
-JobDetail[jobId=fa8dc210-e0fd-4ef7-81ad-f2a432251216,userId=user01,status=FINISHED,startTime=1500045830064,endTime=1500045830064,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@58b9ef8d, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@75d21645, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@2eed7c1d]]]
+JobDetail[jobId=1c505429-a890-43e4-86ab-c8a1c605d0bf,userId=user01,status=FINISHED,startTime=1502703041605,endTime=1502703041605,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@49c320fb, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@11add90a, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4604e9da]]]
 ```
 -----------------------------------------------
 
@@ -2538,7 +3019,7 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobResults",
-  "jobId" : "7ec372ef-4c9e-4f8d-9834-6ac847e20632"
+  "jobId" : "d3b6c714-caff-4b6e-929a-5a364f93b2af"
 }
 ```
 
@@ -2836,7 +3317,91 @@ As JSON:
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
     "class" : "uk.gov.gchq.gaffer.operation.impl.Limit",
-    "resultLimit" : 3
+    "resultLimit" : 3,
+    "truncate" : true
+  } ]
+}
+```
+
+Result:
+
+```
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+```
+-----------------------------------------------
+
+#### Limit elements to 3 without truncation
+
+Setting this flag to false will throw an error instead of truncating the iterable. In this case there are more than 3 elements, so when executed a LimitExceededException would be thrown.
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain = new OperationChain.Builder()
+        .first(new GetAllElements())
+        .then(new Limit<>(3, false))
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.Limit",
+    "resultLimit" : 3,
+    "truncate" : false
+  } ]
+}
+```
+
+-----------------------------------------------
+
+#### Limit elements to 3 with builder
+
+A builder can also be used to create the limit - note that truncate is set to true by default, so in this case it is redundant, but simply shown for demonstration.
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain = new OperationChain.Builder()
+        .first(new GetAllElements())
+        .then(new Limit.Builder<Element>()
+                .resultLimit(3)
+                .truncate(true)
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.Limit",
+    "resultLimit" : 3,
+    "truncate" : true
   } ]
 }
 ```
@@ -3619,7 +4184,84 @@ As JSON:
       "groups" : [ "entity", "edge" ],
       "reversed" : false
     } ],
-    "resultLimit" : 10
+    "resultLimit" : 10,
+    "deduplicate" : true
+  } ]
+}
+```
+
+Result:
+
+```
+Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
+Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+```
+-----------------------------------------------
+
+#### Sort on count without deduplicating
+
+Deduplication is true by default.
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final OperationChain<Iterable<? extends Element>> opChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed(1), new EntitySeed(2))
+                .build())
+        .then(new Sort.Builder()
+                .comparators(new ElementPropertyComparator.Builder()
+                        .groups("entity", "edge")
+                        .property("count")
+                        .reverse(false)
+                        .build())
+                .resultLimit(10)
+                .deduplicate(false)
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "operations" : [ {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+    "input" : [ {
+      "vertex" : 1,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    }, {
+      "vertex" : 2,
+      "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+    } ]
+  }, {
+    "class" : "uk.gov.gchq.gaffer.operation.impl.compare.Sort",
+    "comparators" : [ {
+      "class" : "uk.gov.gchq.gaffer.data.element.comparison.ElementPropertyComparator",
+      "property" : "count",
+      "groups" : [ "entity", "edge" ],
+      "reversed" : false
+    } ],
+    "resultLimit" : 10,
+    "deduplicate" : false
   } ]
 }
 ```
@@ -3628,8 +4270,13 @@ Result:
 
 ```
 Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
+Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -3748,7 +4395,8 @@ As JSON:
       "groups" : [ "entity", "edge" ],
       "reversed" : false
     } ],
-    "resultLimit" : 4
+    "resultLimit" : 4,
+    "deduplicate" : true
   } ]
 }
 ```
@@ -3758,6 +4406,7 @@ Result:
 ```
 Entity[vertex=2,group=entity,properties=Properties[score=<java.lang.Integer>2,count=<java.lang.Integer>1]]
 Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
+Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>5,count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
