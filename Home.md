@@ -15,3 +15,4 @@
   * [Road Traffic Example](https://github.com/gchq/Gaffer/blob/master/example/road-traffic/README.md)
 * [Ways of Working](https://github.com/gchq/Gaffer/wiki/Ways-of-Working)
 * [Javadoc](http://gchq.github.io/Gaffer)
+* [FAQs](https://github.com/gchq/Gaffer/wiki/FAQs)
