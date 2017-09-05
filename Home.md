@@ -6,6 +6,7 @@
   * [HBase Store](https://github.com/gchq/Gaffer/blob/master/store-implementation/hbase-store/README.md)
   * [Map Store](https://github.com/gchq/Gaffer/blob/master/store-implementation/map-store/README.md)
   * [Proxy Store](https://github.com/gchq/Gaffer/blob/master/store-implementation/proxy-store/README.md)
+  * [Parquet Store](https://github.com/gchq/Gaffer/blob/master/store-implementation/parquet-store/README.md)
 * Core Components
   * [Serialisation](https://github.com/gchq/Gaffer/blob/master/core/serialisation/README.md)
   * [Data (Functions and Predicates)](https://github.com/gchq/Gaffer/blob/master/core/data/README.md)
