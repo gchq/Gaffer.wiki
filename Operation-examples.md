@@ -195,8 +195,7 @@ When running an AddElementsFromHdfs on Accumulo, if you do not specify useProvid
 ### Required fields
 The following fields are required: 
 - failurePath
-- mapperGeneratorClassName
-- inputPaths
+- inputMapperPairs
 - outputPath
 - jobInitialiser
 
@@ -208,13 +207,12 @@ As Java:
 
 ```java
 final AddElementsFromHdfs operation = new AddElementsFromHdfs.Builder()
-        .addInputPath("/path/to/input/fileOrFolder")
+        .addinputMapperPair("/path/to/input/fileOrFolder", TextMapperGeneratorImpl.class.getName())
         .outputPath("/path/to/output/folder")
         .failurePath("/path/to/failure/folder")
         .splitsFilePath("/path/to/splits/file")
         .workingPath("/tmp/workingDir")
         .useProvidedSplits(false)
-        .mapperGenerator(TextMapperGeneratorImpl.class)
         .jobInitialiser(new TextJobInitialiser())
         .minReducers(10)
         .maxReducers(100)
@@ -248,19 +246,44 @@ final Graph graph = new Graph.Builder()
         .build();
 
 final AddElementsFromHdfs operation = new AddElementsFromHdfs.Builder()
-        .addInputPath(inputPath)
+        .addinputMapperPair(inputPath, TextMapperGeneratorImpl.class.getName())
         .outputPath(outputPath)
         .failurePath(failurePath)
         .splitsFilePath("/tmp/splits")
         .workingPath("/tmp/workingDir")
         .useProvidedSplits(false)
-        .mapperGenerator(TextMapperGeneratorImpl.class)
         .jobInitialiser(new TextJobInitialiser())
         .minReducers(10)
         .maxReducers(100)
         .build();
 
 graph.execute(operation, new User());
+```
+
+-----------------------------------------------
+
+#### Add elements from hdfs with multiple input
+
+As Java:
+
+
+```java
+final Map<String, String> inputMapperMap = new HashMap<>();
+inputMapperMap.put("/path/to/first/inputFileOrFolder", TextMapperGeneratorImpl.class.getName());
+inputMapperMap.put("/path/to/second/inputFileOrFolder", TextMapperGeneratorImpl.class.getName());
+
+final AddElementsFromHdfs operation = new AddElementsFromHdfs.Builder()
+        .inputMapperPairs(inputMapperMap)
+        .addinputMapperPair("/path/to/third/inputFileOrFolder", TextMapperGeneratorImpl.class.getName())
+        .outputPath("/path/to/output/folder")
+        .failurePath("/path/to/failure/folder")
+        .splitsFilePath("/path/to/splits/file")
+        .workingPath("/tmp/workingDir")
+        .useProvidedSplits(false)
+        .jobInitialiser(new TextJobInitialiser())
+        .minReducers(10)
+        .maxReducers(100)
+        .build();
 ```
 
 -----------------------------------------------
@@ -408,6 +431,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -452,6 +476,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -510,6 +535,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -571,6 +597,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -586,7 +613,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=07596588-7600-49a8-b950-18daa2c51d62,userId=user01,status=RUNNING,startTime=1502703036125,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@4121592d, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@69c7e568, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@152b4186, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@3489a762]]]
+JobDetail[jobId=91a31216-4577-45ec-932d-e8e8960a095e,userId=user01,status=RUNNING,startTime=1504866939998,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@1d11b99, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@1324ce92, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@34f66cc9, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@6ec9b4be]]]
 ```
 -----------------------------------------------
 
@@ -620,9 +647,10 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "07596588-7600-49a8-b950-18daa2c51d62",
+    "jobId" : "91a31216-4577-45ec-932d-e8e8960a095e",
     "key" : "ALL"
   } ]
 }
@@ -690,6 +718,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -790,6 +819,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -835,6 +865,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -897,6 +928,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -944,6 +976,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -962,9 +995,9 @@ As JSON:
             "count" : "int"
           },
           "groupBy" : [ ],
-          "source" : "int",
           "destination" : "int",
-          "directed" : "true"
+          "directed" : "true",
+          "source" : "int"
         }
       },
       "entities" : {
@@ -976,14 +1009,8 @@ As JSON:
           "vertex" : "int"
         }
       },
-      "vertexSerialiser" : {
-        "class" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.RawIntegerSerialiser"
-      },
       "types" : {
         "int" : {
-          "serialiser" : {
-            "class" : "uk.gov.gchq.gaffer.serialisation.implementation.raw.CompactRawIntegerSerialiser"
-          },
           "aggregateFunction" : {
             "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
           },
@@ -999,12 +1026,12 @@ As JSON:
     },
     "storeProperties" : {
       "accumulo.instance" : "someInstanceName",
-      "gaffer.cache.service.class" : "uk.gov.gchq.gaffer.cache.impl.JcsCacheService",
+      "gaffer.cache.service.class" : "uk.gov.gchq.gaffer.cache.impl.HashMapCacheService",
       "accumulo.password" : "password",
       "accumulo.zookeepers" : "aZookeeper",
       "gaffer.store.class" : "uk.gov.gchq.gaffer.accumulostore.MockAccumuloStore",
       "gaffer.store.job.tracker.enabled" : "true",
-      "gaffer.store.operation.declarations" : "NamedOperationDeclarations.json,ResultCacheExportOperations.json,ExportToOtherGraphOperationDeclarations.json",
+      "gaffer.store.operation.declarations" : "ExportToOtherGraphOperationDeclarations.json",
       "gaffer.store.properties.class" : "uk.gov.gchq.gaffer.accumulostore.AccumuloProperties",
       "accumulo.user" : "user01"
     }
@@ -1048,6 +1075,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -1081,7 +1109,7 @@ As Java:
 
 ```java
 // Setup the graphLibrary with an export graph
-final FileGraphLibrary graphLibrary = new FileGraphLibrary("target/ExportToOtherGraphGraphLibrary");
+final GraphLibrary graphLibrary = new FileGraphLibrary("target/graphLibrary");
 
 final AccumuloProperties exportStoreProperties = new AccumuloProperties();
 exportStoreProperties.setId("exportStorePropertiesId");
@@ -1106,10 +1134,9 @@ final Schema exportSchema = new Schema.Builder()
 graphLibrary.addOrUpdate("exportGraphId", exportSchema, exportStoreProperties);
 
 final Graph graph = new Graph.Builder()
-        .graphId("graph1")
+        .config(StreamUtil.openStream(getClass(), "graphConfigWithLibrary.json"))
         .addSchemas(StreamUtil.openStreams(getClass(), "operation/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
-        .library(graphLibrary)
         .build();
 
 final OperationChain<Iterable<? extends Element>> opChain =
@@ -1130,6 +1157,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -1156,7 +1184,7 @@ As Java:
 
 ```java
 // Setup the graphLibrary with a schema and store properties for exporting
-final FileGraphLibrary graphLibrary = new FileGraphLibrary("target/ExportToOtherGraphGraphLibrary");
+final GraphLibrary graphLibrary = new FileGraphLibrary("target/graphLibrary");
 
 final AccumuloProperties exportStoreProperties = new AccumuloProperties();
 exportStoreProperties.setId("exportStorePropertiesId");
@@ -1181,10 +1209,9 @@ final Schema exportSchema = new Schema.Builder()
 graphLibrary.addSchema("exportSchemaId", exportSchema);
 
 final Graph graph = new Graph.Builder()
-        .graphId("graph1")
+        .config(StreamUtil.openStream(getClass(), "graphConfigWithLibrary.json"))
         .addSchemas(StreamUtil.openStreams(getClass(), "operation/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
-        .library(graphLibrary)
         .build();
 
 final OperationChain<Iterable<? extends Element>> opChain =
@@ -1207,6 +1234,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements",
     "view" : {
@@ -1268,6 +1296,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -1332,6 +1361,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -1399,6 +1429,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -2083,8 +2114,8 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=ed56d039-8f29-4dae-ac46-901dabe3924e,userId=UNKNOWN,status=FINISHED,startTime=1502703039863,endTime=1502703039864,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@71153b79, uk.gov.gchq.gaffer.operation.impl.add.AddElements@50e83333]]]
-JobDetail[jobId=e006eebf-e93a-42ad-9d62-8772d22409f2,userId=user01,status=RUNNING,startTime=1502703039865,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@38b82362]]]
+JobDetail[jobId=4bf61680-1351-408d-a44a-9283e109c525,userId=user01,status=RUNNING,startTime=1504866943400,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.job.GetAllJobDetails@24db7bec]]]
+JobDetail[jobId=2483aefc-77d9-4ded-9adf-da7075961431,userId=UNKNOWN,status=FINISHED,startTime=1504866943399,endTime=1504866943399,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.generate.GenerateElements@67838c0, AddElements[validate=true,skipInvalidElements=false,elements=uk.gov.gchq.gaffer.data.generator.OneToOneElementGenerator$1@2b4033e3]]]]
 ```
 -----------------------------------------------
 
@@ -2144,14 +2175,14 @@ As JSON:
 Result:
 
 ```
+Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
+Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
-Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
-Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
 
@@ -2240,10 +2271,10 @@ As JSON:
 Result:
 
 ```
+Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
-Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 ```
 -----------------------------------------------
 
@@ -2337,8 +2368,8 @@ Result:
 
 ```
 Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
-Edge[source=1,destination=2,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=2,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -2602,6 +2633,162 @@ Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,p
 ```
 -----------------------------------------------
 
+#### Get entities and return only some properties
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final Concat concat = new Concat();
+concat.setSeparator("|");
+final GetElements operation = new GetElements.Builder()
+        .input(new EntitySeed(2))
+        .view(new View.Builder()
+                .edge("edge", new ViewElementDefinition.Builder()
+                        .transientProperty("vertex|count", String.class)
+                        .properties("vertex|count")
+                        .transformer(new ElementTransformer.Builder()
+                                .select(IdentifierType.SOURCE.name(), "count")
+                                .execute(concat)
+                                .project("vertex|count")
+                                .build())
+                        .build())
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+  "view" : {
+    "edges" : {
+      "edge" : {
+        "properties" : [ "vertex|count" ],
+        "transientProperties" : {
+          "vertex|count" : "java.lang.String"
+        },
+        "transformFunctions" : [ {
+          "function" : {
+            "class" : "uk.gov.gchq.koryphe.impl.function.Concat",
+            "separator" : "|"
+          },
+          "selection" : [ "SOURCE", "count" ],
+          "projection" : [ "vertex|count" ]
+        } ]
+      }
+    },
+    "entities" : { }
+  },
+  "input" : [ {
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  } ]
+}
+```
+
+Result:
+
+```
+Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|2]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|1]]
+Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|1]]
+Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[vertex|count=<java.lang.String>1|3]]
+```
+-----------------------------------------------
+
+#### Get entities and exclude properties
+
+Using this simple directed graph:
+
+```
+
+    --> 4 <--
+  /     ^     \
+ /      |      \
+1  -->  2  -->  3
+         \
+           -->  5
+```
+
+As Java:
+
+
+```java
+final Concat concat = new Concat();
+concat.setSeparator("|");
+final GetElements operation = new GetElements.Builder()
+        .input(new EntitySeed(2))
+        .view(new View.Builder()
+                .edge("edge", new ViewElementDefinition.Builder()
+                        .transientProperty("vertex|count", String.class)
+                        .excludeProperties("count")
+                        .transformer(new ElementTransformer.Builder()
+                                .select(IdentifierType.SOURCE.name(), "count")
+                                .execute(concat)
+                                .project("vertex|count")
+                                .build())
+                        .build())
+                .build())
+        .build();
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
+  "view" : {
+    "edges" : {
+      "edge" : {
+        "excludeProperties" : [ "count" ],
+        "transientProperties" : {
+          "vertex|count" : "java.lang.String"
+        },
+        "transformFunctions" : [ {
+          "function" : {
+            "class" : "uk.gov.gchq.koryphe.impl.function.Concat",
+            "separator" : "|"
+          },
+          "selection" : [ "SOURCE", "count" ],
+          "projection" : [ "vertex|count" ]
+        } ]
+      }
+    },
+    "entities" : { }
+  },
+  "input" : [ {
+    "vertex" : 2,
+    "class" : "uk.gov.gchq.gaffer.operation.data.EntitySeed"
+  } ]
+}
+```
+
+Result:
+
+```
+Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|2]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|1]]
+Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[vertex|count=<java.lang.String>2|1]]
+Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[vertex|count=<java.lang.String>1|3]]
+```
+-----------------------------------------------
+
 
 
 
@@ -2644,6 +2831,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -2705,6 +2893,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -2720,7 +2909,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=67cd5705-f26e-48e7-90d4-c290001cff37,userId=user01,status=RUNNING,startTime=1502703040665,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@26ca3dfb, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@56a48892, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@47a1d1af, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@60d5059]]]
+JobDetail[jobId=6c6d3804-3fd1-40ab-b2ab-a20aae91794b,userId=user01,status=RUNNING,startTime=1504866944122,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@784d4cea, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2bf0a43c, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@31052024, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@6ee76c75]]]
 ```
 -----------------------------------------------
 
@@ -2754,9 +2943,10 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.export.resultcache.GetGafferResultCacheExport",
-    "jobId" : "67cd5705-f26e-48e7-90d4-c290001cff37",
+    "jobId" : "6c6d3804-3fd1-40ab-b2ab-a20aae91794b",
     "key" : "ALL"
   } ]
 }
@@ -2824,6 +3014,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -2922,6 +3113,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -2935,7 +3127,7 @@ As JSON:
 Result:
 
 ```
-JobDetail[jobId=1c505429-a890-43e4-86ab-c8a1c605d0bf,userId=user01,status=RUNNING,startTime=1502703041605,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@49c320fb, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@11add90a, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4604e9da]]]
+JobDetail[jobId=f71c365d-c25f-4dff-a0a1-3acbb18557fb,userId=user01,status=RUNNING,startTime=1504866945078,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@6674638a, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@3acf3323, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@6ce2146b]]]
 ```
 -----------------------------------------------
 
@@ -2968,14 +3160,14 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails",
-  "jobId" : "1c505429-a890-43e4-86ab-c8a1c605d0bf"
+  "jobId" : "f71c365d-c25f-4dff-a0a1-3acbb18557fb"
 }
 ```
 
 Result:
 
 ```
-JobDetail[jobId=1c505429-a890-43e4-86ab-c8a1c605d0bf,userId=user01,status=FINISHED,startTime=1502703041605,endTime=1502703041605,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@49c320fb, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@11add90a, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@4604e9da]]]
+JobDetail[jobId=f71c365d-c25f-4dff-a0a1-3acbb18557fb,userId=user01,status=FINISHED,startTime=1504866945078,endTime=1504866945078,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetAllElements@6674638a, uk.gov.gchq.gaffer.operation.impl.DiscardOutput@3acf3323, uk.gov.gchq.gaffer.operation.impl.job.GetJobDetails@6ce2146b]]]
 ```
 -----------------------------------------------
 
@@ -3019,7 +3211,7 @@ As JSON:
 ```json
 {
   "class" : "uk.gov.gchq.gaffer.operation.impl.job.GetJobResults",
-  "jobId" : "d3b6c714-caff-4b6e-929a-5a364f93b2af"
+  "jobId" : "266a5f3c-5a10-4928-856a-0b758f31a2c3"
 }
 ```
 
@@ -3082,6 +3274,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3146,6 +3339,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3213,6 +3407,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3313,6 +3508,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3351,6 +3547,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3396,6 +3593,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetAllElements"
   }, {
@@ -3463,6 +3661,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -3553,6 +3752,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -3664,6 +3864,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -3754,6 +3955,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -3823,6 +4025,8 @@ Entity[vertex=2,group=entity,properties=Properties[score=<java.lang.Integer>2,co
 NamedOperation example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.named.operation.NamedOperation](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/named/operation/NamedOperation.html).
+
+See [Named Operations](https://github.com/gchq/Gaffer/wiki/Dev-Guide#namedoperations) for information on configuring named operations for your Gaffer graph.
 
 ### Required fields
 The following fields are required: 
@@ -4167,6 +4371,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4193,13 +4398,13 @@ As JSON:
 Result:
 
 ```
-Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
+Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
+Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[count=<java.lang.Integer>2]]
-Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
+Edge[source=1,destination=2,directed=true,matchedVertex=DESTINATION,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 ```
 -----------------------------------------------
 
@@ -4243,6 +4448,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4343,6 +4549,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -4405,8 +4612,8 @@ Result:
 
 ```
 Entity[vertex=2,group=entity,properties=Properties[score=<java.lang.Integer>2,count=<java.lang.Integer>1]]
-Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
 Edge[source=1,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
+Edge[source=2,destination=4,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>4,count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,matchedVertex=SOURCE,group=edge,properties=Properties[score=<java.lang.Integer>5,count=<java.lang.Integer>1]]
 ```
 -----------------------------------------------
@@ -4455,6 +4662,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4535,6 +4743,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4619,6 +4828,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4692,6 +4902,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4771,6 +4982,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4907,6 +5119,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -4979,6 +5192,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "input" : [ {
@@ -5058,6 +5272,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -5128,6 +5343,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -5201,6 +5417,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -5275,6 +5492,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {
@@ -5346,6 +5564,7 @@ As JSON:
 
 ```json
 {
+  "class" : "uk.gov.gchq.gaffer.operation.OperationChain",
   "operations" : [ {
     "class" : "uk.gov.gchq.gaffer.operation.impl.get.GetElements",
     "view" : {

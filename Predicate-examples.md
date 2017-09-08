@@ -34,11 +34,12 @@ _This page has been generated from code. To make any changes please update the e
 16. [IsXLessThanY](#isxlessthany-example)
 17. [IsXMoreThanY](#isxmorethany-example)
 18. [MapContains](#mapcontains-example)
-19. [PredicateMap](#predicatemap-example)
+19. [MapContains](#mapcontains-example)
 20. [MultiRegex](#multiregex-example)
 21. [Not](#not-example)
 22. [Or](#or-example)
-23. [Regex](#regex-example)
+23. [PredicateMap](#predicatemap-example)
+24. [Regex](#regex-example)
 
 
 AgeOff example
@@ -74,10 +75,10 @@ Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td></td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
-<tr><td>java.lang.Long</td><td>1502703056315</td><td>true</td></tr>
-<tr><td>java.lang.Long</td><td>1502702956315</td><td>false</td></tr>
-<tr><td>java.lang.Long</td><td>1502703156315</td><td>true</td></tr>
-<tr><td>java.lang.String</td><td>1502703056315</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
+<tr><td>java.lang.Long</td><td>1504866963483</td><td>true</td></tr>
+<tr><td>java.lang.Long</td><td>1504866863483</td><td>false</td></tr>
+<tr><td>java.lang.Long</td><td>1504867063483</td><td>true</td></tr>
+<tr><td>java.lang.String</td><td>1504866963483</td><td>java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Long</td></tr>
 </table>
 
 -----------------------------------------------
@@ -373,7 +374,7 @@ Example inputs:
 
 HyperLogLogPlusIsLessThan example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/predicate/HyperLogLogPlusIsLessThan.html).
+See javadoc - [uk.gov.gchq.gaffer.sketches.clearspring.cardinality.predicate.HyperLogLogPlusIsLessThan](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/sketches/clearspring/cardinality/predicate/HyperLogLogPlusIsLessThan.html).
 
 #### Hyper log log plus is less than 2
 
@@ -389,7 +390,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.predicate.HyperLogLogPlusIsLessThan",
   "orEqualTo" : false,
   "value" : 2
 }
@@ -404,9 +405,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6217fdc9</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f9d1902</td><td>false</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3511e80e</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@514c33c5</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2e27316e</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@266af184</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -425,7 +426,7 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.gaffer.sketches.predicate.HyperLogLogPlusIsLessThan",
+  "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.predicate.HyperLogLogPlusIsLessThan",
   "orEqualTo" : true,
   "value" : 2
 }
@@ -440,9 +441,9 @@ com.clearspring.analytics.stream.cardinality.HyperLogLogPlus
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@6217fdc9</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@7f9d1902</td><td>true</td></tr>
-<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@3511e80e</td><td>false</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@514c33c5</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@2e27316e</td><td>true</td></tr>
+<tr><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus</td><td>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@266af184</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1096,8 +1097,8 @@ Example inputs:
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
 <tr><td>java.lang.String</td><td>123</td><td>true</td></tr>
 <tr><td>java.lang.String</td><td>1234</td><td>false</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@786f05f9</td><td>true</td></tr>
-<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@4204c362</td><td>false</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@1ff3f50</td><td>true</td></tr>
+<tr><td>[Ljava.lang.Integer;</td><td>[Ljava.lang.Integer;@70e8083a</td><td>false</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3]</td><td>true</td></tr>
 <tr><td>java.util.ArrayList</td><td>[1, 2, 3, 4]</td><td>false</td></tr>
 <tr><td>java.util.HashMap</td><td>{1=a, 2=b, 3=c}</td><td>true</td></tr>
@@ -1293,17 +1294,17 @@ Example inputs:
 
 
 
-PredicateMap example
+MapContains example
 -----------------------------------------------
-See javadoc - [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/predicate/PredicateMap.html).
+See javadoc - [uk.gov.gchq.koryphe.impl.predicate.MapContains](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/impl/predicate/MapContains.html).
 
-#### Freq map is more than 2
+#### Map contains predicate
 
 As Java:
 
 
 ```java
-final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
+final MapContainsPredicate function = new MapContainsPredicate(new Regex("a.*"));
 ```
 
 As JSON:
@@ -1311,100 +1312,12 @@ As JSON:
 
 ```json
 {
-  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
-  "predicate" : {
-    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
-    "orEqualTo" : false,
+  "class" : "uk.gov.gchq.koryphe.impl.predicate.MapContainsPredicate",
+  "keyPredicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.Regex",
     "value" : {
-      "java.lang.Long" : 2
+      "java.util.regex.Pattern" : "a.*"
     }
-  },
-  "key" : "key1"
-}
-```
-
-Input type:
-
-```
-java.util.Map
-```
-
-Example inputs:
-<table>
-<tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
-</table>
-
------------------------------------------------
-
-#### Freq map is more than or equal to 2
-
-As Java:
-
-
-```java
-final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L, true));
-```
-
-As JSON:
-
-
-```json
-{
-  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
-  "predicate" : {
-    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
-    "orEqualTo" : true,
-    "value" : {
-      "java.lang.Long" : 2
-    }
-  },
-  "key" : "key1"
-}
-```
-
-Input type:
-
-```
-java.util.Map
-```
-
-Example inputs:
-<table>
-<tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
-<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
-</table>
-
------------------------------------------------
-
-#### Map with date key has a value that exists
-
-As Java:
-
-
-```java
-final PredicateMap function = new PredicateMap(new Date(0L), new Exists());
-```
-
-As JSON:
-
-
-```json
-{
-  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
-  "predicate" : {
-    "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
-  },
-  "key" : {
-    "java.util.Date" : 0
   }
 }
 ```
@@ -1418,8 +1331,9 @@ java.util.Map
 Example inputs:
 <table>
 <tr><th>Type</th><th>Input</th><th>Result</th></tr>
-<tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
-<tr><td>java.util.HashMap</td><td>{Mon Aug 14 10:30:56 BST 2017=2}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{a1=1, a2=2, b=2, c=3}</td><td>true</td></tr>
+<tr><td>java.util.HashMap</td><td>{b=2, c=3}</td><td>false</td></tr>
+<tr><td>java.util.HashMap</td><td>{a=null, b=2, c=3}</td><td>true</td></tr>
 </table>
 
 -----------------------------------------------
@@ -1736,6 +1650,140 @@ Example inputs:
 <tr><td>[java.lang.Integer, java.lang.Integer]</td><td>[15, 1]</td><td>false</td></tr>
 <tr><td>[java.lang.Long, java.lang.Long]</td><td>[1, 15]</td><td>false</td></tr>
 <tr><td>[java.lang.Integer]</td><td>[1]</td><td>true</td></tr>
+</table>
+
+-----------------------------------------------
+
+
+
+
+PredicateMap example
+-----------------------------------------------
+See javadoc - [uk.gov.gchq.koryphe.predicate.PredicateMap](http://gchq.github.io/koryphe/uk/gov/gchq/koryphe/predicate/PredicateMap.html).
+
+#### Freq map is more than 2
+
+As Java:
+
+
+```java
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L));
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+    "orEqualTo" : false,
+    "value" : {
+      "java.lang.Long" : 2
+    }
+  },
+  "key" : "key1"
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+#### Freq map is more than or equal to 2
+
+As Java:
+
+
+```java
+final PredicateMap function = new PredicateMap("key1", new IsMoreThan(2L, true));
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+    "orEqualTo" : true,
+    "value" : {
+      "java.lang.Long" : 2
+    }
+  },
+  "key" : "key1"
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=1}</td><td>false</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=2}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key1=3, key2=0}</td><td>true</td></tr>
+<tr><td>uk.gov.gchq.gaffer.types.FreqMap</td><td>{key2=3}</td><td>false</td></tr>
+</table>
+
+-----------------------------------------------
+
+#### Map with date key has a value that exists
+
+As Java:
+
+
+```java
+final PredicateMap function = new PredicateMap(new Date(0L), new Exists());
+```
+
+As JSON:
+
+
+```json
+{
+  "class" : "uk.gov.gchq.koryphe.predicate.PredicateMap",
+  "predicate" : {
+    "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
+  },
+  "key" : {
+    "java.util.Date" : 0
+  }
+}
+```
+
+Input type:
+
+```
+java.util.Map
+```
+
+Example inputs:
+<table>
+<tr><th>Type</th><th>Input</th><th>Result</th></tr>
+<tr><td>java.util.HashMap</td><td>{Thu Jan 01 01:00:00 GMT 1970=1}</td><td>true</td></tr>
+<tr><td>java.util.HashMap</td><td>{Fri Sep 08 11:36:03 BST 2017=2}</td><td>false</td></tr>
 </table>
 
 -----------------------------------------------

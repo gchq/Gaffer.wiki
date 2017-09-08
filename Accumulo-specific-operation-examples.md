@@ -372,9 +372,9 @@ Result:
 ```
 Entity[vertex=1,group=entity,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
-Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
+Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 ```
 -----------------------------------------------
 

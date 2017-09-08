@@ -19,8 +19,10 @@ _This page has been generated from code. To make any changes please update the w
 2. [Walkthroughs](#walkthroughs)
    1. [Visibilities](#visibilities)
    2. [Schemas](#schemas)
-   3. [Jobs](#jobs)
-   4. [NamedOperations](#namedoperations)
+   3. [Users](#users)
+   4. [Jobs](#jobs)
+   5. [NamedOperations](#namedoperations)
+   6. [FederatedStore](#federatedstore)
 
 
 ## Introduction 
@@ -524,10 +526,10 @@ Here are some example Types
     "hllp": {
       "class": "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus",
       "aggregateFunction": {
-        "class": "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
+        "class": "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.binaryoperator.HyperLogLogPlusAggregator"
       },
       "serialiser": {
-        "class": "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+        "class": "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.serialisation.HyperLogLogPlusSerialiser"
       }
     }
   }
@@ -535,6 +537,28 @@ Here are some example Types
 ```
 
 
+
+##### Serialisers
+Gaffer will automatically choose serialisers for you for some core types.
+Where possible you should let Gaffer choose for you, as it will choose the optimal
+serialiser for the type and your usage.
+
+For custom types you will need to write your own serialiser. When manually
+choosing a serialiser for your schema you will need to take the following into
+consideration.
+
+For vertex serialisation and groupBy properties you must choose serialisers that
+are consistent. A consistent serialiser will serialise the equal objects into
+exactly the same values (bytes). For example the JavaSerialiser and
+FreqMapSerialiser are not consistent.
+
+When using an ordered store (a store that implements the ORDERED StoreTrait),
+this includes Accumulo and HBase, you need to check whether the serialisers are
+ordered.
+
+ - for vertex serialisation you must use a serialiser that is ordered
+ - for groupBy properties we recommend using a serialiser that is ordered, however it is not essential. In fact it will not cause any problems at present. In the future we plan to add features that would only be available to you if your groupBy properties are serialised using ordered serialisers.
+ - all other properties can be serialised with ordered/unordered serialisers.
 
 #### Full Schema
 Once the schema has been loaded into a graph the parent elements are merged into the children for performance reasons. This is what the full schema created from the above example schema parts looks like:
@@ -548,7 +572,8 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "endDate" : "date.latest",
         "count" : "count.long"
       },
-      "groupBy" : [ ],
+      "groupBy" : [ "startDate", "endDate" ],
+      "description" : "A directed edge representing vehicles moving from junction A to junction B.",
       "source" : "junction",
       "destination" : "junction",
       "directed" : "true",
@@ -648,16 +673,74 @@ Once the schema has been loaded into a graph the parent elements are merged into
     },
     "hllp" : {
       "serialiser" : {
-        "class" : "uk.gov.gchq.gaffer.sketches.serialisation.HyperLogLogPlusSerialiser"
+        "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.serialisation.HyperLogLogPlusSerialiser"
       },
       "aggregateFunction" : {
-        "class" : "uk.gov.gchq.gaffer.sketches.binaryoperator.HyperLogLogPlusAggregator"
+        "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.binaryoperator.HyperLogLogPlusAggregator"
       },
       "class" : "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
     }
   }
 }
 
+```
+
+
+
+
+### Users
+
+The code for this example is [Users](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/Users.java).
+
+When interacting with Gaffer you need to use a [User](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/user/User.html). The user object
+contains:
+- userId - unique identifier for the user
+- dataAuths - user authorisations for accessing data
+- opAuths - user authorisations for running different Gaffer operations
+
+The execute methods on Graph requires you to pass in an instance of User.
+This relies on you creating an instance that represents you, with your unique id
+and authorisations.
+
+For users of Gaffer, interacting in Java is insecure as you are able to set
+any authorisations you want to. However, as you are writing Java it is assumed
+that you have access to the store.properties file so you have access to the
+connection details (including password) for your Accumulo/HBase cluster. This
+means that if you wanted to you could by-pass Gaffer and read all the data
+directly on disk if you wanted to.
+
+The security layer for Gaffer is currently only enforced by a REST API. We
+recommend restricting users so they do not have access to the cluster (Accumulo, HBase, etc.)
+and only allowing users to connect to Gaffer via the REST API. In the REST API
+the User object is constructed via a UserFactory. Currently we only provide one
+implementation of this, the UnknownUserFactory. This UnknownUserFactory will
+always just return 'new User()'.
+
+To authenticate your users, you will need to extend the REST API and add your
+chosen authentication mechanism. This will probably involve updating the web.xml to include
+your security roles. Based on that mechanism, you will then need to
+implement your own UserFactory class that creates a new User instance based on
+the user making the REST API request. This could may involve making a call to your LDAP server.
+For example you could use the authorization header in the request:
+
+```java
+public class LdapUserFactory implements UserFactory {
+
+    @Context
+    private HttpHeaders httpHeaders;
+
+    public User createUser() {
+        final String authHeaderValue = httpHeaders.getHeaderString(HttpHeaders.AUTHORIZATION); // add logic to fetch userId
+        final String userId = null; // extract from authHeaderValue
+        final List<String> opAuths = null; // fetch op auths for userId
+        final List<String> dataAuths = null; // fetch op auths for userId
+        return new User.Builder()
+                .userId(userId)
+                .opAuths(opAuths)
+                .dataAuths(dataAuths)
+                .build();
+    }
+}
 ```
 
 
@@ -716,8 +799,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations JSON 
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.ExportToGafferResultCacheHandler",
         "graphId": "resultCacheGraph",
         "timeToLive": 86400000,
-        "storePropertiesPath": "cache-store.properties",
-        "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
+        "storePropertiesPath": "cache-store.properties"
       }
     },
     {
@@ -726,8 +808,7 @@ To use the Accumulo store as your Gaffer cache the operations declarations JSON 
         "class": "uk.gov.gchq.gaffer.operation.export.resultcache.handler.GetGafferResultCacheExportHandler",
         "graphId": "resultCacheGraph",
         "timeToLive": 86400000,
-        "storePropertiesPath": "cache-store.properties",
-        "jsonSerialiserClass": "uk.gov.gchq.gaffer.traffic.serialisation.CustomJsonSerialiser"
+        "storePropertiesPath": "cache-store.properties"
       }
     }
   ]
@@ -742,10 +823,10 @@ Then to register this file in your store.properties file you will need to add th
 gaffer.store.operation.declarations=/path/to/ResultCacheExportOperations.json
 ```
 
-If you are also adding NamedOperation handlers you can just supply a comma separated list of operation declaration files:
+If you are also registering other operations you can just supply a comma separated list of operation declaration files:
 
 ```
-gaffer.store.operation.declarations=/path/to/NamedOperationDeclarations,/path/to/ResultCacheExportOperations.json
+gaffer.store.operation.declarations=/path/to/operations1.json,/path/to/ResultCacheExportOperations.json
 ```
 
 The JSON files can either be placed on your file system or bundled as a resource in your JAR or WAR archive.
@@ -781,7 +862,7 @@ final User user = new User("user01");
 
 ```java
 final Graph graph = new Graph.Builder()
-        .graphId("graph1")
+        .config(StreamUtil.graphConfig(getClass()))
         .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
@@ -812,7 +893,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-JobDetail[jobId=6ff9fc4a-d07b-4c67-9cf7-8316c6e2b4ac,userId=user01,status=RUNNING,startTime=1502702986320,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=b4119cf5-b659-4df3-ae89-113e5d2373cf,userId=user01,status=RUNNING,startTime=1504866890641,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
 
 ```
 
@@ -830,7 +911,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-JobDetail[jobId=6ff9fc4a-d07b-4c67-9cf7-8316c6e2b4ac,userId=user01,status=FINISHED,startTime=1502702986320,endTime=1502702986742,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5dcd8c7a, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@2250b9f2]]]
+JobDetail[jobId=b4119cf5-b659-4df3-ae89-113e5d2373cf,userId=user01,status=FINISHED,startTime=1504866890641,endTime=1504866890905,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
 
 ```
 
@@ -866,67 +947,19 @@ Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,p
 
 The code for this example is [NamedOperations](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/NamedOperations.java).
 
-This example explains how to configure your Gaffer Graph to allow named operations to be executed. Named operations enable encapsulation of
-an OperationChain into a new single NamedOperation. The NamedOperation can be added to OperationChains and executed, just like
-any other Operation. When run it executes the encapsulated OperationChain. There are various possible uses for NamedOperations:
-    * Making it simpler to run frequently used OperationChains
-    * In a controlled way, allowing specific OperationChains to be run by a user that would not normally have permission to run them.
+This example explains how to configure your Gaffer Graph to allow named operations to be executed. 
+Named operations enable encapsulation of an OperationChain into a new single NamedOperation.
+The NamedOperation can be added to OperationChains and executed, just like
+any other Operation. When run it executes the encapsulated OperationChain.
+There are various possible uses for NamedOperations:
+ * Making it simpler to run frequently used OperationChains
+ * In a controlled way, allowing specific OperationChains to be run by a user that would not normally have permission to run them.
 
 In addition to the NamedOperation there are a set of operations which manage named operations (AddNamedOperation, GetAllNamedOperations, DeleteNamedOperation).
 
 #### Configuration
-
-The Named operation management operations need to be registered by providing an Operations Declarations JSON file in your store.properties file.
-The Named operations declarations JSON file would need to look something like:
-
-
-```json
-{
-  "operations": [
-    {
-      "operation": "uk.gov.gchq.gaffer.named.operation.AddNamedOperation",
-      "handler": {
-        "class": "uk.gov.gchq.gaffer.named.operation.handler.AddNamedOperationHandler"
-      }
-    },
-    {
-      "operation": "uk.gov.gchq.gaffer.named.operation.NamedOperation",
-      "handler": {
-        "class": "uk.gov.gchq.gaffer.named.operation.handler.NamedOperationHandler"
-      }
-    },
-    {
-      "operation": "uk.gov.gchq.gaffer.named.operation.DeleteNamedOperation",
-      "handler": {
-        "class": "uk.gov.gchq.gaffer.named.operation.handler.DeleteNamedOperationHandler"
-      }
-    },
-    {
-      "operation": "uk.gov.gchq.gaffer.named.operation.GetAllNamedOperations",
-      "handler": {
-        "class": "uk.gov.gchq.gaffer.named.operation.handler.GetAllNamedOperationsHandler"
-      }
-    }
-  ]
-}
-```
-
-
-Then to register this file in your store.properties file you will need to add the following:
-
-```
-gaffer.store.operation.declarations=/path/to/NamedOperationDeclarations.json
-```
-
-If you are also adding Job handlers and need operations to export to and retrieve from a GafferResultCache you can just supply a comma separated list of operation declaration files:
-
-```
-gaffer.store.operation.declarations=/path/to/NamedOperationDeclarations,/path/to/ResultCacheExportOperations.json
-```
-
-The JSON files can either be placed on your file system or bundled as a resource in your JAR or WAR archive.
-
-You will also need to configure what cache to use for storing NamedOperations. The same cache is used for named operations and the job tracker.
+You will need to configure what cache to use for storing NamedOperations. 
+There is one central cache service for Gaffer, so the same cache is used for named operations and the job tracker.
 For example, to use the JCS cache service, add a dependency on the jcs-cache-service and set these store.properties:
 
 ```xml
@@ -960,7 +993,7 @@ final User user = new User("user01");
 
 ```java
 final Graph graph = new Graph.Builder()
-        .graphId("graph1")
+        .config(StreamUtil.graphConfig(getClass()))
         .addSchemas(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
         .storeProperties(StreamUtil.openStream(getClass(), "mockaccumulostore.properties"))
         .build();
@@ -1110,6 +1143,474 @@ NamedOperationDetail[creatorId=user01,operations={"operations":[{"class":"uk.gov
 
 
 
+
+
+
+### FederatedStore
+
+The code for this example is [FederatedStoreWalkThrough](https://github.com/gchq/Gaffer/blob/master/doc/src/main/java/uk/gov/gchq/gaffer/doc/dev/walkthrough/FederatedStoreWalkThrough.java).
+
+The `FederatedStore` is simply a Gaffer store which forwards operations to a collection of sub-graphs and returns a single response as though it was a single graph.
+
+This example explains how to create a `FederatedStore`, add/remove additional graphs, with/without authentication and call operations against the `FederatedStore`.
+
+#### Configuration
+
+To create a `FederatedStore` you need to initialise the store with a graphId and a properties file.
+
+
+```java
+final Graph federatedGraph = new Graph.Builder()
+        .config(new GraphConfig.Builder()
+                .graphId("federatedRoadUse")
+                .library(new HashMapGraphLibrary())
+                .build())
+        .storeProperties(StreamUtil.openStream(getClass(), "federatedStore.properties"))
+        .build();
+```
+
+#### Adding Graphs
+
+You can't add a graph using a graphId already in use, you will need to explicitly remove the old GraphId first.
+You can limit access to the sub-graphs when adding to FederatedStore, see [Limiting Access](#limiting-access).
+
+To load a graph into the `FederatedStore` you need to provide:
+ * GraphId
+ * Graph Schema
+ * Graph Properties
+
+**Note** Schema & Properties are not required if GraphId is known by the GraphLibrary
+
+Using either the `FederatedStore` properties file...
+```
+gaffer.store.class=uk.gov.gchq.gaffer.federatedstore.FederatedStore
+gaffer.store.properties.class=uk.gov.gchq.gaffer.store.StoreProperties
+
+gaffer.federatedstore.customPropertiesAuths=<auths1>,<auths2>
+
+gaffer.federatedstore.graphIds=<graphId1>, <graphId2>
+gaffer.federatedstore.<GraphId1>.properties.file=<path/to/properties>
+gaffer.federatedstore.<GraphId1>.schema.file=<path/to/schema>
+
+gaffer.federatedstore.<GraphId2>.properties.id=<Id name in graphLibrary>
+gaffer.federatedstore.<GraphId2>.schema.id=<Id name in graphLibrary>
+```
+
+or through the `AddGraph` operation. However this operation maybe limited to for some
+users if the `FederatedStore` property "gaffer.federatedstore.customPropertiesAuths" is defined.
+Without matching authorisation users can only specify adding a graph with `StoreProperties` from the `GraphLibrary`.
+
+
+```java
+AddGraph addAnotherGraph = new AddGraph.Builder()
+        .setGraphId("AnotherGraph")
+        .schema(new Schema.Builder()
+                .json(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalitiesForFederatedStore/schema"))
+                .build())
+        .storeProperties(StoreProperties.loadStoreProperties("mockmapstore.properties"))
+        .build();
+federatedGraph.execute(addAnotherGraph, user);
+```
+
+or through the rest service with json.
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.federatedstore.operation.AddGraph",
+  "graphId" : "AnotherGraph",
+  "storeProperties" : {
+    "gaffer.store.class" : "uk.gov.gchq.gaffer.mapstore.SingleUseMapStore",
+    "gaffer.store.properties.class" : "uk.gov.gchq.gaffer.mapstore.MapStoreProperties"
+  },
+  "schema" : {
+    "edges" : {
+      "RoadUse" : {
+        "properties" : {
+          "startDate" : "date.earliest",
+          "endDate" : "date.latest",
+          "count" : "count.long"
+        },
+        "groupBy" : [ "startDate", "endDate" ],
+        "description" : "A directed edge representing vehicles moving from junction A to junction B.",
+        "source" : "junction",
+        "destination" : "junction",
+        "directed" : "true",
+        "validateFunctions" : [ {
+          "predicate" : {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          },
+          "selection" : [ "startDate", "endDate" ]
+        }, {
+          "predicate" : {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          },
+          "selection" : [ "startDate", "endDate" ]
+        } ]
+      },
+      "RoadHasJunction" : {
+        "properties" : { },
+        "groupBy" : [ ],
+        "description" : "A directed edge from each road to all the junctions on that road.",
+        "source" : "road",
+        "destination" : "junction",
+        "directed" : "true"
+      }
+    },
+    "entities" : {
+      "Cardinality" : {
+        "properties" : {
+          "edgeGroup" : "set",
+          "hllp" : "hllp",
+          "count" : "count.long"
+        },
+        "groupBy" : [ "edgeGroup" ],
+        "description" : "An entity that is added to every vertex representing the connectivity of the vertex.",
+        "vertex" : "anyVertex"
+      }
+    },
+    "types" : {
+      "junction" : {
+        "description" : "A road junction represented by a String.",
+        "class" : "java.lang.String"
+      },
+      "road" : {
+        "description" : "A road represented by a String.",
+        "class" : "java.lang.String"
+      },
+      "anyVertex" : {
+        "description" : "An String vertex - used for cardinalities",
+        "class" : "java.lang.String"
+      },
+      "count.long" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+          "orEqualTo" : true,
+          "value" : {
+            "java.lang.Long" : 0
+          }
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+        },
+        "description" : "A long count that must be greater than or equal to 0.",
+        "class" : "java.lang.Long"
+      },
+      "true" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
+        } ],
+        "description" : "A simple boolean that must always be true.",
+        "class" : "java.lang.Boolean"
+      },
+      "date.earliest" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+        },
+        "description" : "A Date that when aggregated together will be the earliest date.",
+        "class" : "java.util.Date"
+      },
+      "date.latest" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
+        },
+        "description" : "A Date that when aggregated together will be the latest date.",
+        "class" : "java.util.Date"
+      },
+      "set" : {
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat"
+        },
+        "class" : "java.util.TreeSet"
+      },
+      "hllp" : {
+        "serialiser" : {
+          "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.serialisation.HyperLogLogPlusSerialiser"
+        },
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.binaryoperator.HyperLogLogPlusAggregator"
+        },
+        "class" : "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
+      }
+    }
+  }
+}
+
+```
+
+#### Removing Graphs
+
+To remove a graph from the `FederatedStore` is even easier, you only need to know the graphId. This does not delete the graph only removes it from the scope.
+
+
+```java
+RemoveGraph removeGraph = new RemoveGraph.Builder()
+        .setGraphId("AnotherGraph")
+        .build();
+federatedGraph.execute(removeGraph, user);
+```
+
+or through the rest service with json.
+
+```
+{$removeGraphJson}
+```
+
+#### Getting all the GraphId's
+
+To get a list of all the sub-graphs within the `FederatedStore` you can perform the following `GetAllGraphId` operation.
+
+
+```java
+final GetAllGraphIds getAllGraphIDs = new GetAllGraphIds();
+Iterable<? extends String> graphIds = federatedGraph.execute(getAllGraphIDs, user);
+```
+
+or through the rest service with json.
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.federatedstore.operation.GetAllGraphIds"
+}
+
+```
+
+
+and the result is:
+
+```
+[accumuloGraph, mapGraph]
+
+```
+
+#### Performing Operations
+
+Running operations against the `FederatedStore` is exactly same as running operations against any other store.
+Behind the scenes the `FederatedStore` sends out operations/operation chains to the sub-graphs to be executed and returns back a single response.
+`AddElements` operations is a special case, and only adds elements to sub-graphs when the edge or entity groupId is known by the sub-graph.
+
+**Warning** When adding elements, if 2 sub-graphs contain the same group in the schema then the elements will be added to both of the sub-graphs.
+A following `GetElements` operation would then return the same element from both sub-graph, resulting in duplicates.
+It is advised to keep groups to within one sub-graph.
+
+
+```java
+final OperationChain<Void> addOpChain = new OperationChain.Builder()
+        .first(new GenerateElements.Builder<String>()
+                .generator(new RoadAndRoadUseWithTimesAndCardinalitiesElementGenerator())
+                .input(IOUtils.readLines(StreamUtil.openStream(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/data.txt")))
+                .build())
+        .then(new AddElements())
+        .build();
+
+federatedGraph.execute(addOpChain, user);
+```
+
+
+```java
+final OperationChain<CloseableIterable<? extends Element>> getOpChain = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed("10"))
+                .build())
+        .build();
+
+CloseableIterable<? extends Element> elements = federatedGraph.execute(getOpChain, user);
+```
+
+and the results are:
+
+```
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5f9678e1,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@c4ed84,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+
+```
+
+
+```java
+final OperationChain<CloseableIterable<? extends Element>> getOpChainOnAccumuloGraph = new OperationChain.Builder()
+        .first(new GetElements.Builder()
+                .input(new EntitySeed("10"))
+                .option(FederatedStoreConstants.GRAPH_IDS, "accumuloGraph")
+                .build())
+        .build();
+
+CloseableIterable<? extends Element> elementsFromAccumuloGraph = federatedGraph.execute(getOpChainOnAccumuloGraph, user);
+```
+
+and the results are:
+
+```
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Mon May 01 23:59:59 BST 2000,count=<java.lang.Long>2,startDate=<java.util.Date>Mon May 01 00:00:00 BST 2000]]
+Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
+Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
+Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
+
+```
+
+#### Failed Execution
+If the execution against a graph fails an `OperationException` is thrown, unless the operation has the Option flag "skipFailedFederatedStoreExecute" set to true. In that situation the `FederatedStore` will continue onto the next graph.
+
+#### Limiting Access
+It is possible to have a `FederatedStore` with many sub-graphs, however you may wish to limit the users access. This is possible by using Authorisations at the time of adding a graph to the FederatedStore, this limits the graphs users can send operations to via the FederatedStore.
+Explicitly setting Authorisations to an empty list grants access to all users.
+
+This can be done at `FederatedStore` Initialisation, by default if Authorisations is not specified it will be public to all.
+
+```
+gaffer.federatedstore.<GraphId1>.auths=public,private
+
+```
+
+or via the `AddGraph` operation, by default if Authorisations is not specified it is private to the user that added it to FederatedStore.
+
+
+```java
+AddGraph addSecureGraph = new AddGraph.Builder()
+        .setGraphId("SecureGraph")
+        .schema(new Schema.Builder()
+                .json(StreamUtil.openStreams(getClass(), "RoadAndRoadUseWithTimesAndCardinalities/schema"))
+                .build())
+        .storeProperties(StoreProperties.loadStoreProperties("mockmapstore.properties"))
+        .graphAuths("public", "private")
+        .build();
+federatedGraph.execute(addSecureGraph, user);
+```
+
+or through the rest service with json, by default if Authorisations is not specified it is private to the user that added it to FederatedStore.
+
+```json
+{
+  "class" : "uk.gov.gchq.gaffer.federatedstore.operation.AddGraph",
+  "graphId" : "SecureGraph",
+  "storeProperties" : {
+    "gaffer.store.class" : "uk.gov.gchq.gaffer.mapstore.SingleUseMapStore",
+    "gaffer.store.properties.class" : "uk.gov.gchq.gaffer.mapstore.MapStoreProperties"
+  },
+  "schema" : {
+    "edges" : {
+      "RoadUse" : {
+        "properties" : {
+          "startDate" : "date.earliest",
+          "endDate" : "date.latest",
+          "count" : "count.long"
+        },
+        "groupBy" : [ "startDate", "endDate" ],
+        "description" : "A directed edge representing vehicles moving from junction A to junction B.",
+        "source" : "junction",
+        "destination" : "junction",
+        "directed" : "true",
+        "validateFunctions" : [ {
+          "predicate" : {
+            "class" : "uk.gov.gchq.koryphe.impl.predicate.IsXLessThanY"
+          },
+          "selection" : [ "startDate", "endDate" ]
+        } ]
+      },
+      "RoadHasJunction" : {
+        "properties" : { },
+        "groupBy" : [ ],
+        "description" : "A directed edge from each road to all the junctions on that road.",
+        "source" : "road",
+        "destination" : "junction",
+        "directed" : "true"
+      }
+    },
+    "entities" : {
+      "Cardinality" : {
+        "properties" : {
+          "edgeGroup" : "set",
+          "hllp" : "hllp",
+          "count" : "count.long"
+        },
+        "groupBy" : [ "edgeGroup" ],
+        "description" : "An entity that is added to every vertex representing the connectivity of the vertex.",
+        "vertex" : "anyVertex"
+      }
+    },
+    "types" : {
+      "junction" : {
+        "description" : "A road junction represented by a String.",
+        "class" : "java.lang.String"
+      },
+      "road" : {
+        "description" : "A road represented by a String.",
+        "class" : "java.lang.String"
+      },
+      "anyVertex" : {
+        "description" : "An String vertex - used for cardinalities",
+        "class" : "java.lang.String"
+      },
+      "count.long" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.IsMoreThan",
+          "orEqualTo" : true,
+          "value" : {
+            "java.lang.Long" : 0
+          }
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Sum"
+        },
+        "description" : "A long count that must be greater than or equal to 0.",
+        "class" : "java.lang.Long"
+      },
+      "true" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.IsTrue"
+        } ],
+        "description" : "A simple boolean that must always be true.",
+        "class" : "java.lang.Boolean"
+      },
+      "date.earliest" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Min"
+        },
+        "description" : "A Date that when aggregated together will be the earliest date.",
+        "class" : "java.util.Date"
+      },
+      "date.latest" : {
+        "validateFunctions" : [ {
+          "class" : "uk.gov.gchq.koryphe.impl.predicate.Exists"
+        } ],
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.Max"
+        },
+        "description" : "A Date that when aggregated together will be the latest date.",
+        "class" : "java.util.Date"
+      },
+      "set" : {
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.koryphe.impl.binaryoperator.CollectionConcat"
+        },
+        "class" : "java.util.TreeSet"
+      },
+      "hllp" : {
+        "serialiser" : {
+          "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.serialisation.HyperLogLogPlusSerialiser"
+        },
+        "aggregateFunction" : {
+          "class" : "uk.gov.gchq.gaffer.sketches.clearspring.cardinality.binaryoperator.HyperLogLogPlusAggregator"
+        },
+        "class" : "com.clearspring.analytics.stream.cardinality.HyperLogLogPlus"
+      }
+    }
+  },
+  "graphAuths" : [ "public", "private" ]
+}
+
+```
 
 
 

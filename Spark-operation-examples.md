@@ -28,8 +28,8 @@ GetDataFrameOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.dataframe.GetDataFrameOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/dataframe/GetDataFrameOfElements.html).
 
 ### Required fields
-The following fields are required:
-- sqlContext
+The following fields are required: 
+- sparkSession
 
 
 #### Get data frame of elements with entity group
@@ -147,13 +147,7 @@ The results are:
 | edge|  2|  3|    2|
 | edge|  2|  4|    1|
 | edge|  2|  5|    1|
-| edge|  1|  2|    3|
 | edge|  3|  4|    4|
-| edge|  2|  3|    2|
-| edge|  1|  4|    1|
-| edge|  2|  4|    1|
-| edge|  3|  4|    4|
-| edge|  2|  5|    1|
 +-----+---+---+-----
 ```
 As Java:
@@ -170,9 +164,6 @@ The results are:
 |group|src|dst|count|
 +-----+---+---+-----+
 | edge|  1|  2|    3|
-| edge|  1|  4|    1|
-| edge|  1|  2|    3|
-| edge|  3|  4|    4|
 | edge|  1|  4|    1|
 | edge|  3|  4|    4|
 +-----+---+---+-----
@@ -192,9 +183,6 @@ The results are:
 +-----+---+---+-----+
 | edge|  1|  2|    3|
 | edge|  2|  3|    2|
-| edge|  1|  2|    3|
-| edge|  3|  4|    4|
-| edge|  2|  3|    2|
 | edge|  3|  4|    4|
 +-----+---+---+-----
 ```
@@ -205,8 +193,10 @@ GetJavaRDDOfAllElements example
 -----------------------------------------------
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfAllElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfAllElements.html).
 
+All the elements in a graph can be returned as a JavaRDD by using the operation GetJavaRDDOfAllElements. Some examples follow. Note that there is an option to read the Rfiles directly rather than the usual approach of obtaining them from Accumulo's tablet servers. This requires the Hadoop user running the Spark job to have read access to the RFiles in the Accumulo tablet. Note that data that has not been minor compacted will not be read if this option is used. This option is enabled using the option gaffer.accumulo.spark.directrdd.use_rfile_reader=true
+
 ### Required fields
-The following fields are required:
+The following fields are required: 
 - sparkContext
 
 
@@ -245,16 +235,10 @@ Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
-Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Entity[vertex=4,group=entity,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
 Entity[vertex=5,group=entity,properties=Properties[count=<java.lang.Integer>3]]
-Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 ```
 #### get Java RDD of elements returning edges only
 
@@ -292,13 +276,7 @@ Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
-Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
-Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
-Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 ```
 
 
@@ -308,7 +286,7 @@ GetJavaRDDOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.javardd.GetJavaRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/javardd/GetJavaRDDOfElements.html).
 
 ### Required fields
-The following fields are required:
+The following fields are required: 
 - sparkContext
 
 
@@ -428,16 +406,10 @@ Entity[vertex=2,group=entity,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Entity[vertex=3,group=entity,properties=Properties[count=<java.lang.Integer>2]]
 Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
-Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 Entity[vertex=4,group=entity,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=1,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=2,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
-Edge[source=3,destination=4,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>4]]
 Entity[vertex=5,group=entity,properties=Properties[count=<java.lang.Integer>3]]
-Edge[source=2,destination=5,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>1]]
 ```
 
 
@@ -447,8 +419,8 @@ GetRDDOfElements example
 See javadoc - [uk.gov.gchq.gaffer.spark.operation.scalardd.GetRDDOfElements](http://gchq.github.io/Gaffer/uk/gov/gchq/gaffer/spark/operation/scalardd/GetRDDOfElements.html).
 
 ### Required fields
-The following fields are required:
-- sparkContext
+The following fields are required: 
+- sparkSession
 
 
 #### get RDD of elements
@@ -525,7 +497,7 @@ val operation = new GetRDDOfElements.Builder()
     .build()
 val rdd = graph.execute(operation, new User(\"user01\"))
 val elements = rdd.collect())
-
+      
 ```
 
 The results are:
@@ -534,5 +506,6 @@ The results are:
 Edge[source=1,destination=2,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>3]]
 Edge[source=2,destination=3,directed=true,group=edge,properties=Properties[count=<java.lang.Integer>2]]
 ```
+
 
 
