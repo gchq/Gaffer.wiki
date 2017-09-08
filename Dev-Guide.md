@@ -1457,7 +1457,7 @@ Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=Road
 ```
 
 #### Failed Execution
-If the execution against a graph fails an `OperationException` is thrown, unless the operation has the Option flag "skipFailedFederatedStoreExecute" set to true. In that situation the `FederatedStore` will continue onto the next graph.
+If the execution against a graph fails an `OperationException` is thrown, unless the operation has the Option flag "skipFailedFederatedStoreExecute" set to false. In that situation the `FederatedStore` will continue onto the next graph.
 
 #### Limiting Access
 It is possible to have a `FederatedStore` with many sub-graphs, however you may wish to limit the users access. This is possible by using Authorisations at the time of adding a graph to the FederatedStore, this limits the graphs users can send operations to via the FederatedStore.
