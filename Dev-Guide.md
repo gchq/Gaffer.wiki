@@ -572,8 +572,7 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "endDate" : "date.latest",
         "count" : "count.long"
       },
-      "groupBy" : [ "startDate", "endDate" ],
-      "description" : "A directed edge representing vehicles moving from junction A to junction B.",
+      "groupBy" : [ ],
       "source" : "junction",
       "destination" : "junction",
       "directed" : "true",
@@ -893,7 +892,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-JobDetail[jobId=b4119cf5-b659-4df3-ae89-113e5d2373cf,userId=user01,status=RUNNING,startTime=1504866890641,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
+JobDetail[jobId=0d7f69ad-04cc-45f3-a0a0-f32ea0951dff,userId=user01,status=RUNNING,startTime=1504882947319,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5e3d57c7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@732d0d24]]]
 
 ```
 
@@ -911,7 +910,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-JobDetail[jobId=b4119cf5-b659-4df3-ae89-113e5d2373cf,userId=user01,status=FINISHED,startTime=1504866890641,endTime=1504866890905,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
+JobDetail[jobId=0d7f69ad-04cc-45f3-a0a0-f32ea0951dff,userId=user01,status=FINISHED,startTime=1504882947319,endTime=1504882947367,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5e3d57c7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@732d0d24]]]
 
 ```
 
@@ -1196,7 +1195,7 @@ gaffer.federatedstore.<GraphId2>.properties.id=<Id name in graphLibrary>
 gaffer.federatedstore.<GraphId2>.schema.id=<Id name in graphLibrary>
 ```
 
-or through the `AddGraph` operation. However this operation maybe limited to for some
+or through the `AddGraph` operation. However this operation maybe limited for some
 users if the `FederatedStore` property "gaffer.federatedstore.customPropertiesAuths" is defined.
 Without matching authorisation users can only specify adding a graph with `StoreProperties` from the `GraphLibrary`.
 
@@ -1358,7 +1357,11 @@ federatedGraph.execute(removeGraph, user);
 or through the rest service with json.
 
 ```
-{$removeGraphJson}
+{
+  "class" : "uk.gov.gchq.gaffer.federatedstore.operation.RemoveGraph",
+  "graphId" : "AnotherGraph"
+}
+
 ```
 
 #### Getting all the GraphId's
@@ -1429,8 +1432,8 @@ Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,p
 Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
 Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
 Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5f9678e1,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@c4ed84,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@38089a5a,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@30e868be,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 
 ```
 
@@ -1457,20 +1460,20 @@ Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=Road
 ```
 
 #### Failed Execution
-If the execution against a graph fails, that graph is skipped and the `FederatedStore` continues with the remaining graphs. Unless the operation has the Option flag "skipFailedFederatedStoreExecute" set to false, in that situation a `OperationException` is thrown.
+If the execution against a graph fails, that graph is skipped and the `FederatedStore` continues with the remaining graphs. Unless the operation has the option flag "skipFailedFederatedStoreExecute" set to `false`, in that situation a `OperationException` is thrown.
 
 #### Limiting Access
-It is possible to have a `FederatedStore` with many sub-graphs, however you may wish to limit the users access. This is possible by using Authorisations at the time of adding a graph to the FederatedStore, this limits the graphs users can send operations to via the FederatedStore.
-Explicitly setting Authorisations to an empty list grants access to all users.
+It is possible to have a `FederatedStore` with many sub-graphs, however you may wish to limit the users access. This is possible by using authorisations at the time of adding a graph to the FederatedStore, this limits the graphs users can send operations to via the FederatedStore.
+Explicitly setting authorisations to an empty list grants access to all users.
 
-This can be done at `FederatedStore` Initialisation, by default if Authorisations is not specified it will be public to all.
+This can be done at `FederatedStore` Initialisation, by default if authorisations is not specified it will be public to all.
 
 ```
 gaffer.federatedstore.<GraphId1>.auths=public,private
 
 ```
 
-or via the `AddGraph` operation, by default if Authorisations is not specified it is private to the user that added it to FederatedStore.
+or via the `AddGraph` operation, by default if authorisations is not specified it is private to the user that added it to FederatedStore.
 
 
 ```java
@@ -1485,7 +1488,7 @@ AddGraph addSecureGraph = new AddGraph.Builder()
 federatedGraph.execute(addSecureGraph, user);
 ```
 
-or through the rest service with json, by default if Authorisations is not specified it is private to the user that added it to FederatedStore.
+or through the rest service with json, by default if authorisations is not specified it is private to the user that added it to FederatedStore.
 
 ```json
 {
@@ -1611,5 +1614,3 @@ or through the rest service with json, by default if Authorisations is not speci
 }
 
 ```
-
-
