@@ -548,7 +548,7 @@ final String cdfEstimate = "Edge A-B with CDF values at 0: " + cdf[0]
 The results are:
 
 ```
-Edge A-B with CDF values at 0: 0.507, at 1: 0.841, at 2: 0.983
+Edge A-B with CDF values at 0: 0.507, at 1: 0.843, at 2: 0.987
 
 ```
 
@@ -667,7 +667,7 @@ for (int i = 0; i < 10 && i < samples.length; i++) {
 
 The results contain a random sample of the strings added to the edge:
 ```
-10 samples: EBAHIHCFHD, AGCGEHIDDB, EIAHFGGBBF, IJDJACBJCF, GHHFCBFBGJ, IHCFCGGEAI, IFFGEAIHCI, EJFCIIDDAE, AFFFJAEFHD, EDBFCBDDEE
+10 samples: HACBGFEIJC, AHAIJHACED, JGEIGGEGBI, DJJDAAIFCJ, FIEABEEDIF, AHFACEADFB, BFFGEDAJFD, EFHIFDHBFF, HIHFIJDFCA, DADGGCIGCB
 
 ```
 
@@ -696,7 +696,7 @@ for (int i = 0; i < 10 && i < neighboursSample.length; i++) {
 The results are:
 
 ```
-10 samples: Y233, Y376, Y155, Y81, Y322, Y387, Y354, Y221, Y291, Y138
+10 samples: Y400, Y104, Y392, Y158, Y201, Y361, Y96, Y33, Y44, Y280
 
 ```
 
@@ -1062,7 +1062,7 @@ There are two edges in the graph. Edge A-B was added 3 times, and each time it h
 
 ```
 Edge[source=A,destination=B,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=NOT_FULL,maxSize=25,timestamps=2017-02-12T14:21:00Z,2017-03-21T18:09:00Z,2017-12-24T08:00:00Z]]]
-Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-10T15:03:00Z,2017-01-15T12:09:00Z,2017-02-05T08:37:00Z,2017-02-08T23:04:00Z,2017-02-10T19:48:00Z,2017-02-12T12:02:00Z,2017-02-12T17:53:00Z,2017-02-24T02:29:00Z,2017-03-06T11:18:00Z,2017-03-07T21:07:00Z,2017-03-18T06:33:00Z,2017-05-02T12:29:00Z,2017-05-16T17:05:00Z,2017-05-19T01:40:00Z,2017-05-25T23:27:00Z,2017-06-06T22:27:00Z,2017-06-07T11:58:00Z,2017-07-06T01:17:00Z,2017-07-13T01:04:00Z,2017-09-06T18:46:00Z,2017-10-08T17:28:00Z,2017-10-12T14:45:00Z,2017-10-17T21:13:00Z,2017-10-18T21:46:00Z,2017-11-26T14:08:00Z]]]
+Edge[source=A,destination=C,directed=false,group=red,properties=Properties[boundedTimestampSet=<uk.gov.gchq.gaffer.time.BoundedTimestampSet>BoundedTimestampSet[timeBucket=MINUTE,state=SAMPLE,maxSize=25,timestamps=2017-01-16T21:16:00Z,2017-01-18T15:57:00Z,2017-02-24T01:48:00Z,2017-03-01T07:48:00Z,2017-03-12T19:14:00Z,2017-03-26T06:45:00Z,2017-04-17T18:16:00Z,2017-05-09T10:41:00Z,2017-05-27T12:59:00Z,2017-06-06T18:46:00Z,2017-06-12T03:12:00Z,2017-06-22T17:04:00Z,2017-07-16T20:07:00Z,2017-08-06T01:40:00Z,2017-09-07T10:10:00Z,2017-09-18T20:29:00Z,2017-09-30T04:32:00Z,2017-10-14T12:54:00Z,2017-10-15T15:03:00Z,2017-10-24T20:42:00Z,2017-11-01T21:12:00Z,2017-11-02T22:24:00Z,2017-11-27T13:38:00Z,2017-12-07T07:43:00Z,2017-12-12T06:03:00Z]]]
 
 ```
 

@@ -572,7 +572,8 @@ Once the schema has been loaded into a graph the parent elements are merged into
         "endDate" : "date.latest",
         "count" : "count.long"
       },
-      "groupBy" : [ ],
+      "groupBy" : [ "startDate", "endDate" ],
+      "description" : "A directed edge representing vehicles moving from junction A to junction B.",
       "source" : "junction",
       "destination" : "junction",
       "directed" : "true",
@@ -892,7 +893,7 @@ final String jobId = initialJobDetail.getJobId();
 and the results is:
 
 ```
-JobDetail[jobId=0d7f69ad-04cc-45f3-a0a0-f32ea0951dff,userId=user01,status=RUNNING,startTime=1504882947319,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5e3d57c7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@732d0d24]]]
+JobDetail[jobId=88d1d2ad-a7f4-4bf9-a355-6a6340237327,userId=user01,status=RUNNING,startTime=1505300207453,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
 
 ```
 
@@ -910,7 +911,7 @@ final JobDetail jobDetail = graph.execute(
 and now you can see the job has finished:
 
 ```
-JobDetail[jobId=0d7f69ad-04cc-45f3-a0a0-f32ea0951dff,userId=user01,status=FINISHED,startTime=1504882947319,endTime=1504882947367,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@5e3d57c7, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@732d0d24]]]
+JobDetail[jobId=88d1d2ad-a7f4-4bf9-a355-6a6340237327,userId=user01,status=FINISHED,startTime=1505300207453,endTime=1505300207700,opChain=OperationChain[operations=[uk.gov.gchq.gaffer.operation.impl.get.GetElements@6ce86ce1, uk.gov.gchq.gaffer.operation.impl.export.resultcache.ExportToGafferResultCache@54e7df6a]]]
 
 ```
 
@@ -1432,8 +1433,8 @@ Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,p
 Edge[source=10,destination=11,directed=true,matchedVertex=SOURCE,group=RoadUse,properties=Properties[endDate=<java.util.Date>Tue May 02 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Tue May 02 00:00:00 BST 2000]]
 Edge[source=11,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadUse,properties=Properties[endDate=<java.util.Date>Wed May 03 23:59:59 BST 2000,count=<java.lang.Long>1,startDate=<java.util.Date>Wed May 03 00:00:00 BST 2000]]
 Edge[source=M5,destination=10,directed=true,matchedVertex=DESTINATION,group=RoadHasJunction,properties=Properties[]]
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@38089a5a,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
-Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@30e868be,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@5f9678e1,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadUse]]]
+Entity[vertex=10,group=Cardinality,properties=Properties[hllp=<com.clearspring.analytics.stream.cardinality.HyperLogLogPlus>com.clearspring.analytics.stream.cardinality.HyperLogLogPlus@c4ed84,count=<java.lang.Long>4,edgeGroup=<java.util.TreeSet>[RoadHasJunction]]]
 
 ```
 
@@ -1614,3 +1615,6 @@ or through the rest service with json, by default if authorisations is not speci
 }
 
 ```
+
+
+
