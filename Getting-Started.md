@@ -1,7 +1,0 @@
-* [User Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/User-Guide)
-* [Dev Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Dev-Guide)
-* [Properties Guide](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Properties-Guide)
-* [Operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Operation-examples)
-* [Accumulo specific operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Accumulo-specific-operation-examples)
-* [Spark operation examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Spark-operation-examples)
-* [Predicate examples](https://github.com/GovernmentCommunicationsHeadquarters/Gaffer/wiki/Predicate-examples)
